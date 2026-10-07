@@ -18,20 +18,23 @@ Input::Input(Logger& logger, SDL_Window* window) : logger_(logger), window_(wind
     if (!enabled) {
         logger_.Error("Could not enable relative mouse mode: " + std::string(SDL_GetError()));
     }
-    relativeMode_ = enabled && SDL_GetWindowRelativeMouseMode(window_);
-    if (enabled && !relativeMode_) {
-        logger_.Error("Relative mouse mode did not become active after enabling.");
+    relativeMode_ = SDL_GetWindowRelativeMouseMode(window_);
+    if (relativeMode_ != enabled) {
+        logger_.Error("Relative mouse mode enable result does not match the effective state.");
     }
 }
 
 Input::~Input() noexcept {
-    if (window_ && relativeMode_) {
+    if (window_ && SDL_GetWindowRelativeMouseMode(window_)) {
         const bool disabled = SDL_SetWindowRelativeMouseMode(window_, false);
         if (!disabled) {
             logger_.Error("Could not disable relative mouse mode during input shutdown: "
                 + std::string(SDL_GetError()));
         }
-        relativeMode_ = disabled && SDL_GetWindowRelativeMouseMode(window_);
+        relativeMode_ = SDL_GetWindowRelativeMouseMode(window_);
+        if (relativeMode_) {
+            logger_.Error("Relative mouse mode remained active during input shutdown.");
+        }
     }
 }
 
@@ -55,7 +58,7 @@ void Input::HandleEvent(const SDL_Event& event) {
                 logger_.Error("Could not disable relative mouse mode after focus loss: "
                     + std::string(SDL_GetError()));
             }
-            relativeMode_ = disabled && SDL_GetWindowRelativeMouseMode(window_);
+            relativeMode_ = SDL_GetWindowRelativeMouseMode(window_);
             if (relativeMode_) {
                 logger_.Error("Relative mouse mode remained active after focus loss.");
             }
@@ -68,7 +71,10 @@ void Input::HandleEvent(const SDL_Event& event) {
                 logger_.Error("Could not enable relative mouse mode after focus regain: "
                     + std::string(SDL_GetError()));
             }
-            relativeMode_ = enabled && SDL_GetWindowRelativeMouseMode(window_);
+            relativeMode_ = SDL_GetWindowRelativeMouseMode(window_);
+            if (relativeMode_ != enabled) {
+                logger_.Error("Relative mouse mode regain result does not match the effective state.");
+            }
         }
         discardNextMouseDelta_ = true;
     }
