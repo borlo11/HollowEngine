@@ -36,7 +36,7 @@ void Camera::Move(float forward, float right, float vertical, float deltaSeconds
 
 void Camera::Look(float mouseDeltaX, float mouseDeltaY, float sensitivity) {
     yawRadians_ = std::remainder(yawRadians_ + mouseDeltaX * sensitivity, kYawWrapPeriod);
-    pitchRadians_ += mouseDeltaY * sensitivity;
+    pitchRadians_ -= mouseDeltaY * sensitivity;
     constexpr float limit = std::numbers::pi_v<float> * 0.49f;
     pitchRadians_ = std::clamp(pitchRadians_, -limit, limit);
 }

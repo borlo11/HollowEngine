@@ -62,10 +62,16 @@ void TestCamera() {
     Near(fineSteps.Position().z, -3.0f, 0.001f, "Timestep movement is inconsistent.");
 
     Camera angles;
+    hollow::Camera mouseDirection;
+    mouseDirection.Look(0.0f, -10.0f);
+    Require(mouseDirection.Pitch() > 0.0f, "Mouse up did not raise camera pitch.");
+    mouseDirection.Look(0.0f, 20.0f);
+    Require(mouseDirection.Pitch() < 0.0f, "Mouse down did not lower camera pitch.");
+
     angles.Look(0.0f, 10000.0f);
-    Require(angles.Pitch() < 1.6f, "Pitch upper clamp failed.");
+    Require(angles.Pitch() > -1.6f, "Pitch upper clamp failed.");
     angles.Look(0.0f, -20000.0f);
-    Require(angles.Pitch() > -1.6f, "Pitch lower clamp failed.");
+    Require(angles.Pitch() < 1.6f, "Pitch lower clamp failed.");
     angles.Look(1000000.0f, 0.0f);
     Require(std::abs(angles.Yaw()) <= 3.1416f, "Yaw wrapping failed.");
 
