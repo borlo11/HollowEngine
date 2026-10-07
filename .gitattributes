@@ -1,0 +1,6 @@
+* text=auto eol=lf
+
+*.png binary
+*.ppm binary
+*.zip binary
+* !text !filter !merge !diff
