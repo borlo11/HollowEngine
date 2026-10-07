@@ -22,6 +22,7 @@ public:
     [[nodiscard]] bool IsKeyDown(SDL_Scancode key) const noexcept;
     [[nodiscard]] float MouseDeltaX() const noexcept;
     [[nodiscard]] float MouseDeltaY() const noexcept;
+    [[nodiscard]] bool RelativeMouseModeActive() const noexcept;
 
 private:
     Logger& logger_;

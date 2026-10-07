@@ -160,8 +160,8 @@ Il titolo 0.05, il device hardware Direct3D 11, il depth buffer, il resize e il
 VSync sono sul percorso esistente; la scena ora usa 42 vertici per piano e cubo.
 La verifica manuale della scena richiede una sessione desktop interattiva: W/S/A/D
 muovono, Space/Ctrl sinistro muovono verticalmente, il mouse relativo ruota la
-Camera ed Escape chiude il gioco. La matrice world attuale ruota sia il piano sia
-il cubo. Non sono stati aggiunti NPC, veicoli, multiplayer, inventario, città,
+Camera ed Escape chiude il gioco. La matrice world è identità, quindi piano e
+cubo restano statici. Non sono stati aggiunti NPC, veicoli, multiplayer, inventario, città,
 terrain procedurale, editor o streaming.
 
 Risultati registrati il 7 ottobre 2026: build Debug/Release riuscite, test 4/4
