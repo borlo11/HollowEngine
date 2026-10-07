@@ -5,9 +5,7 @@
 #include <SDL3/SDL_scancode.h>
 #include "Engine/Renderer/D3D11Renderer.h"
 
-#include <cmath>
 #include <iomanip>
-#include <numbers>
 #include <sstream>
 
 namespace hollow::game {
@@ -28,8 +26,7 @@ const RenderTransform& HollowGame::Transform() const noexcept {
 void HollowGame::UpdateTransform() {
     using namespace DirectX;
 
-    const float angle = static_cast<float>(rotationRadians_);
-    const XMMATRIX world = XMMatrixRotationX(angle * 0.5f) * XMMatrixRotationY(angle);
+    const XMMATRIX world = XMMatrixIdentity();
     const XMMATRIX view = camera_.View();
     const XMMATRIX projection = XMMatrixPerspectiveFovLH(XM_PI / 3.0f,
                                                         renderer_.AspectRatio(), 0.1f, 100.0f);
@@ -47,10 +44,6 @@ void HollowGame::Update(double deltaSeconds) {
     camera_.Look(input_.MouseDeltaX(), input_.MouseDeltaY());
     camera_.Move(forward, right, vertical, static_cast<float>(deltaSeconds));
     UpdateTransform();
-
-    // Both rotations repeat after 4 pi, so wrapping keeps motion continuous.
-    rotationRadians_ = std::fmod(rotationRadians_ + deltaSeconds * 0.7,
-                                 4.0 * std::numbers::pi);
 
     sampleSeconds_ += deltaSeconds;
     ++sampleFrames_;

@@ -35,6 +35,7 @@ void Application::Run(const std::function<void(double)>& update, const VertexBuf
 
         SDL_Event event{};
         while (SDL_PollEvent(&event)) {
+            input_.HandleEvent(event);
             if (event.type == SDL_EVENT_QUIT ||
                 (event.type == SDL_EVENT_WINDOW_CLOSE_REQUESTED &&
                  event.window.windowID == windowId) ||

@@ -4,6 +4,11 @@
 #include <cmath>
 #include <numbers>
 
+namespace {
+constexpr float kMaximumLocomotionDeltaSeconds = 0.1f;
+constexpr float kYawWrapPeriod = std::numbers::pi_v<float> * 2.0f;
+}
+
 namespace hollow {
 
 Camera::Camera(DirectX::XMFLOAT3 position, float yawRadians, float pitchRadians)
@@ -13,16 +18,24 @@ Camera::Camera(DirectX::XMFLOAT3 position, float yawRadians, float pitchRadians)
 
 void Camera::Move(float forward, float right, float vertical, float deltaSeconds, float speed) {
     using namespace DirectX;
-    const float distance = speed * std::max(0.0f, static_cast<float>(deltaSeconds));
+    // Limit only camera locomotion: 100 ms prevents a debugger/focus stall from teleporting the player.
+    const float safeDelta = std::clamp(static_cast<float>(deltaSeconds), 0.0f,
+                                       kMaximumLocomotionDeltaSeconds);
+    const float inputLength = std::sqrt(forward * forward + right * right + vertical * vertical);
+    const float scale = inputLength > 1.0f ? 1.0f / inputLength : 1.0f;
+    const float normalizedForward = forward * scale;
+    const float normalizedRight = right * scale;
+    const float normalizedVertical = vertical * scale;
+    const float distance = speed * safeDelta;
     const float sinYaw = std::sin(yawRadians_);
     const float cosYaw = std::cos(yawRadians_);
-    position_.x += (sinYaw * forward + cosYaw * right) * distance;
-    position_.z += (cosYaw * forward - sinYaw * right) * distance;
-    position_.y += vertical * distance;
+    position_.x += (sinYaw * normalizedForward + cosYaw * normalizedRight) * distance;
+    position_.z += (cosYaw * normalizedForward - sinYaw * normalizedRight) * distance;
+    position_.y += normalizedVertical * distance;
 }
 
 void Camera::Look(float mouseDeltaX, float mouseDeltaY, float sensitivity) {
-    yawRadians_ += mouseDeltaX * sensitivity;
+    yawRadians_ = std::remainder(yawRadians_ + mouseDeltaX * sensitivity, kYawWrapPeriod);
     pitchRadians_ += mouseDeltaY * sensitivity;
     constexpr float limit = std::numbers::pi_v<float> * 0.49f;
     pitchRadians_ = std::clamp(pitchRadians_, -limit, limit);
