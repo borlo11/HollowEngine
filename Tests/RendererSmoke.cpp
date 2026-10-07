@@ -199,6 +199,7 @@ void CheckPerspectiveAndResize(hollow::D3D11Renderer& renderer, SDL_Window* wind
         const hollow::MeshHandle& squareMesh) {
     constexpr std::array<std::array<int, 2>, 4> sizes{{
         {640, 480}, {1024, 576}, {800, 600}, {640, 480}}};
+    float referenceHeightRatio = 0.0f;
     for (const auto& size : sizes) {
         Require(SDL_SetWindowSize(window, size[0], size[1]), "SDL resize request failed.");
         SDL_Delay(40);
@@ -212,18 +213,36 @@ void CheckPerspectiveAndResize(hollow::D3D11Renderer& renderer, SDL_Window* wind
             "Resize dimensions incorrect.");
         RequirePixel(captured, captured.width / 2, captured.height / 2,
             ClearPixels(), 2, "perspective gap");
+        UINT leftMinX = captured.width, leftMaxX = 0, leftMinY = captured.height, leftMaxY = 0;
+        UINT rightMinX = captured.width, rightMaxX = 0, rightMinY = captured.height, rightMaxY = 0;
         bool foundLeft = false; bool foundRight = false;
-        for (UINT y = captured.height / 3; y < captured.height * 2 / 3; ++y) {
-            for (UINT x = 0; x < captured.width / 2; ++x) {
+        for (UINT y = 0; y < captured.height; ++y) {
+            for (UINT x = 0; x < captured.width; ++x) {
                 const auto o = (static_cast<std::size_t>(y) * captured.width + x) * 4;
-                foundLeft = foundLeft || captured.rgba[o] > 240 && captured.rgba[o+1] > 240 && captured.rgba[o+2] > 240;
-            }
-            for (UINT x = captured.width / 2; x < captured.width; ++x) {
-                const auto o = (static_cast<std::size_t>(y) * captured.width + x) * 4;
-                foundRight = foundRight || captured.rgba[o] > 240 && captured.rgba[o+1] > 240 && captured.rgba[o+2] > 240;
+                const bool white = captured.rgba[o] > 240 && captured.rgba[o+1] > 240 && captured.rgba[o+2] > 240;
+                if (!white) continue;
+                if (x < captured.width / 2) {
+                    leftMinX = (std::min)(leftMinX, x); leftMaxX = (std::max)(leftMaxX, x);
+                    leftMinY = (std::min)(leftMinY, y); leftMaxY = (std::max)(leftMaxY, y); foundLeft = true;
+                } else {
+                    rightMinX = (std::min)(rightMinX, x); rightMaxX = (std::max)(rightMaxX, x);
+                    rightMinY = (std::min)(rightMinY, y); rightMaxY = (std::max)(rightMaxY, y); foundRight = true;
+                }
             }
         }
         Require(foundLeft && foundRight, "Both perspective instances were not visible.");
+        const auto checkSquare = [](UINT minX, UINT maxX, UINT minY, UINT maxY, const char* label) {
+            const int width = static_cast<int>(maxX - minX + 1);
+            const int height = static_cast<int>(maxY - minY + 1);
+            Require(std::abs(width - height) <= 3, label);
+        };
+        checkSquare(leftMinX, leftMaxX, leftMinY, leftMaxY, "Left perspective quad became rectangular.");
+        checkSquare(rightMinX, rightMaxX, rightMinY, rightMaxY, "Right perspective quad became rectangular.");
+        const float heightRatio = static_cast<float>(leftMaxY - leftMinY + 1)
+            / static_cast<float>(captured.height);
+        if (referenceHeightRatio == 0.0f) referenceHeightRatio = heightRatio;
+        Require(std::abs(heightRatio - referenceHeightRatio) <= 0.01f,
+            "Perspective quad projected extent changed unexpectedly after resize.");
     }
 }
 
