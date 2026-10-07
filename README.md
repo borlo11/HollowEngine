@@ -1,10 +1,11 @@
-# Hollow Engine 0.05
+# Hollow Engine 0.06
 
-Engine minimale in C++20 per Windows x64, con Game separato. La **0.05** aggiunge
-input SDL3 persistente, mouse relativo, Camera 3D riutilizzabile e una prima scena
-esplorabile con un piano di riferimento e un cubo colorato. Conserva game loop,
-logging, VSync, ridimensionamento, depth buffer e gestione RAII delle versioni
-precedenti.
+Engine minimale in C++20 per Windows x64, con Game separato. La **0.06** aggiunge
+la fondazione di rendering della scena: mesh immutabili indexed/non-indexed, index
+buffer `uint32_t`, istanze `RenderItem` con world indipendenti, matrici comuni di
+frame e submission tramite `std::span<const RenderItem>`. La demo contiene un piano
+e tre cubi, con una sola istanza animata. Conserva input SDL3, Camera, game loop,
+logging, VSync, ridimensionamento, depth buffer e gestione RAII.
 
 I sorgenti delle **0.01**, **0.02**, **0.03** e **0.04**, già compilate e verificate
 in Debug e Release, sono conservati in `Milestones/HollowEngine-0.01-source.zip`,
@@ -91,7 +92,8 @@ HollowEngine/
 │   ├── HollowEngine-0.01-source.zip
 │   ├── HollowEngine-0.02-source.zip
 │   ├── HollowEngine-0.03-source.zip
-│   └── HollowEngine-0.04-source.zip
+│   ├── HollowEngine-0.04-source.zip
+│   └── HollowEngine-0.05-source.zip
 ├── Engine/
 │   ├── CMakeLists.txt
 │   ├── Core/
@@ -104,6 +106,10 @@ HollowEngine/
 │   ├── Renderer/
 │   │   ├── D3D11Renderer.h / D3D11Renderer.cpp
 │   │   ├── ColoredVertex.h
+│   │   ├── FrameMatrices.h
+│   │   ├── IndexBuffer.h
+│   │   ├── Mesh.h
+│   │   ├── RenderItem.h
 │   │   ├── RenderTransform.h
 │   │   ├── VertexBuffer.h
 │   │   └── Shaders/
@@ -126,6 +132,7 @@ HollowEngine/
 └── Tests/
     ├── CMakeLists.txt
     ├── RuntimeSmoke.cpp
+    ├── CameraInputSmoke.cpp
     ├── RendererTestAccess.h
     └── RendererSmoke.cpp
 ```
@@ -136,13 +143,13 @@ sono locali e ignorati da Git.
 `HollowEngine` è una libreria statica; `HollowGame` è l'eseguibile separato che la
 usa. L'engine non include file del Game. `Application` possiede SDL, finestra e
 renderer e input, gestisce eventi e loop, e invoca `HollowGame::Update(double)`.
-Il Game definisce **42 vertici** per piano e cubo e possiede il loro
-`VertexBuffer`, la Camera e la matrice world-view-projection; l'Engine fornisce
-input, Camera e creazione/disegno delle risorse GPU. `Application::Run` prende in
-prestito geometria e trasformazione
-per la durata del loop e legge la matrice dopo ogni update. Il Game viene
-distrutto prima di `Application`, quindi rilascia il buffer prima del device
-DirectX.
+Il Game possiede due `MeshHandle`, quattro `RenderItem`, la Camera e le
+`FrameMatrices`. Il renderer crea e possiede le risorse D3D11 immutabili nelle mesh;
+`Application::Run` prende in prestito lo span degli item e le matrici per la durata
+del loop. Il renderer non conserva la submission. Il Game viene distrutto prima di
+`Application`, quindi mesh e item rilasciano le risorse prima del device DirectX.
+Le mesh possono essere condivise da più item tramite `std::shared_ptr<const Mesh>`;
+le world appartengono agli item per valore.
 `FrameClock` usa `std::chrono::steady_clock` e restituisce secondi come `double`.
 Il delta time comprende update, rendering e attesa del frame precedente, senza
 clamp; il primo valore è vicino a zero.
@@ -152,7 +159,7 @@ finestra e la finestra prima di `SDL_Quit`, anche quando il Game lancia un'eccez
 Il logger è passato esplicitamente e vive più a lungo delle risorse. Finestra,
 eventi e rendering rimangono sul thread principale.
 
-## Renderer DirectX 11: base 0.04 usata dalla 0.05
+## Renderer DirectX 11: fondazione scene rendering 0.06
 
 - Device hardware DirectX 11, con feature level minimo 11.0. Adapter scelto e
   feature level effettivo sono scritti nel log all'avvio.
@@ -171,23 +178,22 @@ eventi e rendering rimangono sul thread principale.
   `build/<preset>/Engine/generated/<config>`. La build Debug usa `/Od /Zi`,
   la Release `/O3`; gli errori e i warning shader fanno fallire la build.
 - Rasterizzazione solida, facce anteriori in senso orario e back-face culling.
-  Nella 0.05 il Game fornisce 42 vertici: 6 per il piano e 36 per le sei facce
-  colorate del cubo. Il vertex buffer viene creato una volta all'avvio.
-- Constant buffer da 64 byte per la matrice world-view-projection, aggiornata
-  prima del disegno. CPU e HLSL usano matrici row-major e vettori riga:
-  `position * world * view * projection`, senza trasposizione.
+  Il piano usa 4 vertici e 6 indici; il cubo usa 24 vertici e 36 indici. Le due
+  mesh sono create una volta all'avvio e il cubo è condiviso da tre item.
+- Constant buffer da 64 byte per la matrice world-view-projection, aggiornato per
+  item prima di ogni draw. `FrameMatrices` fornisce view/projection comuni e il
+  renderer compone `world * view * projection`. CPU e HLSL usano matrici row-major
+  e vettori riga, senza trasposizione.
 - Depth buffer `D32_FLOAT`, scrittura abilitata e confronto `LESS`; viene
   cancellato a profondità 1 a ogni frame e ricreato insieme al render target
   dopo ogni resize.
-- Il Game usa la vista della Camera e una proiezione prospettica
-  con FOV verticale di 60°, near plane 0,1 e far plane 100. Il rapporto d'aspetto
-  deriva dalle dimensioni attuali della finestra in pixel, prima del disegno.
-  Le rotazioni usano il delta time: 0,7 rad/s su Y e metà di quella velocità su X.
-  L'angolo viene riportato nell'intervallo di 4π radianti, periodo comune delle
-  due rotazioni, per mantenere il moto continuo senza accumulare valori enormi.
-  Il loop non crea nuove risorse GPU a ogni frame.
-- Il parametro geometria è facoltativo: senza buffer il renderer esegue soltanto
-  il clear, mantenendo compatibilità con i controlli della base 0.01/0.02.
+- Il Game usa la vista della Camera e una proiezione prospettica con FOV verticale
+  di 60°, near plane 0,1 e far plane 100. Il rapporto d'aspetto deriva dalle
+  dimensioni attuali della finestra in pixel, prima del disegno. L'item del cubo
+  a sinistra ruota a 0,7 rad/s con angolo limitato; piano, cubo centrale e cubo
+  scalato restano statici. Il loop non crea nuove risorse GPU a ogni frame.
+- Lo span degli item è facoltativo: con zero item il renderer esegue comunque clear
+  e presentazione. Un item nullo è invece invalido e viene rifiutato prima del clear.
 - I frame vengono saltati se la finestra è nascosta, minimizzata, senza area client
   o segnalata come occlusa da DXGI. Il loop continua a gestire eventi e update,
   con una pausa di 16 ms quando non viene presentato un frame.
@@ -197,9 +203,9 @@ eventi e rendering rimangono sul thread principale.
   device includono anche la relativa causa. Sono fatali: non è implementata la
   ricreazione del device.
 
-## Scena e controlli 0.05
+## Scena e controlli 0.06
 
-La scena contiene un piano 100×100 unità e un cubo colorato di riferimento.
+La scena contiene un piano indexed 100×100 unità e tre cubi condividenti la stessa mesh: centrale a (0, 0.75, 0), animato a (-3, 0.75, 3) e scalato a (3, 1.125, 5).
 La Camera parte da (0, 1.5, -4), guarda lungo +Z e usa la prospettiva della 0.04.
 I controlli sono:
 
@@ -210,9 +216,9 @@ I controlli sono:
 
 La tastiera è letta come stato persistente dopo il pump degli eventi, quindi il
 movimento è continuo e non dipende dal numero di eventi key-down ricevuti. Il
-piano e il cubo usano colori uniformi e stilizzati. Nella 0.05 una sola matrice
-world ruota l'intera scena, compreso il piano; non è ancora un terreno statico
-con collisioni. Non sono ancora presenti
+piano e i cubi usano colori uniformi e stilizzati. Solo il cubo animato ruota;
+la trasformazione world è indipendente per ogni item e il piano resta statico.
+Non sono ancora presenti
 illuminazione, texture, mesh loader, NPC, veicoli, multiplayer, inventario,
 streaming o terreno procedurale.
 
@@ -307,8 +313,8 @@ Per VS 2022 sostituisci `vs2026` con `vs2022`. Puoi anche usare Esplora file.
 
 Comportamento atteso:
 
-- Finestra ridimensionabile **Hollow Engine 0.05**, inizialmente 1280×720, con fondo
-  verde scuro, piano e cubo colorato; la Camera si controlla con tastiera e mouse.
+- Finestra ridimensionabile **Hollow Engine 0.06**, inizialmente 1280×720, con fondo
+  verde scuro, piano e tre cubi colorati; la Camera si controlla con tastiera e mouse.
 - Console con messaggi `[INFO]`/`[ERROR]`, adapter DirectX e feature level, e circa
   ogni secondo frequenza degli update e delta time in millisecondi.
 - La frequenza dei frame segue il VSync del display; non è più fissata dal limite
@@ -354,18 +360,14 @@ propagazione degli errori del Game.
 
 `Hollow.RendererSmoke` legge i pixel effettivi del render target GPU per verificare:
 
-- Triangolo con matrice identità e traslazioni ±0,45, con caricamento e ripristino
-  della matrice nel constant buffer.
-- Occlusione del triangolo lontano da parte di quello vicino in entrambi gli
-  ordini di disegno, confronto strettamente `LESS` a profondità uguale e
-  cancellazione del depth buffer tra frame.
-- Proiezione di un quadrato: estensione attesa e proporzioni corrette, sia
-  inizialmente sia dopo quattro resize consecutivi.
-- Disegno dei 36 vertici del cubo di riferimento della 0.04 e frame senza geometria
-  che cancellano il contenuto precedente.
-- Inizializzazione e presentazione, vertex buffer vuoti/incompleti rifiutati,
-  spostamento e rifiuto del buffer già spostato, finestra nulla rifiutata,
-  hide/show, minimizzazione/ripristino e rilascio delle risorse.
+- index buffer `uint32_t`, mesh indexed e non-indexed, quad a quattro vertici e
+  DrawIndexed reale;
+- move dei buffer, mesh immutabili, validazione di conteggi e indici fuori range;
+- più RenderItem, mesh condivise, world indipendenti e cambio dell'ordine;
+- depth tra oggetti distinti, clear depth tra frame e frame vuoto;
+- cambio indexed/non-indexed nello stesso frame;
+- resize 640×480, 1024×576, 800×600 e 640×480;
+- rifiuto di item senza mesh, readback GPU, hide/show e rilascio RAII.
 
 La lettura avviene prima di `Present`, che può scartare il contenuto dei buffer
 flip; le risorse staging appartengono soltanto al test. La riuscita della
@@ -450,17 +452,21 @@ sovrapposizione di finestre.
 - Il preset VS 2022 è fornito ma non verificato su questa macchina, dove è presente
   soltanto Visual Studio 2026.
 
-## Verifica reale della 0.05
+## Verifica reale della 0.06
 
-La 0.04 è stata archiviata prima delle modifiche in
-`Milestones/HollowEngine-0.04-source.zip`. Dopo l'implementazione, la soluzione è
-stata configurata con CMake e compilata x64 in Debug e Release senza warning C++ o
-shader. `Hollow.RuntimeSmoke` e `Hollow.RendererSmoke` sono passati in entrambe le
-configurazioni (2/2 Debug e 2/2 Release). `HollowGame.exe` è stato avviato realmente
-in Debug e Release, lasciato in esecuzione per tre secondi e chiuso con exit code 0.
-Il renderer Direct3D 11, il depth buffer, il resize e il VSync restano nel percorso
-esistente; la nuova scena usa 42 vertici (piano più cubo), e la chiusura Escape
-resta gestita dal game loop.
+La base 0.05 è stata archiviata prima delle modifiche in
+`Milestones/HollowEngine-0.05-source.zip`. CMake è stato configurato con SDK
+10.0.26100.0; Debug e Release compilano con FXC e senza warning C++ o shader.
+Le tre suite CTest passano in entrambe le configurazioni (3/3 Debug e 3/3 Release).
+`HollowRendererSmoke` esegue readback GPU reale per mesh indexed/non-indexed, quad
+indicizzato, item condivisi, depth, clear, resize, move e validazione. La cattura
+Debug `build/vs2026/HollowEngine-0.06-debug.ppm` è stata generata realmente.
+
+`HollowGame.exe` è stato avviato e chiuso con exit code 0 in Debug e Release. La
+verifica interattiva desktop ha coperto piano + tre cubi, WASD, mouse, resize,
+Alt+Tab/focus regain ed Escape in entrambe le configurazioni. In Debug il log
+conferma il device NVIDIA GeForce GTX 1080 Ti, feature level 11.1 e Debug Layer
+attivo; non sono comparsi errori Direct3D durante i test GPU o l'avvio Game.
 
 I test automatici esistenti verificano la base runtime e il renderer GPU; non
 includono ancora controlli specifici per movimento Camera e input relativo.
@@ -472,7 +478,7 @@ File modificati o aggiunti: `CMakeLists.txt`, `README.md`, `PC_CHECK.md`,
 `Game/HollowGame.cpp`, `Game/HollowGame.h`, `Game/SceneGeometry.h` e
 `Engine/Core/Window.h`. L'archivio 0.04 è stato creato prima delle modifiche.
 
-### Hardening 0.05
+### Hardening ereditato dalla 0.05
 
 La scena è ora statica: `world = XMMatrixIdentity()` e terreno/cubo non ruotano.
 La locomozione normalizza il vettore tridimensionale locale, quindi diagonali e
@@ -491,4 +497,5 @@ La suite `Hollow.CameraInputSmoke` verifica posizione iniziale, movimento forwar
 timestep, normalizzazione 2D/3D, pitch clamp, yaw wrapping, finitezza della View e
 neutralizzazione dopo perdita di focus.
 
-La milestone termina alla **0.05** e attende approvazione prima di iniziare la 0.06.
+La milestone 0.06 mantiene fuori scope NPC, veicoli, multiplayer, inventario, editor,
+streaming, culling, sorting, batching, instancing, texture, illuminazione e physics.

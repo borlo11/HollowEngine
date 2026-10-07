@@ -17,8 +17,8 @@ Application::Application(Logger& logger, const WindowConfig& windowConfig,
       input_(logger, window_.Handle()), renderer_(logger, window_.Handle()),
       clearColor_(clearColor) {}
 
-void Application::Run(const std::function<void(double)>& update, const VertexBuffer* geometry,
-                      const RenderTransform* transform) {
+void Application::Run(const std::function<void(double)>& update,
+                      std::span<const RenderItem> items, const FrameMatrices* frame) {
     if (!update) {
         throw std::invalid_argument("The game update callback must be callable.");
     }
@@ -28,7 +28,7 @@ void Application::Run(const std::function<void(double)>& update, const VertexBuf
 
     FrameClock clock;
     clock.Reset();
-    const RenderTransform identityTransform;
+    const FrameMatrices identityFrame;
     bool running = true;
     while (running) {
         const double deltaTime = clock.Tick();
@@ -53,8 +53,7 @@ void Application::Run(const std::function<void(double)>& update, const VertexBuf
         update(deltaTime);
 
         // Present supplies VSync pacing; skipped frames still yield the CPU.
-        if (!renderer_.RenderFrame(clearColor_, geometry,
-                                   transform ? *transform : identityTransform)) {
+        if (!renderer_.RenderFrame(clearColor_, items, frame ? *frame : identityFrame)) {
             SDL_Delay(16);
         }
     }

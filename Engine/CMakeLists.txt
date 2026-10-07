@@ -83,6 +83,10 @@ add_library(HollowEngine STATIC
     Renderer/D3D11Renderer.cpp
     Renderer/D3D11Renderer.h
     Renderer/ColoredVertex.h
+    Renderer/FrameMatrices.h
+    Renderer/IndexBuffer.h
+    Renderer/Mesh.h
+    Renderer/RenderItem.h
     Renderer/RenderTransform.h
     Renderer/VertexBuffer.h
     Renderer/Shaders/ColoredVertex.hlsl

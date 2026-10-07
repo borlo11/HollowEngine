@@ -7,6 +7,7 @@
 
 #include <array>
 #include <functional>
+#include <span>
 
 namespace hollow {
 
@@ -17,9 +18,9 @@ public:
     Application(Logger& logger, const WindowConfig& windowConfig,
                 std::array<float, 4> clearColor = {0.10f, 0.18f, 0.16f, 1.0f});
 
-    // Geometry and transform are borrowed for the duration of Run.
-    void Run(const std::function<void(double)>& update, const VertexBuffer* geometry = nullptr,
-             const RenderTransform* transform = nullptr);
+    // Items and frame matrices are borrowed for the duration of Run.
+    void Run(const std::function<void(double)>& update,
+             std::span<const RenderItem> items = {}, const FrameMatrices* frame = nullptr);
     [[nodiscard]] D3D11Renderer& Renderer() noexcept;
     [[nodiscard]] Input& InputState() noexcept;
 

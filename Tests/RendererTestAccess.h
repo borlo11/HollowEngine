@@ -7,6 +7,7 @@
 #include <cstring>
 #include <stdexcept>
 #include <vector>
+#include <span>
 
 namespace hollow {
 
@@ -19,10 +20,11 @@ struct CapturedFrame {
 // Test-only readback of the renderer's actual GPU render target.
 struct RendererTestAccess {
     static CapturedFrame Capture(D3D11Renderer& renderer,
-            const std::array<float, 4>& clearColor, const VertexBuffer* geometry,
-            const RenderTransform& transform = {}) {
+            const std::array<float, 4>& clearColor,
+            std::span<const RenderItem> items = {}, const FrameMatrices& matrices = {}) {
+        renderer.ValidateItems(items);
         // Use the production draw path before Present can discard flip-buffer contents.
-        renderer.DrawFrame(clearColor, geometry, transform);
+        renderer.DrawFrame(clearColor, items, matrices);
         Microsoft::WRL::ComPtr<ID3D11Resource> resource;
         renderer.renderTarget_->GetResource(resource.GetAddressOf());
         Microsoft::WRL::ComPtr<ID3D11Texture2D> source;
@@ -54,14 +56,14 @@ struct RendererTestAccess {
         } guard{renderer.context_.Get(), staging.Get()};
 
         const auto rowBytes = static_cast<std::size_t>(description.Width) * 4;
-        CapturedFrame frame{description.Width, description.Height,
+        CapturedFrame captured{description.Width, description.Height,
             std::vector<std::uint8_t>(rowBytes * description.Height)};
         const auto* pixels = static_cast<const std::uint8_t*>(mapped.pData);
         for (UINT y = 0; y < description.Height; ++y) {
-            std::memcpy(frame.rgba.data() + rowBytes * y,
+            std::memcpy(captured.rgba.data() + rowBytes * y,
                 pixels + static_cast<std::size_t>(mapped.RowPitch) * y, rowBytes);
         }
-        return frame;
+        return captured;
     }
 };
 
