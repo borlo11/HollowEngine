@@ -14,15 +14,24 @@ Input::Input(Logger& logger, SDL_Window* window) : logger_(logger), window_(wind
     if (!window_) {
         throw std::invalid_argument("Input requires an SDL window.");
     }
-    relativeMode_ = SDL_SetWindowRelativeMouseMode(window_, true);
-    if (!relativeMode_) {
-        logger_.Info("Relative mouse mode unavailable: " + std::string(SDL_GetError()));
+    const bool enabled = SDL_SetWindowRelativeMouseMode(window_, true);
+    if (!enabled) {
+        logger_.Error("Could not enable relative mouse mode: " + std::string(SDL_GetError()));
+    }
+    relativeMode_ = enabled && SDL_GetWindowRelativeMouseMode(window_);
+    if (enabled && !relativeMode_) {
+        logger_.Error("Relative mouse mode did not become active after enabling.");
     }
 }
 
 Input::~Input() noexcept {
     if (window_ && relativeMode_) {
-        SDL_SetWindowRelativeMouseMode(window_, false);
+        const bool disabled = SDL_SetWindowRelativeMouseMode(window_, false);
+        if (!disabled) {
+            logger_.Error("Could not disable relative mouse mode during input shutdown: "
+                + std::string(SDL_GetError()));
+        }
+        relativeMode_ = disabled && SDL_GetWindowRelativeMouseMode(window_);
     }
 }
 
@@ -41,12 +50,26 @@ void Input::HandleEvent(const SDL_Event& event) {
         mouseDeltaY_ = 0.0f;
         discardNextMouseDelta_ = true;
         if (relativeMode_) {
-            SDL_SetWindowRelativeMouseMode(window_, false);
-            relativeMode_ = false;
+            const bool disabled = SDL_SetWindowRelativeMouseMode(window_, false);
+            if (!disabled) {
+                logger_.Error("Could not disable relative mouse mode after focus loss: "
+                    + std::string(SDL_GetError()));
+            }
+            relativeMode_ = disabled && SDL_GetWindowRelativeMouseMode(window_);
+            if (relativeMode_) {
+                logger_.Error("Relative mouse mode remained active after focus loss.");
+            }
         }
     } else {
         focused_ = true;
-        relativeMode_ = SDL_SetWindowRelativeMouseMode(window_, true);
+        if (!relativeMode_) {
+            const bool enabled = SDL_SetWindowRelativeMouseMode(window_, true);
+            if (!enabled) {
+                logger_.Error("Could not enable relative mouse mode after focus regain: "
+                    + std::string(SDL_GetError()));
+            }
+            relativeMode_ = enabled && SDL_GetWindowRelativeMouseMode(window_);
+        }
         discardNextMouseDelta_ = true;
     }
 }
@@ -77,5 +100,6 @@ bool Input::IsKeyDown(SDL_Scancode key) const noexcept {
 
 float Input::MouseDeltaX() const noexcept { return mouseDeltaX_; }
 float Input::MouseDeltaY() const noexcept { return mouseDeltaY_; }
+bool Input::RelativeMouseModeActive() const noexcept { return relativeMode_; }
 
 } // namespace hollow

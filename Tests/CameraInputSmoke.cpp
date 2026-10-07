@@ -86,6 +86,9 @@ void TestInputFocus() {
     hollow::SdlContext sdl(logger);
     hollow::Window window(logger, hollow::WindowConfig{});
     hollow::Input input(logger, window.Handle());
+    const bool initiallyRelative = input.RelativeMouseModeActive();
+    Require(initiallyRelative == SDL_GetWindowRelativeMouseMode(window.Handle()),
+            "Initial relative mouse mode state is inconsistent.");
 
     SDL_Event lost{};
     lost.type = SDL_EVENT_WINDOW_FOCUS_LOST;
@@ -102,6 +105,17 @@ void TestInputFocus() {
     input.HandleEvent(gained);
     input.Update();
     Require(!input.IsKeyDown(SDL_SCANCODE_W), "Input became stuck after focus regain.");
+    Require(input.RelativeMouseModeActive() == SDL_GetWindowRelativeMouseMode(window.Handle()),
+            "Synthetic focus regain left relative mouse mode state inconsistent.");
+
+    const bool actualFocus = (SDL_GetWindowFlags(window.Handle()) & SDL_WINDOW_INPUT_FOCUS) != 0;
+    if (actualFocus) {
+        Require(input.RelativeMouseModeActive(),
+                "Focused window did not regain usable relative mouse mode.");
+    } else {
+        std::cout << "INFO: synthetic focus test completed; OS window was not focused, "
+                     "so relative mode usability was not asserted.\n";
+    }
 }
 }
 
