@@ -8,6 +8,7 @@
 #include <SDL3/SDL_error.h>
 #include <SDL3/SDL_properties.h>
 
+#include <algorithm>
 #include <cstddef>
 #include <cstdint>
 #include <iomanip>
@@ -157,8 +158,8 @@ D3D11Renderer::~D3D11Renderer() noexcept {
 }
 
 VertexBuffer D3D11Renderer::CreateVertexBuffer(std::span<const ColoredVertex> vertices) {
-    if (vertices.empty() || vertices.size() % 3 != 0) {
-        throw std::invalid_argument("A triangle-list vertex buffer requires a nonempty multiple of three vertices.");
+    if (vertices.empty()) {
+        throw std::invalid_argument("A vertex buffer requires at least one vertex.");
     }
     if (vertices.size() > std::numeric_limits<UINT>::max() / sizeof(ColoredVertex)) {
         throw std::invalid_argument("Vertex buffer byte size exceeds the Direct3D 11 buffer limit.");
@@ -175,7 +176,68 @@ VertexBuffer D3D11Renderer::CreateVertexBuffer(std::span<const ColoredVertex> ve
         "ID3D11Device::CreateBuffer (colored vertices)");
     logger_.Info("Immutable vertex buffer created: " + std::to_string(vertices.size())
         + " vertices.");
-    return VertexBuffer(std::move(buffer), static_cast<UINT>(vertices.size()));
+    return VertexBuffer(std::move(buffer), static_cast<std::uint32_t>(vertices.size()));
+}
+
+IndexBuffer D3D11Renderer::CreateIndexBuffer(std::span<const std::uint32_t> indices) {
+    if (indices.empty() || indices.size() % 3 != 0) {
+        throw std::invalid_argument("An index-list buffer requires a nonempty multiple of three indices.");
+    }
+    if (indices.size() > std::numeric_limits<UINT>::max() / sizeof(std::uint32_t)) {
+        throw std::invalid_argument("Index buffer byte size exceeds the Direct3D 11 buffer limit.");
+    }
+    std::uint32_t maxIndex = 0;
+    for (const auto index : indices) {
+        maxIndex = (std::max)(maxIndex, index);
+    }
+    D3D11_BUFFER_DESC description{};
+    description.ByteWidth = static_cast<UINT>(indices.size_bytes());
+    description.Usage = D3D11_USAGE_IMMUTABLE;
+    description.BindFlags = D3D11_BIND_INDEX_BUFFER;
+    D3D11_SUBRESOURCE_DATA initialData{};
+    initialData.pSysMem = indices.data();
+    Microsoft::WRL::ComPtr<ID3D11Buffer> buffer;
+    Check(device_->CreateBuffer(&description, &initialData, buffer.GetAddressOf()),
+        "ID3D11Device::CreateBuffer (indices)");
+    return IndexBuffer(std::move(buffer), static_cast<std::uint32_t>(indices.size()), maxIndex);
+}
+
+MeshHandle D3D11Renderer::CreateMesh(VertexBuffer&& vertices) {
+    if (!vertices.buffer_) {
+        throw std::invalid_argument("Cannot create a mesh from a moved-from vertex buffer.");
+    }
+    if (vertices.VertexCount() % 3 != 0) {
+        throw std::invalid_argument("A non-indexed mesh requires a multiple of three vertices.");
+    }
+    Microsoft::WRL::ComPtr<ID3D11Device> bufferDevice;
+    vertices.buffer_->GetDevice(bufferDevice.GetAddressOf());
+    if (bufferDevice.Get() != device_.Get()) {
+        throw std::invalid_argument("Vertex buffer belongs to a different Direct3D 11 device.");
+    }
+    return MeshHandle(new Mesh(std::move(vertices)));
+}
+
+MeshHandle D3D11Renderer::CreateMesh(VertexBuffer&& vertices, IndexBuffer&& indices) {
+    if (!vertices.buffer_) {
+        throw std::invalid_argument("Cannot create a mesh from a moved-from vertex buffer.");
+    }
+    if (!indices.buffer_) {
+        throw std::invalid_argument("Cannot create a mesh from a moved-from index buffer.");
+    }
+    Microsoft::WRL::ComPtr<ID3D11Device> vertexDevice;
+    vertices.buffer_->GetDevice(vertexDevice.GetAddressOf());
+    if (vertexDevice.Get() != device_.Get()) {
+        throw std::invalid_argument("Vertex buffer belongs to a different Direct3D 11 device.");
+    }
+    Microsoft::WRL::ComPtr<ID3D11Device> indexDevice;
+    indices.buffer_->GetDevice(indexDevice.GetAddressOf());
+    if (indexDevice.Get() != device_.Get()) {
+        throw std::invalid_argument("Index buffer belongs to a different Direct3D 11 device.");
+    }
+    if (indices.maxIndex_ >= vertices.VertexCount()) {
+        throw std::invalid_argument("Mesh index exceeds the vertex buffer range.");
+    }
+    return MeshHandle(new Mesh(std::move(vertices), std::move(indices)));
 }
 
 float D3D11Renderer::AspectRatio() const {
@@ -193,18 +255,35 @@ float D3D11Renderer::AspectRatio() const {
     return static_cast<float>(width) / static_cast<float>(height);
 }
 
-bool D3D11Renderer::RenderFrame(const std::array<float, 4>& clearColor,
-        const VertexBuffer* geometry, const RenderTransform& transform) {
-    if (geometry) {
-        if (!geometry->buffer_) {
-            throw std::invalid_argument("Cannot render a moved-from vertex buffer.");
+void D3D11Renderer::ValidateItems(std::span<const RenderItem> items) const {
+    for (const auto& item : items) {
+        if (!item.mesh) {
+            throw std::invalid_argument("A render item requires a non-null mesh.");
         }
-        Microsoft::WRL::ComPtr<ID3D11Device> bufferDevice;
-        geometry->buffer_->GetDevice(bufferDevice.GetAddressOf());
-        if (bufferDevice.Get() != device_.Get()) {
-            throw std::invalid_argument("Vertex buffer belongs to a different Direct3D 11 device.");
+        if (!item.mesh->vertices_.buffer_) {
+            throw std::invalid_argument("A render item contains a moved-from mesh.");
+        }
+        Microsoft::WRL::ComPtr<ID3D11Device> vertexDevice;
+        item.mesh->vertices_.buffer_->GetDevice(vertexDevice.GetAddressOf());
+        if (vertexDevice.Get() != device_.Get()) {
+            throw std::invalid_argument("Render item mesh belongs to a different Direct3D 11 device.");
+        }
+        if (item.mesh->indices_) {
+            if (!item.mesh->indices_->buffer_) {
+                throw std::invalid_argument("A render item contains a moved-from index buffer.");
+            }
+            Microsoft::WRL::ComPtr<ID3D11Device> indexDevice;
+            item.mesh->indices_->buffer_->GetDevice(indexDevice.GetAddressOf());
+            if (indexDevice.Get() != device_.Get()) {
+                throw std::invalid_argument("Render item index buffer belongs to a different Direct3D 11 device.");
+            }
         }
     }
+}
+
+bool D3D11Renderer::RenderFrame(const std::array<float, 4>& clearColor,
+        std::span<const RenderItem> items, const FrameMatrices& frame) {
+    ValidateItems(items);
 
     const SDL_WindowFlags flags = SDL_GetWindowFlags(window_);
     if ((flags & (SDL_WINDOW_MINIMIZED | SDL_WINDOW_HIDDEN)) != 0) {
@@ -233,7 +312,7 @@ bool D3D11Renderer::RenderFrame(const std::array<float, 4>& clearColor,
         Resize(static_cast<UINT>(width), static_cast<UINT>(height));
     }
 
-    DrawFrame(clearColor, geometry, transform);
+    DrawFrame(clearColor, items, frame);
     const HRESULT result = swapChain_->Present(1, 0);
     if (result == DXGI_STATUS_OCCLUDED) {
         occluded_ = true;
@@ -244,28 +323,39 @@ bool D3D11Renderer::RenderFrame(const std::array<float, 4>& clearColor,
 }
 
 void D3D11Renderer::DrawFrame(const std::array<float, 4>& clearColor,
-        const VertexBuffer* geometry, const RenderTransform& transform) {
+        std::span<const RenderItem> items, const FrameMatrices& frame) {
     // Flip-model presentation unbinds the back buffer; bind it again every frame.
     ID3D11RenderTargetView* target = renderTarget_.Get();
     context_->OMSetRenderTargets(1, &target, depthStencilView_.Get());
     context_->OMSetDepthStencilState(depthStencilState_.Get(), 0);
     context_->ClearRenderTargetView(target, clearColor.data());
     context_->ClearDepthStencilView(depthStencilView_.Get(), D3D11_CLEAR_DEPTH, 1.0f, 0);
-    if (geometry) {
+    const DirectX::XMMATRIX viewProjection = DirectX::XMLoadFloat4x4(&frame.view)
+        * DirectX::XMLoadFloat4x4(&frame.projection);
+    ID3D11Buffer* constants = transformBuffer_.Get();
+    context_->VSSetConstantBuffers(0, 1, &constants);
+    context_->IASetInputLayout(inputLayout_.Get());
+    context_->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
+    context_->VSSetShader(vertexShader_.Get(), nullptr, 0);
+    context_->PSSetShader(pixelShader_.Get(), nullptr, 0);
+    context_->RSSetState(rasterizerState_.Get());
+    constexpr UINT stride = sizeof(ColoredVertex);
+    constexpr UINT offset = 0;
+    for (const auto& item : items) {
+        const DirectX::XMMATRIX world = DirectX::XMLoadFloat4x4(&item.world);
+        RenderTransform transform{};
+        DirectX::XMStoreFloat4x4(&transform.worldViewProjection, world * viewProjection);
         context_->UpdateSubresource(transformBuffer_.Get(), 0, nullptr,
             &transform.worldViewProjection, 0, 0);
-        ID3D11Buffer* constants = transformBuffer_.Get();
-        context_->VSSetConstantBuffers(0, 1, &constants);
-        ID3D11Buffer* buffer = geometry->buffer_.Get();
-        constexpr UINT stride = sizeof(ColoredVertex);
-        constexpr UINT offset = 0;
-        context_->IASetInputLayout(inputLayout_.Get());
-        context_->IASetVertexBuffers(0, 1, &buffer, &stride, &offset);
-        context_->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
-        context_->VSSetShader(vertexShader_.Get(), nullptr, 0);
-        context_->PSSetShader(pixelShader_.Get(), nullptr, 0);
-        context_->RSSetState(rasterizerState_.Get());
-        context_->Draw(geometry->vertexCount_, 0);
+        ID3D11Buffer* vertexBuffer = item.mesh->vertices_.buffer_.Get();
+        context_->IASetVertexBuffers(0, 1, &vertexBuffer, &stride, &offset);
+        if (item.mesh->indices_) {
+            context_->IASetIndexBuffer(item.mesh->indices_->buffer_.Get(), DXGI_FORMAT_R32_UINT, 0);
+            context_->DrawIndexed(item.mesh->indices_->IndexCount(), 0, 0);
+        } else {
+            context_->IASetIndexBuffer(nullptr, DXGI_FORMAT_R32_UINT, 0);
+            context_->Draw(item.mesh->vertices_.VertexCount(), 0);
+        }
     }
 }
 

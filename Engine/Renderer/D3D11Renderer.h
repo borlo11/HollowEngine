@@ -1,6 +1,10 @@
 #pragma once
 
 #include "Engine/Renderer/ColoredVertex.h"
+#include "Engine/Renderer/FrameMatrices.h"
+#include "Engine/Renderer/IndexBuffer.h"
+#include "Engine/Renderer/Mesh.h"
+#include "Engine/Renderer/RenderItem.h"
 #include "Engine/Renderer/RenderTransform.h"
 #include "Engine/Renderer/VertexBuffer.h"
 
@@ -13,6 +17,7 @@
 #include <array>
 #include <span>
 #include <string_view>
+#include <cstdint>
 
 namespace hollow {
 
@@ -30,9 +35,12 @@ public:
     D3D11Renderer& operator=(D3D11Renderer&&) = delete;
 
     [[nodiscard]] VertexBuffer CreateVertexBuffer(std::span<const ColoredVertex> vertices);
+    [[nodiscard]] IndexBuffer CreateIndexBuffer(std::span<const std::uint32_t> indices);
+    [[nodiscard]] MeshHandle CreateMesh(VertexBuffer&& vertices);
+    [[nodiscard]] MeshHandle CreateMesh(VertexBuffer&& vertices, IndexBuffer&& indices);
     [[nodiscard]] float AspectRatio() const;
     [[nodiscard]] bool RenderFrame(const std::array<float, 4>& clearColor,
-        const VertexBuffer* geometry = nullptr, const RenderTransform& transform = {});
+        std::span<const RenderItem> items = {}, const FrameMatrices& frame = {});
 
 private:
     friend struct RendererTestAccess;
@@ -40,8 +48,9 @@ private:
     void Check(HRESULT result, std::string_view operation) const;
     void CreateRenderTarget();
     void CreateColorPipeline();
-    void DrawFrame(const std::array<float, 4>& clearColor, const VertexBuffer* geometry,
-        const RenderTransform& transform = {});
+    void ValidateItems(std::span<const RenderItem> items) const;
+    void DrawFrame(const std::array<float, 4>& clearColor,
+        std::span<const RenderItem> items, const FrameMatrices& frame);
     void Resize(UINT width, UINT height);
 
     Logger& logger_;

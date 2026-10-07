@@ -3,6 +3,7 @@
 #include <d3d11.h>
 #include <wrl/client.h>
 
+#include <cstdint>
 #include <utility>
 
 namespace hollow {
@@ -13,18 +14,29 @@ class VertexBuffer final {
 public:
     VertexBuffer(const VertexBuffer&) = delete;
     VertexBuffer& operator=(const VertexBuffer&) = delete;
-    VertexBuffer(VertexBuffer&&) noexcept = default;
-    VertexBuffer& operator=(VertexBuffer&&) noexcept = default;
+    VertexBuffer(VertexBuffer&& other) noexcept
+        : buffer_(std::move(other.buffer_)), vertexCount_(other.vertexCount_) {
+        other.vertexCount_ = 0;
+    }
+    VertexBuffer& operator=(VertexBuffer&& other) noexcept {
+        if (this != &other) {
+            buffer_ = std::move(other.buffer_);
+            vertexCount_ = other.vertexCount_;
+            other.vertexCount_ = 0;
+        }
+        return *this;
+    }
     ~VertexBuffer() = default;
+
+    [[nodiscard]] std::uint32_t VertexCount() const noexcept { return vertexCount_; }
 
 private:
     friend class D3D11Renderer;
-
-    VertexBuffer(Microsoft::WRL::ComPtr<ID3D11Buffer> buffer, UINT vertexCount) noexcept
+    VertexBuffer(Microsoft::WRL::ComPtr<ID3D11Buffer> buffer, std::uint32_t vertexCount) noexcept
         : buffer_(std::move(buffer)), vertexCount_(vertexCount) {}
 
     Microsoft::WRL::ComPtr<ID3D11Buffer> buffer_;
-    UINT vertexCount_;
+    std::uint32_t vertexCount_ = 0;
 };
 
 } // namespace hollow
