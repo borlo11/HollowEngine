@@ -472,4 +472,23 @@ File modificati o aggiunti: `CMakeLists.txt`, `README.md`, `PC_CHECK.md`,
 `Game/HollowGame.cpp`, `Game/HollowGame.h`, `Game/SceneGeometry.h` e
 `Engine/Core/Window.h`. L'archivio 0.04 è stato creato prima delle modifiche.
 
+### Hardening 0.05
+
+La scena è ora statica: `world = XMMatrixIdentity()` e terreno/cubo non ruotano.
+La locomozione normalizza il vettore tridimensionale locale, quindi diagonali e
+movimento verticale mantengono la stessa velocità. La Camera limita localmente il
+delta della locomozione a **0,1 secondi**: questo limite non modifica il delta globale
+di `FrameClock` e impedisce teletrasporti dopo stall, debugger o transizioni di focus.
+Il limite è abbastanza breve da coprire un singolo frame perso, ma abbastanza ampio
+da non alterare il movimento normale a 60/144/240 Hz.
+
+Gli eventi `SDL_EVENT_WINDOW_FOCUS_LOST/GAINED` sono filtrati sulla finestra del gioco.
+Durante la perdita di focus tastiera e mouse sono neutralizzati; al recupero il mouse
+relativo viene riattivato e il primo delta pendente viene scartato per evitare input
+stuck o scatti della visuale.
+
+La suite `Hollow.CameraInputSmoke` verifica posizione iniziale, movimento forward/right,
+timestep, normalizzazione 2D/3D, pitch clamp, yaw wrapping, finitezza della View e
+neutralizzazione dopo perdita di focus.
+
 La milestone termina alla **0.05** e attende approvazione prima di iniziare la 0.06.

@@ -1,5 +1,6 @@
 #pragma once
 
+#include <SDL3/SDL_events.h>
 #include <SDL3/SDL_keyboard.h>
 #include <SDL3/SDL_mouse.h>
 #include <SDL3/SDL_video.h>
@@ -16,6 +17,7 @@ public:
     Input(const Input&) = delete;
     Input& operator=(const Input&) = delete;
 
+    void HandleEvent(const SDL_Event& event);
     void Update();
     [[nodiscard]] bool IsKeyDown(SDL_Scancode key) const noexcept;
     [[nodiscard]] float MouseDeltaX() const noexcept;
@@ -29,6 +31,8 @@ private:
     float mouseDeltaX_ = 0.0f;
     float mouseDeltaY_ = 0.0f;
     bool relativeMode_ = false;
+    bool focused_ = true;
+    bool discardNextMouseDelta_ = false;
 };
 
 } // namespace hollow

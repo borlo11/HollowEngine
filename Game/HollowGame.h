@@ -30,7 +30,6 @@ private:
     Camera camera_;
     VertexBuffer scene_;
     RenderTransform transform_;
-    double rotationRadians_ = 0.35;
     double sampleSeconds_ = 0.0;
     std::uint64_t sampleFrames_ = 0;
 };

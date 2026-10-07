@@ -165,7 +165,23 @@ il cubo. Non sono stati aggiunti NPC, veicoli, multiplayer, inventario, città,
 terrain procedurale, editor o streaming.
 
 Risultati registrati il 7 ottobre 2026: build Debug/Release riuscite, test 4/4
-complessivi passati e avvio/chiusura Debug/Release riusciti. I test automatici
+complessivi passati e avvio/chiusura Debug/Release riusciti.
+
+### Hardening 0.05
+
+La scena usa `XMMatrixIdentity()` per `world`; il terreno non ruota più insieme al
+cubo. `Camera::Move` normalizza il vettore forward/right/vertical e limita soltanto
+il delta locale della locomozione a 0,1 s. `Camera::Look` mantiene il pitch clamp e
+riporta lo yaw tramite `std::remainder` nell'intervallo [-pi, pi].
+
+`Input` riceve gli eventi focus dal loop centrale, filtra il `windowID`, neutralizza
+lo stato durante `SDL_EVENT_WINDOW_FOCUS_LOST`, riattiva il relative mouse mode su
+`SDL_EVENT_WINDOW_FOCUS_GAINED` e scarta il delta del primo frame.
+
+Aggiunto `Hollow.CameraInputSmoke`, con test per posizione iniziale, forward/right,
+timestep, normalizzazione diagonale e tridimensionale, pitch, yaw, matrice View
+finita e focus. Il test viene eseguito in Debug e Release insieme agli smoke test
+esistenti. I test automatici
 esistenti coprono la base runtime e il renderer GPU; non verificano ancora in
 modo specifico movimento Camera e input relativo. La cattura 0.04 descritta
 sopra è storica e non mostra la scena interattiva 0.05.

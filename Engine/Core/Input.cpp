@@ -26,18 +26,53 @@ Input::~Input() noexcept {
     }
 }
 
+void Input::HandleEvent(const SDL_Event& event) {
+    if (event.type != SDL_EVENT_WINDOW_FOCUS_LOST &&
+        event.type != SDL_EVENT_WINDOW_FOCUS_GAINED) {
+        return;
+    }
+    if (event.window.windowID != SDL_GetWindowID(window_)) {
+        return;
+    }
+
+    if (event.type == SDL_EVENT_WINDOW_FOCUS_LOST) {
+        focused_ = false;
+        mouseDeltaX_ = 0.0f;
+        mouseDeltaY_ = 0.0f;
+        discardNextMouseDelta_ = true;
+        if (relativeMode_) {
+            SDL_SetWindowRelativeMouseMode(window_, false);
+            relativeMode_ = false;
+        }
+    } else {
+        focused_ = true;
+        relativeMode_ = SDL_SetWindowRelativeMouseMode(window_, true);
+        discardNextMouseDelta_ = true;
+    }
+}
+
 void Input::Update() {
     SDL_PumpEvents();
+    if ((SDL_GetWindowFlags(window_) & SDL_WINDOW_INPUT_FOCUS) == 0) {
+        focused_ = false;
+        mouseDeltaX_ = 0.0f;
+        mouseDeltaY_ = 0.0f;
+    }
     keyboardState_ = SDL_GetKeyboardState(&keyboardCount_);
     mouseDeltaX_ = 0.0f;
     mouseDeltaY_ = 0.0f;
-    if (relativeMode_) {
+    if (focused_ && relativeMode_) {
         SDL_GetRelativeMouseState(&mouseDeltaX_, &mouseDeltaY_);
+        if (discardNextMouseDelta_) {
+            mouseDeltaX_ = 0.0f;
+            mouseDeltaY_ = 0.0f;
+            discardNextMouseDelta_ = false;
+        }
     }
 }
 
 bool Input::IsKeyDown(SDL_Scancode key) const noexcept {
-    return keyboardState_ && key >= 0 && key < keyboardCount_ && keyboardState_[key];
+    return focused_ && keyboardState_ && key >= 0 && key < keyboardCount_ && keyboardState_[key];
 }
 
 float Input::MouseDeltaX() const noexcept { return mouseDeltaX_; }
