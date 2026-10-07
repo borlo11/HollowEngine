@@ -167,6 +167,9 @@ void CheckMoveSemantics(hollow::D3D11Renderer& renderer) {
 
     auto movedMesh = renderer.CreateMesh(std::move(destination), std::move(indexDestination));
     Require(movedMesh && movedMesh->IsIndexed(), "Moved-to buffers did not render as mesh.");
+    std::array<hollow::RenderItem, 1> movedItem{{{movedMesh}}};
+    const auto movedFrame = Capture(renderer, movedItem, IdentityFrame());
+    RequirePixel(movedFrame, 400, 300, {255, 255, 255, 255}, 3, "rendered moved-to mesh");
     RequireInvalidArgument([&] { (void)renderer.CreateMesh(std::move(source)); },
         "Moved-from vertex buffer was accepted.");
 }
@@ -339,9 +342,14 @@ void CheckRenderer(hollow::Logger& logger, const char* capturePath) {
     hollow::D3D11Renderer secondRenderer(logger, secondWindow.Handle());
     auto foreignVertex = secondRenderer.CreateVertexBuffer(Triangle);
     auto foreignIndex = secondRenderer.CreateIndexBuffer(std::array<std::uint32_t, 3>{{0,1,2}});
+    auto foreignMesh = secondRenderer.CreateMesh(std::move(foreignVertex), std::move(foreignIndex));
+    std::array<hollow::RenderItem, 1> foreignItem{{{foreignMesh}}};
+    RequireInvalidArgument([&] { (void)renderer.RenderFrame(ClearColor, foreignItem, identity); }, "Foreign RenderItem accepted.");
+    auto foreignVertexForFactory = secondRenderer.CreateVertexBuffer(Triangle);
+    auto foreignIndexForFactory = secondRenderer.CreateIndexBuffer(std::array<std::uint32_t, 3>{{0,1,2}});
     auto localVertex = renderer.CreateVertexBuffer(Triangle);
-    RequireInvalidArgument([&] { (void)renderer.CreateMesh(std::move(foreignVertex)); }, "Foreign vertex buffer accepted.");
-    RequireInvalidArgument([&] { (void)renderer.CreateMesh(std::move(localVertex), std::move(foreignIndex)); }, "Foreign index buffer accepted.");
+    RequireInvalidArgument([&] { (void)renderer.CreateMesh(std::move(foreignVertexForFactory)); }, "Foreign vertex buffer accepted.");
+    RequireInvalidArgument([&] { (void)renderer.CreateMesh(std::move(localVertex), std::move(foreignIndexForFactory)); }, "Foreign index buffer accepted.");
 }
 
 } // namespace

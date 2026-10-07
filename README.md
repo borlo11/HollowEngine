@@ -171,8 +171,10 @@ eventi e rendering rimangono sul thread principale.
   disegno della geometria fornita dal Game e `Present(1, 0)` con VSync.
 - Vertici con posizione `float3` e colore `float4`, input layout corrispondente,
   vertex buffer immutabile e primitive `TRIANGLELIST`. `VertexBuffer` usa RAII e
-  può essere spostato, non copiato. Buffer vuoti, liste incomplete e buffer già
-  spostati vengono rifiutati.
+  può essere spostato, non copiato. `CreateVertexBuffer` rifiuta soltanto uno span
+  vuoto; una mesh non-indexed richiede un numero di vertici multiplo di tre.
+  `CreateIndexBuffer` richiede una lista non vuota multipla di tre. I buffer
+  moved-from vengono rifiutati dalle factory e dalla submission.
 - Vertex shader e pixel shader HLSL, profili **`vs_5_0`** e **`ps_5_0`**. FXC
   genera header di bytecode distinti per Debug e Release sotto
   `build/<preset>/Engine/generated/<config>`. La build Debug usa `/Od /Zi`,
