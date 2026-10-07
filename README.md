@@ -177,6 +177,9 @@ eventi e rendering rimangono sul thread principale.
   genera header di bytecode distinti per Debug e Release sotto
   `build/<preset>/Engine/generated/<config>`. La build Debug usa `/Od /Zi`,
   la Release `/O3`; gli errori e i warning shader fanno fallire la build.
+  `CreateVertexBuffer` accetta ogni span non vuoto, inclusi quattro vertici; il
+  vincolo di conteggio multiplo di tre appartiene alla factory di `Mesh` non-indexed.
+  `CreateIndexBuffer` richiede invece una lista non vuota multipla di tre.
 - Rasterizzazione solida, facce anteriori in senso orario e back-face culling.
   Il piano usa 4 vertici e 6 indici; il cubo usa 24 vertici e 36 indici. Le due
   mesh sono create una volta all'avvio e il cubo è condiviso da tre item.
