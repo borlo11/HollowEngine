@@ -11,7 +11,7 @@
 
 int main(int, char*[]) {
     hollow::Logger logger(std::clog);
-    logger.Info("Starting Hollow Engine 0.06");
+    logger.Info("Starting Hollow Engine 0.07");
 
     try {
         {
@@ -20,7 +20,7 @@ int main(int, char*[]) {
             application.Run([&game](double deltaSeconds) { game.Update(deltaSeconds); },
                             game.RenderItems(), &game.Frame());
         }
-        logger.Info("Hollow Engine 0.06 stopped successfully");
+        logger.Info("Hollow Engine 0.07 stopped successfully");
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         logger.Error(std::string("Hollow Engine startup/runtime failure: ") + error.what());

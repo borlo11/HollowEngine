@@ -6,6 +6,7 @@
 #include "Engine/Renderer/Mesh.h"
 #include "Engine/Renderer/RenderItem.h"
 #include "Engine/Renderer/RenderTransform.h"
+#include "Engine/Renderer/Texture.h"
 #include "Engine/Renderer/VertexBuffer.h"
 
 #include <SDL3/SDL_video.h>
@@ -38,6 +39,11 @@ public:
     [[nodiscard]] IndexBuffer CreateIndexBuffer(std::span<const std::uint32_t> indices);
     [[nodiscard]] MeshHandle CreateMesh(VertexBuffer&& vertices);
     [[nodiscard]] MeshHandle CreateMesh(VertexBuffer&& vertices, IndexBuffer&& indices);
+    [[nodiscard]] std::shared_ptr<const Texture> CreateSolidTexture(
+        std::array<std::uint8_t, 4> rgba);
+    [[nodiscard]] MaterialHandle CreateMaterial(
+        DirectX::XMFLOAT4 baseColor = {1.0f, 1.0f, 1.0f, 1.0f},
+        std::shared_ptr<const Texture> texture = {});
     [[nodiscard]] float AspectRatio() const;
     [[nodiscard]] bool RenderFrame(const std::array<float, 4>& clearColor,
         std::span<const RenderItem> items = {}, const FrameMatrices& frame = {});
@@ -63,9 +69,11 @@ private:
     Microsoft::WRL::ComPtr<ID3D11DepthStencilView> depthStencilView_;
     Microsoft::WRL::ComPtr<ID3D11DepthStencilState> depthStencilState_;
     Microsoft::WRL::ComPtr<ID3D11Buffer> transformBuffer_;
+    Microsoft::WRL::ComPtr<ID3D11Buffer> materialBuffer_;
     Microsoft::WRL::ComPtr<ID3D11VertexShader> vertexShader_;
     Microsoft::WRL::ComPtr<ID3D11PixelShader> pixelShader_;
     Microsoft::WRL::ComPtr<ID3D11InputLayout> inputLayout_;
+    Microsoft::WRL::ComPtr<ID3D11SamplerState> samplerState_;
     Microsoft::WRL::ComPtr<ID3D11RasterizerState> rasterizerState_;
     UINT width_ = 0;
     UINT height_ = 0;

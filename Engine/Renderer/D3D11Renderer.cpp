@@ -9,6 +9,7 @@
 #include <SDL3/SDL_properties.h>
 
 #include <algorithm>
+#include <array>
 #include <cstddef>
 #include <cstdint>
 #include <iomanip>
@@ -17,6 +18,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <memory>
 #include <type_traits>
 #include <utility>
 
@@ -147,6 +149,8 @@ D3D11Renderer::~D3D11Renderer() noexcept {
     depthTexture_.Reset();
     depthStencilState_.Reset();
     transformBuffer_.Reset();
+    materialBuffer_.Reset();
+    samplerState_.Reset();
     rasterizerState_.Reset();
     inputLayout_.Reset();
     pixelShader_.Reset();
@@ -240,6 +244,33 @@ MeshHandle D3D11Renderer::CreateMesh(VertexBuffer&& vertices, IndexBuffer&& indi
     return MeshHandle(new Mesh(std::move(vertices), std::move(indices)));
 }
 
+std::shared_ptr<const Texture> D3D11Renderer::CreateSolidTexture(std::array<std::uint8_t, 4> rgba) {
+    D3D11_TEXTURE2D_DESC description{};
+    description.Width = 1;
+    description.Height = 1;
+    description.MipLevels = 1;
+    description.ArraySize = 1;
+    description.Format = DXGI_FORMAT_R8G8B8A8_UNORM;
+    description.SampleDesc.Count = 1;
+    description.Usage = D3D11_USAGE_IMMUTABLE;
+    description.BindFlags = D3D11_BIND_SHADER_RESOURCE;
+    D3D11_SUBRESOURCE_DATA data{};
+    data.pSysMem = rgba.data();
+    data.SysMemPitch = sizeof(rgba);
+    Microsoft::WRL::ComPtr<ID3D11Texture2D> resource;
+    Check(device_->CreateTexture2D(&description, &data, resource.GetAddressOf()),
+        "ID3D11Device::CreateTexture2D (solid texture)");
+    Microsoft::WRL::ComPtr<ID3D11ShaderResourceView> view;
+    Check(device_->CreateShaderResourceView(resource.Get(), nullptr, view.GetAddressOf()),
+        "ID3D11Device::CreateShaderResourceView (solid texture)");
+    return Texture::Create(std::move(resource), std::move(view));
+}
+
+MaterialHandle D3D11Renderer::CreateMaterial(DirectX::XMFLOAT4 baseColor,
+        std::shared_ptr<const Texture> texture) {
+    return Material::Create(baseColor, std::move(texture));
+}
+
 float D3D11Renderer::AspectRatio() const {
     int width = 0;
     int height = 0;
@@ -259,6 +290,9 @@ void D3D11Renderer::ValidateItems(std::span<const RenderItem> items) const {
     for (const auto& item : items) {
         if (!item.mesh) {
             throw std::invalid_argument("A render item requires a non-null mesh.");
+        }
+        if (item.material && item.material->HasTexture()) {
+            // Material texture ownership is immutable and validated at binding time.
         }
         if (!item.mesh->vertices_.buffer_) {
             throw std::invalid_argument("A render item contains a moved-from mesh.");
@@ -334,6 +368,11 @@ void D3D11Renderer::DrawFrame(const std::array<float, 4>& clearColor,
         * DirectX::XMLoadFloat4x4(&frame.projection);
     ID3D11Buffer* constants = transformBuffer_.Get();
     context_->VSSetConstantBuffers(0, 1, &constants);
+    ID3D11Buffer* materialConstants = materialBuffer_.Get();
+    context_->VSSetConstantBuffers(1, 1, &materialConstants);
+    context_->PSSetConstantBuffers(1, 1, &materialConstants);
+    ID3D11SamplerState* sampler = samplerState_.Get();
+    context_->PSSetSamplers(0, 1, &sampler);
     context_->IASetInputLayout(inputLayout_.Get());
     context_->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
     context_->VSSetShader(vertexShader_.Get(), nullptr, 0);
@@ -347,6 +386,17 @@ void D3D11Renderer::DrawFrame(const std::array<float, 4>& clearColor,
         DirectX::XMStoreFloat4x4(&transform.worldViewProjection, world * viewProjection);
         context_->UpdateSubresource(transformBuffer_.Get(), 0, nullptr,
             &transform.worldViewProjection, 0, 0);
+        struct MaterialConstants { DirectX::XMFLOAT4 baseColor; float hasTexture; float padding[3]; } material{};
+        if (item.material) {
+            material.baseColor = item.material->BaseColor();
+            material.hasTexture = item.material->HasTexture() ? 1.0f : 0.0f;
+        } else {
+            material.baseColor = {1.0f, 1.0f, 1.0f, 1.0f};
+        }
+        context_->UpdateSubresource(materialBuffer_.Get(), 0, nullptr, &material, 0, 0);
+        ID3D11ShaderResourceView* textureView = nullptr;
+        if (item.material && item.material->HasTexture()) textureView = item.material->texture_->view_.Get();
+        context_->PSSetShaderResources(0, 1, &textureView);
         ID3D11Buffer* vertexBuffer = item.mesh->vertices_.buffer_.Get();
         context_->IASetVertexBuffers(0, 1, &vertexBuffer, &stride, &offset);
         if (item.mesh->indices_) {
@@ -413,7 +463,9 @@ void D3D11Renderer::CreateColorPipeline() {
         {"POSITION", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0,
             static_cast<UINT>(offsetof(ColoredVertex, position)), D3D11_INPUT_PER_VERTEX_DATA, 0},
         {"COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0,
-            static_cast<UINT>(offsetof(ColoredVertex, color)), D3D11_INPUT_PER_VERTEX_DATA, 0}
+            static_cast<UINT>(offsetof(ColoredVertex, color)), D3D11_INPUT_PER_VERTEX_DATA, 0},
+        {"TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0,
+            static_cast<UINT>(offsetof(ColoredVertex, uv)), D3D11_INPUT_PER_VERTEX_DATA, 0}
     };
     Check(device_->CreateInputLayout(elements, static_cast<UINT>(std::size(elements)),
         HollowColoredVertexShader, sizeof(HollowColoredVertexShader), inputLayout_.GetAddressOf()),
@@ -432,6 +484,20 @@ void D3D11Renderer::CreateColorPipeline() {
     transformDescription.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
     Check(device_->CreateBuffer(&transformDescription, nullptr,
         transformBuffer_.GetAddressOf()), "ID3D11Device::CreateBuffer (render transform)");
+    D3D11_BUFFER_DESC materialDescription{};
+    materialDescription.ByteWidth = 32;
+    materialDescription.Usage = D3D11_USAGE_DEFAULT;
+    materialDescription.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+    Check(device_->CreateBuffer(&materialDescription, nullptr,
+        materialBuffer_.GetAddressOf()), "ID3D11Device::CreateBuffer (material)");
+    D3D11_SAMPLER_DESC samplerDescription{};
+    samplerDescription.Filter = D3D11_FILTER_MIN_MAG_MIP_POINT;
+    samplerDescription.AddressU = D3D11_TEXTURE_ADDRESS_WRAP;
+    samplerDescription.AddressV = D3D11_TEXTURE_ADDRESS_WRAP;
+    samplerDescription.AddressW = D3D11_TEXTURE_ADDRESS_WRAP;
+    samplerDescription.MaxLOD = D3D11_FLOAT32_MAX;
+    Check(device_->CreateSamplerState(&samplerDescription, samplerState_.GetAddressOf()),
+        "ID3D11Device::CreateSamplerState");
 
     CD3D11_DEPTH_STENCIL_DESC depthDescription(D3D11_DEFAULT);
     depthDescription.DepthEnable = TRUE;

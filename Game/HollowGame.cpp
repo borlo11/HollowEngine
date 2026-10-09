@@ -34,9 +34,13 @@ HollowGame::HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input)
     cubeMesh_ = renderer_.CreateMesh(std::move(cubeVertices), std::move(cubeIndices));
 
     items_[0].mesh = groundMesh_;
+    items_[0].material = renderer_.CreateMaterial({0.75f, 0.9f, 0.75f, 1.0f});
     items_[1].mesh = cubeMesh_;
+    items_[1].material = renderer_.CreateMaterial({1.0f, 0.95f, 0.9f, 1.0f});
     items_[2].mesh = cubeMesh_;
+    items_[2].material = items_[1].material;
     items_[3].mesh = cubeMesh_;
+    items_[3].material = items_[1].material;
     UpdateItems();
     UpdateFrame();
 }
