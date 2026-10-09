@@ -10,7 +10,7 @@ namespace hollow {
 class Logger;
 
 struct WindowConfig {
-    std::string title = "Hollow Engine 0.06";
+    std::string title = "Hollow Engine 0.07";
     int width = 1280;
     int height = 720;
 };

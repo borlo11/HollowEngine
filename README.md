@@ -1,6 +1,6 @@
-# Hollow Engine 0.06
+# Hollow Engine 0.07
 
-Engine minimale in C++20 per Windows x64, con Game separato. La **0.06** aggiunge
+Engine minimale in C++20 per Windows x64, con Game separato. La **0.07** aggiunge
 la fondazione di rendering della scena: mesh immutabili indexed/non-indexed, index
 buffer `uint32_t`, istanze `RenderItem` con world indipendenti, matrici comuni di
 frame e submission tramite `std::span<const RenderItem>`. La demo contiene un piano
@@ -208,7 +208,7 @@ eventi e rendering rimangono sul thread principale.
   device includono anche la relativa causa. Sono fatali: non è implementata la
   ricreazione del device.
 
-## Scena e controlli 0.06
+## Scena e controlli 0.07
 
 La scena contiene un piano indexed 100×100 unità e tre cubi condividenti la stessa mesh: centrale a (0, 0.75, 0), animato a (-3, 0.75, 3) e scalato a (3, 1.125, 5).
 La Camera parte da (0, 1.5, -4), guarda lungo +Z e usa la prospettiva della 0.04.
