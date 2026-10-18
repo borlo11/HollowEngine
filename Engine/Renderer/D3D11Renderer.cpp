@@ -270,6 +270,15 @@ MeshHandle D3D11Renderer::CreateMesh(VertexBuffer&& vertices, IndexBuffer&& indi
     return MeshHandle(new Mesh(std::move(vertices), std::move(indices)));
 }
 
+MeshHandle D3D11Renderer::CreateMesh(const MeshData& mesh) {
+    if (auto valid = ValidateMeshData(mesh); !valid) {
+        throw std::invalid_argument(valid.GetError().message);
+    }
+    VertexBuffer vertices = CreateVertexBuffer(mesh.vertices);
+    IndexBuffer indices = CreateIndexBuffer(mesh.indices);
+    return CreateMesh(std::move(vertices), std::move(indices));
+}
+
 TextureHandle D3D11Renderer::CreateTexture(const ImageData& image, const TextureOptions& options) {
     if (static_cast<unsigned>(options.colorSpace) > static_cast<unsigned>(ColorSpace::Linear)) {
         throw std::invalid_argument("Texture options contain an unknown color space.");

@@ -1,0 +1,15 @@
+# Statements the engine does not implement: each is reported once and the rest still loads.
+mtllib unsupported.mtl
+usemtl shiny
+v 0 0 0
+v 1 0 0
+v 0 1 0
+v 1 1 0 0.5
+v 0 0 1 0.2 0.4 0.6
+vp 0.5
+l 1 2
+l 2 3
+p 1
+s 1
+f 1 2 3
+curv 0 1 1 2 3

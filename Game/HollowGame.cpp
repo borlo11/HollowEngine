@@ -9,13 +9,22 @@
 #include <SDL3/SDL_scancode.h>
 
 #include <cmath>
+#include <cstddef>
 #include <iomanip>
 #include <numbers>
 #include <sstream>
+#include <utility>
 
 namespace hollow::game {
 
 namespace {
+// Render list layout (see HollowGame::items_): ground, centre cube, spinning cube, then the
+// parts of the obelisk.
+constexpr std::size_t SpinningCubeItem = 2;
+constexpr std::size_t FirstObeliskItem = 3;
+
+constexpr const char* ObeliskPath = "Models/hollow_obelisk.obj";
+
 DirectX::XMFLOAT4X4 World(DirectX::FXMMATRIX scale, DirectX::FXMMATRIX rotation,
                           DirectX::FXMMATRIX translation) {
     DirectX::XMFLOAT4X4 result{};
@@ -26,34 +35,45 @@ DirectX::XMFLOAT4X4 World(DirectX::FXMMATRIX scale, DirectX::FXMMATRIX rotation,
 
 HollowGame::HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input, AssetManager& assets)
     : logger_(logger), renderer_(renderer), input_(input) {
+    using namespace DirectX;
+
     auto groundVertices = renderer_.CreateVertexBuffer(GroundVertices);
     auto groundIndices = renderer_.CreateIndexBuffer(GroundIndices);
-    groundMesh_ = renderer_.CreateMesh(std::move(groundVertices), std::move(groundIndices));
+    const MeshHandle groundMesh = renderer_.CreateMesh(std::move(groundVertices), std::move(groundIndices));
 
     auto cubeVertices = renderer_.CreateVertexBuffer(CubeVertices);
     auto cubeIndices = renderer_.CreateIndexBuffer(CubeIndices);
-    cubeMesh_ = renderer_.CreateMesh(std::move(cubeVertices), std::move(cubeIndices));
+    const MeshHandle cubeMesh = renderer_.CreateMesh(std::move(cubeVertices), std::move(cubeIndices));
 
     // Both textures are shared: every cube uses one crate material, and a missing file is
     // reported once and replaced by the visible "missing texture" checker.
     const TextureHandle groundTexture = assets.LoadTextureOrFallback("Textures/hollow_ground.png");
     const TextureHandle crateTexture = assets.LoadTextureOrFallback("Textures/hollow_crate.png");
 
-    // Three materials: a nearly matte ground, a polished crate (the middle cube shows a clear
-    // Blinn-Phong highlight) and a dull crate shared by the other two cubes.
-    items_[0].mesh = groundMesh_;
-    items_[0].material = renderer_.CreateMaterial({0.85f, 0.95f, 0.85f, 1.0f}, groundTexture,
-        TextureSampling{}, SpecularParams{0.06f, 12.0f});
+    // The obelisk replaces the tall scaled cube of the earlier demo: an original model imported
+    // from an OBJ file at startup. A file that cannot be loaded is reported once in the log and
+    // replaced by the visible fallback box, so the scene never silently loses an object. The
+    // options give its stone a faint highlight (an MTL file cannot carry one in this engine).
+    obelisk_ = assets.LoadModelOrFallback(ObeliskPath, ModelOptions{SpecularParams{0.15f, 16.0f}, {}});
+
+    // Three procedural materials: a nearly matte ground, a polished crate (the middle cube shows a
+    // clear Blinn-Phong highlight) and a dull crate shared by the spinning cube.
+    const MaterialHandle groundMaterial = renderer_.CreateMaterial({0.85f, 0.95f, 0.85f, 1.0f},
+        groundTexture, TextureSampling{}, SpecularParams{0.06f, 12.0f});
     const MaterialHandle polishedCrate = renderer_.CreateMaterial({1.0f, 1.0f, 1.0f, 1.0f},
         crateTexture, TextureSampling{}, SpecularParams{0.7f, 64.0f});
     const MaterialHandle dullCrate = renderer_.CreateMaterial({1.0f, 1.0f, 1.0f, 1.0f},
         crateTexture, TextureSampling{}, SpecularParams{0.12f, 8.0f});
-    items_[1].mesh = cubeMesh_;
-    items_[1].material = polishedCrate;
-    items_[2].mesh = cubeMesh_;
-    items_[2].material = dullCrate;
-    items_[3].mesh = cubeMesh_;
-    items_[3].material = dullCrate;
+
+    items_.reserve(FirstObeliskItem + obelisk_->Parts().size());
+    items_.push_back(RenderItem{groundMesh, World(XMMatrixIdentity(), XMMatrixIdentity(), XMMatrixIdentity()),
+        groundMaterial});
+    items_.push_back(RenderItem{cubeMesh, World(XMMatrixIdentity(), XMMatrixIdentity(),
+        XMMatrixTranslation(0.0f, 0.75f, 0.0f)), polishedCrate});
+    items_.push_back(RenderItem{cubeMesh, SpinningCubeWorld(), dullCrate});
+    // The model's origin is the centre of its base, so it stands on the ground at y = 0.
+    obelisk_->AppendRenderItems(World(XMMatrixIdentity(), XMMatrixRotationY(-0.5f),
+        XMMatrixTranslation(3.0f, 0.0f, 5.0f)), items_);
 
     // Cool ambient sky light, a warm sun from the upper left behind the camera (it travels toward
     // +X, -Y and +Z) and a weak cool fill from the right.
@@ -62,7 +82,6 @@ HollowGame::HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input, As
     lighting_.directionalLights[0] = DirectionalLight{{0.45f, -0.80f, 0.40f}, {1.00f, 0.95f, 0.85f}, 1.00f};
     lighting_.directionalLights[1] = DirectionalLight{{-0.60f, -0.30f, -0.70f}, {0.55f, 0.65f, 0.85f}, 0.30f};
     lighting_.directionalLightCount = 2;
-    UpdateItems();
     UpdateFrame();
 }
 
@@ -78,17 +97,10 @@ const FrameLighting& HollowGame::Lighting() const noexcept {
     return lighting_;
 }
 
-void HollowGame::UpdateItems() {
+DirectX::XMFLOAT4X4 HollowGame::SpinningCubeWorld() const {
     using namespace DirectX;
-    items_[0].world = XMFLOAT4X4{
-        1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f, 0.0f, 0.0f,
-        0.0f, 0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 1.0f};
-    items_[1].world = World(XMMatrixIdentity(), XMMatrixIdentity(),
-        XMMatrixTranslation(0.0f, 0.75f, 0.0f));
-    items_[2].world = World(XMMatrixIdentity(), XMMatrixRotationY(static_cast<float>(rotationRadians_)),
+    return World(XMMatrixIdentity(), XMMatrixRotationY(static_cast<float>(rotationRadians_)),
         XMMatrixTranslation(-3.0f, 0.75f, 3.0f));
-    items_[3].world = World(XMMatrixScaling(0.75f, 1.5f, 0.75f),
-        XMMatrixRotationY(-0.5f), XMMatrixTranslation(3.0f, 1.125f, 5.0f));
 }
 
 void HollowGame::UpdateFrame() {
@@ -109,7 +121,7 @@ void HollowGame::Update(double deltaSeconds) {
     camera_.Move(forward, right, vertical, static_cast<float>(deltaSeconds));
     rotationRadians_ = std::remainder(rotationRadians_ + deltaSeconds * 0.7,
         2.0 * std::numbers::pi);
-    UpdateItems();
+    items_[SpinningCubeItem].world = SpinningCubeWorld();
     UpdateFrame();
 
     sampleSeconds_ += deltaSeconds;

@@ -1,10 +1,11 @@
-# Controllo PC per Hollow Engine 0.09
+# Controllo PC per Hollow Engine 0.10
 
-Controllo toolchain e hardware della macchina locale. La 0.09 mantiene la
+Controllo toolchain e hardware della macchina locale. La 0.10 mantiene la
 configurazione Windows x64, MSVC, CMake 4.4.4, Windows SDK 10.0.26100.0, FXC,
 SDL3 3.4.18 e DirectX 11 della base approvata; dalla 0.08 usa le librerie di sistema
-`windowscodecs` e `ole32` del Windows SDK (decodifica WIC delle texture) e la 0.09 non aggiunge
-dipendenze (l'illuminazione è codice dell'engine e HLSL compilato da FXC).
+`windowscodecs` e `ole32` del Windows SDK (decodifica WIC delle texture). La 0.09 e la 0.10 non
+aggiungono dipendenze: l'illuminazione è codice dell'engine e HLSL compilato da FXC, e l'importatore
+OBJ/MTL è codice scritto per il progetto (nessuna libreria di terze parti).
 
 ## Hardware e toolchain
 
@@ -98,4 +99,81 @@ caricamento delle texture. I risultati della tabella sono quelli dei commit corr
 
 Le prove eseguite fuori da questo PC (MinGW-w64 e Wine nel container, controllo per mutazione,
 sanitizer su Linux) sono descritte in [README.md](README.md#verifica-della-009) e non sostituiscono
+quelle sopra.
+
+## Verifica reale della 0.10 su questo PC
+
+Eseguita il **19 ottobre 2026** (tra le 14:08 e le 14:12) con la toolchain della tabella sopra (MSVC
+19.51.36260.0 di Visual Studio 2026, CMake 4.4.4, Windows SDK 10.0.26100.0, FXC dello stesso SDK), nel
+**clone separato** del repository, in modo che il working tree principale non venisse toccato, e con una
+**build da zero**: la cartella `build/vs2026` è stata cancellata e poi sono stati eseguiti i comandi del
+README (`cmake --preset vs2026 '-DCMAKE_SYSTEM_VERSION=10.0.26100.0'`, build e `ctest` dei preset
+`vs2026-debug` e `vs2026-release`). Il commit portato nel clone è il commit di lavoro `dbea34f` (albero
+`bcfd0483ee57a472bc463d7f6f3e3ca7b5a29603`); dopo la verifica sono cambiati soltanto `README.md`,
+`PC_CHECK.md` e le catture in `Docs/`, non il codice.
+
+| Passo | Risultato |
+|---|---|
+| Configurazione | riuscita (38,5 s), FXC dell'SDK 10.0.26100.0 trovato |
+| Build Debug | riuscita (39,3 s), nessuna riga di warning o errore nel log |
+| Build Release | riuscita (30,9 s), nessuna riga di warning o errore nel log |
+| `ctest` Debug | 12/12 (8,5 s) |
+| `ctest` Release | 12/12 (3,1 s) |
+| `HollowGame.exe` Debug e Release | avviato su desktop, exit code 0 |
+
+I dodici test sono i dieci della 0.09 più `Hollow.MeshTests` (CPU) e `Hollow.ModelRenderTests` (lettura
+dei pixel dalla GPU reale, GTX 1080 Ti). Gli shader sono stati compilati da FXC senza messaggi.
+
+L'avvio del gioco è stato fatto su desktop per circa 7 secondi per configurazione, senza inviare alcun
+input: la finestra (titolo "Hollow Engine 0.10", 1280 x 720 di area client, VSync attivo, circa 240
+aggiornamenti al secondo) è stata catturata con `PrintWindow` (1296 x 759 con i bordi), poi chiusa con una
+normale richiesta di chiusura (non con Escape), e il processo è terminato da solo con exit code 0. Il log
+del motore mostra "Direct3D 11 hardware device: NVIDIA GeForce GTX 1080 Ti; feature level 11.1" con
+**debug layer attivo** in Debug e disattivato in Release, il caricamento delle tre texture e `Model
+loaded: Models/hollow_obelisk.obj (4 parts, 88 vertices, 42 triangles, 2 materials).`, nessuna riga
+`[WARN]` o `[ERROR]`. Un ascoltatore di `OutputDebugString` (il canale su cui scrive il debug layer
+Direct3D), verificato con una stringa di controllo scritta dallo script stesso, non ha ricevuto nessuna
+riga dal processo. Nella regione dell'obelisco la cattura Debug e quella Release differiscono di 1 pixel
+su 73.600.
+
+![Finestra di HollowGame 0.10 sul desktop di questo PC (PrintWindow, GTX 1080 Ti)](Docs/HollowEngine-0.10-pc.png)
+
+La cattura è la **finestra reale** sul desktop del PC, non un readback GPU dei test: il piano a lastre,
+due casse di legno (quella a sinistra gira) e l'obelisco importato da OBJ con basamento, gradino, fusto
+rastremato a corsi sfalsati e punta dorata; le facce rivolte al sole sono più chiare di quelle opposte
+e la muratura non è specchiata.
+
+**Difetto trovato da questa verifica (era del test, non del motore).** La prima esecuzione sul commit
+`73dc8e5` ha compilato e superato 11 test su 12, ma `Hollow.ModelRenderTests` falliva (1 test su 19,
+in Debug e in Release): `Quad_ObjWithTextureRendersLikeTheHandBuiltQuad` confronta pixel per pixel il quad
+importato da OBJ con quello costruito a mano e trovava **50 pixel diversi** (sotto Wine erano 0). Una
+traccia diagnostica temporanea, applicata solo al clone di verifica e poi rimossa, ha mostrato che sono
+tutti nella riga y = 412, da x = 550 a x = 599: il quad importato dava (255, 255, 0, 128), quello a mano
+(255, 255, 0, 255). In quella riga il centro del pixel cade esattamente sul bordo fra due texel
+(v = 56/64, il bordo superiore della zona con alpha 128 della texture di prova) e con il campionamento a
+punto la GPU può scegliere l'uno o l'altro a seconda dell'ultimo bit della coordinata interpolata, che
+dipende dalla triangolazione: il ventaglio dell'importatore parte dall'angolo in basso a sinistra, il quad
+a mano da quello in alto a sinistra. Un rasterizzatore software si era trovato d'accordo per caso. Il test
+ora esclude soltanto i pixel con lookup ambiguo (4 righe e 16 colonne, 6336 pixel su 120000, calcolati
+dalla geometria e verificati con un'asserzione) e confronta tutto il resto, compresi i pixel fuori dal
+quad, esattamente. Il commit `dbea34f` è quello con il test corretto, e i risultati della tabella sono i
+suoi.
+
+**Non verificato su questo PC** (non va considerato eseguito):
+
+- il controllo interattivo: WASD, mouse relativo, ridimensionamento, perdita e ripresa del focus ed
+  Escape non sono stati provati, perché nessun input è stato inviato alla finestra;
+- la reazione del debug layer a un errore reale: l'assenza di messaggi sopra è un'osservazione, non
+  una dimostrazione che il canale li avrebbe mostrati, perché non è stato provocato un messaggio vero;
+- il preset VS 2022 e altre macchine o GPU: il comportamento del campionamento sui bordi dei texel di
+  GPU AMD o Intel non è stato osservato (per questo il test esclude quei pixel invece di fidarsi
+  dell'accordo trovato qui);
+- una nuova build dei file di documentazione dell'ultimo commit: non contengono codice.
+
+Il repository principale su questo PC non è stato toccato: resta sul ramo `main`, al commit 0.07, e non
+contiene i commit della 0.08–0.10. Questi esistono per ora nel clone di verifica (rami `verify-*`) e nel
+container, dove vive il ramo di lavoro `hollow-0.08-0.12`; nulla è stato inviato al repository remoto.
+
+Le prove eseguite fuori da questo PC (MinGW-w64 e Wine nel container, controllo per mutazione,
+sanitizer su Linux) sono descritte in [README.md](README.md#verifica-della-010) e non sostituiscono
 quelle sopra.

@@ -3,13 +3,13 @@
 #include "Engine/Core/Input.h"
 #include "Engine/Renderer/FrameMatrices.h"
 #include "Engine/Renderer/Lighting.h"
-#include "Engine/Renderer/Mesh.h"
+#include "Engine/Renderer/Model.h"
 #include "Engine/Renderer/RenderItem.h"
 #include "Engine/World/Camera.h"
 
-#include <array>
 #include <cstdint>
 #include <span>
+#include <vector>
 
 namespace hollow {
 class AssetManager;
@@ -34,15 +34,19 @@ public:
 
 private:
     void UpdateFrame();
-    void UpdateItems();
+    [[nodiscard]] DirectX::XMFLOAT4X4 SpinningCubeWorld() const;
 
     Logger& logger_;
     D3D11Renderer& renderer_;
     Input& input_;
     Camera camera_;
-    MeshHandle groundMesh_;
-    MeshHandle cubeMesh_;
-    std::array<RenderItem, 4> items_{};
+    // The imported obelisk is kept as a model (not just as its render items) so its meshes,
+    // materials and texture stay alive for as long as the game does.
+    ModelHandle obelisk_;
+    // Built once in the constructor: the ground, two procedural cubes, then one item per part of
+    // the obelisk. Update() only rewrites the world matrix of the spinning cube, so the vector
+    // never reallocates and nothing is created per frame.
+    std::vector<RenderItem> items_;
     FrameMatrices frame_{};
     FrameLighting lighting_{};
     double rotationRadians_ = 0.35;

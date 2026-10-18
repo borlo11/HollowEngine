@@ -1,0 +1,5 @@
+# Material library of cube.obj: a brown tint and a texture (the texture file is not part of the
+# fixtures: loading model data does not open it).
+newmtl wood
+Kd 0.6 0.4 0.2
+map_Kd wood.png

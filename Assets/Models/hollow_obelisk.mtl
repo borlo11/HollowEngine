@@ -1,0 +1,9 @@
+# Materials of hollow_obelisk.obj. Only Kd and map_Kd are used by the engine.
+# The texture path is relative to this file.
+newmtl obelisk_stone
+Kd 1.0 1.0 1.0
+map_Kd ../Textures/hollow_stone.png
+
+newmtl obelisk_capstone
+Kd 1.0 0.86 0.5
+map_Kd ../Textures/hollow_stone.png

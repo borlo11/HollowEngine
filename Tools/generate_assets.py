@@ -24,6 +24,16 @@ Texture fixtures with exactly known pixels (used by the asset tests):
   hollow_npot.png      37x21 RGBA gradient (non-power-of-two sizes): R = (255 * x + 18) // 36,
                        G = (255 * y + 10) // 20 (integer division, i.e. rounded half up),
                        B = 64, A = 255.
+
+Static model (Assets/Models), loaded at runtime by the OBJ pipeline:
+
+  hollow_obelisk.obj/.mtl  A stepped obelisk, 3.9 m tall: plinth and step (boxes), a tapering
+      shaft (frustum) and a pyramid cap, as four closed parts with explicit normals and texture
+      coordinates in metres (one texture tile per metre). Two materials share hollow_stone.png:
+      plain stone (Kd 1 1 1) and a warm tint (Kd 1 0.86 0.5) for the cap. Written in the OBJ
+      convention (right-handed, counter-clockwise front faces, +Y up, V up from the bottom of the
+      image); the engine converts on import.
+  hollow_stone.png     128x128 RGB, tileable running-bond masonry used by the obelisk.
 """
 
 import os
@@ -34,6 +44,7 @@ from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "Assets", "Textures")
+MODELS = os.path.join(ROOT, "Assets", "Models")
 
 
 def save_png(array, name):
@@ -160,14 +171,227 @@ def make_crate(size=128):
     surface.save(os.path.join(OUT, "hollow_crate.png"), format="PNG", optimize=True)
 
 
+def periodic_noise(rng, size, cells):
+    """Smooth noise in [-1, 1] that wraps around on both axes, so the texture tiles."""
+    coarse = rng.uniform(-1.0, 1.0, (cells, cells))
+    coords = np.arange(size) * cells / size
+    low = np.floor(coords).astype(int) % cells
+    high = (low + 1) % cells
+    t = coords - np.floor(coords)
+    t = t * t * (3 - 2 * t)
+    rows = coarse[low][:, :] * (1 - t)[:, None] + coarse[high][:, :] * t[:, None]
+    return rows[:, low] * (1 - t)[None, :] + rows[:, high] * t[None, :]
+
+
+def make_stone(size=128, block_w=64, block_h=32, joint=2):
+    """Tileable masonry: running-bond blocks, recessed joints, a lit top edge, tint and grain."""
+    rng = np.random.RandomState(20260119)
+    base = np.array([0.64, 0.61, 0.55])
+    img = np.zeros((size, size, 3), dtype=np.float64)
+    ys, xs = np.mgrid[0:size, 0:size]
+    rows = ys // block_h
+    shifted_x = (xs - np.where(rows % 2 == 1, block_w // 2, 0)) % size   # odd rows are offset by half a block
+    cols = shifted_x // block_w
+    # One tint per block (the block grid wraps around, so the tint pattern tiles as well).
+    tints = rng.uniform(-0.07, 0.07, (size // block_h, size // block_w))
+    warm = rng.uniform(-0.025, 0.025, (size // block_h, size // block_w))
+    shade = tints[rows, cols][:, :, None] + np.stack([warm[rows, cols], 0 * warm[rows, cols], -warm[rows, cols]], axis=2)
+    img = base[None, None, :] + shade
+    img += 0.05 * periodic_noise(rng, size, 8)[:, :, None]           # weathering blotches
+    img += rng.normal(0.0, 0.018, (size, size, 1))                  # fine grain
+    inside_y = ys % block_h
+    inside_x = shifted_x % block_w
+    mortar = (inside_y < joint) | (inside_x < joint)
+    lit_edge = (~mortar) & ((inside_y == joint) | (inside_x == joint))   # first pixel row/column of a block
+    shadow_edge = (~mortar) & ((inside_y == block_h - 1) | (inside_x == block_w - 1))
+    img[lit_edge] += 0.07
+    img[shadow_edge] -= 0.06
+    img[mortar] = np.array([0.30, 0.29, 0.27]) + 0.03 * rng.normal(0.0, 1.0, (int(mortar.sum()), 1))
+    img = np.clip(img, 0.0, 1.0)
+    save_png((img * 255.0 + 0.5).astype(np.uint8), "hollow_stone.png")
+
+
+def fmt(value):
+    """Shortest exact-enough decimal for an OBJ coordinate (no trailing zeros, no '-0')."""
+    text = f"{value:.6f}".rstrip("0").rstrip(".")
+    return "0" if text in ("-0", "") else text
+
+
+def sub(a, b):
+    return tuple(x - y for x, y in zip(a, b))
+
+
+def dot(a, b):
+    return sum(x * y for x, y in zip(a, b))
+
+
+def cross(a, b):
+    return (a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0])
+
+
+def unit(a):
+    length = dot(a, a) ** 0.5
+    return tuple(x / length for x in a)
+
+
+class ObjWriter:
+    """Collects polygons per part and writes them as v/vt/vn faces. Every part is self-contained:
+    it has its own positions, texture coordinates and normals (indices are global and absolute,
+    as in any exported OBJ), so no part refers to data that another part defined."""
+
+    def __init__(self):
+        self.faces = []          # (part name, material, [(corner, uv, normal), ...])
+        self.part_order = []
+
+    def face(self, part, material, corners, right, up, tile=1.0):
+        """One polygon, counter-clockwise seen from outside. UVs: metres along `right`/`up` from
+        the first corner (the bottom-left one) divided by `tile`; the flat normal comes from the
+        corners, so the file needs no guessing."""
+        origin = corners[0]
+        normal = unit(cross(sub(corners[1], corners[0]), sub(corners[2], corners[0])))
+        entry = []
+        for corner in corners:
+            rel = sub(corner, origin)
+            uv = (dot(rel, right) / tile, dot(rel, up) / tile)
+            entry.append((tuple(round(c, 6) for c in corner), tuple(round(c, 6) for c in uv),
+                          tuple(round(c, 6) for c in normal)))
+        if part not in self.part_order:
+            self.part_order.append(part)
+        self.faces.append((part, material, entry))
+
+    def text(self, header):
+        """Parts one after the other, as exporters write them: "o", the part's positions, texture
+        coordinates and normals, "usemtl", then the faces."""
+        body = []
+        written = {"v": 0, "vt": 0, "vn": 0}      # entries written so far, for the global indices
+        for part in self.part_order:
+            faces = [f for f in self.faces if f[0] == part]
+            tables = {"v": {}, "vt": {}, "vn": {}}
+            lines = {"v": [], "vt": [], "vn": []}
+            face_lines = []
+            for _, _, entry in faces:
+                refs = []
+                for corner, uv, normal in entry:
+                    indices = []
+                    for kind, key in (("v", corner), ("vt", uv), ("vn", normal)):
+                        table = tables[kind]
+                        if key not in table:
+                            table[key] = written[kind] + len(table) + 1
+                            lines[kind].append(kind + " " + " ".join(fmt(c) for c in key))
+                        indices.append(table[key])
+                    refs.append("/".join(str(i) for i in indices))
+                face_lines.append("f " + " ".join(refs))
+            for kind in written:
+                written[kind] += len(tables[kind])
+            body.append(f"o {part}")
+            body.extend(lines["v"] + lines["vt"] + lines["vn"])
+            body.append(f"usemtl {faces[0][1]}")
+            body.extend(face_lines)
+        return "\n".join(list(header) + body) + "\n"
+
+
+def box_faces(model, part, material, lo, hi):
+    (x0, y0, z0), (x1, y1, z1) = lo, hi
+    model.face(part, material, [(x0, y0, z1), (x1, y0, z1), (x1, y1, z1), (x0, y1, z1)], (1, 0, 0), (0, 1, 0))      # +Z
+    model.face(part, material, [(x1, y0, z0), (x0, y0, z0), (x0, y1, z0), (x1, y1, z0)], (-1, 0, 0), (0, 1, 0))     # -Z
+    model.face(part, material, [(x1, y0, z1), (x1, y0, z0), (x1, y1, z0), (x1, y1, z1)], (0, 0, -1), (0, 1, 0))    # +X
+    model.face(part, material, [(x0, y0, z0), (x0, y0, z1), (x0, y1, z1), (x0, y1, z0)], (0, 0, 1), (0, 1, 0))     # -X
+    model.face(part, material, [(x0, y1, z1), (x1, y1, z1), (x1, y1, z0), (x0, y1, z0)], (1, 0, 0), (0, 0, -1))    # +Y
+    model.face(part, material, [(x0, y0, z0), (x1, y0, z0), (x1, y0, z1), (x0, y0, z1)], (1, 0, 0), (0, 0, 1))     # -Y
+
+
+def frustum_faces(model, part, material, y0, half0, y1, half1):
+    a, b = half0, half1
+    model.face(part, material, [(-a, y0, a), (a, y0, a), (b, y1, b), (-b, y1, b)], (1, 0, 0), (0, 1, 0))           # +Z
+    model.face(part, material, [(a, y0, -a), (-a, y0, -a), (-b, y1, -b), (b, y1, -b)], (-1, 0, 0), (0, 1, 0))      # -Z
+    model.face(part, material, [(a, y0, a), (a, y0, -a), (b, y1, -b), (b, y1, b)], (0, 0, -1), (0, 1, 0))          # +X
+    model.face(part, material, [(-a, y0, -a), (-a, y0, a), (-b, y1, b), (-b, y1, -b)], (0, 0, 1), (0, 1, 0))       # -X
+    model.face(part, material, [(-b, y1, b), (b, y1, b), (b, y1, -b), (-b, y1, -b)], (1, 0, 0), (0, 0, -1))       # top
+    model.face(part, material, [(-a, y0, -a), (a, y0, -a), (a, y0, a), (-a, y0, a)], (1, 0, 0), (0, 0, 1))        # bottom
+
+
+def pyramid_faces(model, part, material, y0, half, apex_y):
+    c = half
+    apex = (0.0, apex_y, 0.0)
+    model.face(part, material, [(-c, y0, c), (c, y0, c), apex], (1, 0, 0), (0, 1, 0))                             # +Z
+    model.face(part, material, [(c, y0, -c), (-c, y0, -c), apex], (-1, 0, 0), (0, 1, 0))                          # -Z
+    model.face(part, material, [(c, y0, c), (c, y0, -c), apex], (0, 0, -1), (0, 1, 0))                            # +X
+    model.face(part, material, [(-c, y0, -c), (-c, y0, c), apex], (0, 0, 1), (0, 1, 0))                           # -X
+    model.face(part, material, [(-c, y0, -c), (c, y0, -c), (c, y0, c), (-c, y0, c)], (1, 0, 0), (0, 0, 1))        # bottom
+
+
+def check_closed_and_outward(model):
+    """Self-check of the generated geometry: every part is a closed, consistently oriented solid
+    whose faces point away from its centre. A broken generator fails here, not in the game."""
+    for part in model.part_order:
+        edges = {}
+        points = []
+        for name, _, entry in model.faces:
+            if name != part:
+                continue
+            corners = [tuple(round(c, 6) for c in e[0]) for e in entry]
+            points.extend(corners)
+            for i in range(len(corners)):
+                edge = (corners[i], corners[(i + 1) % len(corners)])
+                edges[edge] = edges.get(edge, 0) + 1
+        for (a, b), count in edges.items():
+            assert count == 1, f"{part}: edge {a}->{b} is used {count} times"
+            assert edges.get((b, a), 0) == 1, f"{part}: edge {a}->{b} has no opposite edge (open or inconsistent surface)"
+        centre = tuple(sum(p[i] for p in set(points)) / len(set(points)) for i in range(3))
+        for name, _, entry in model.faces:
+            if name != part:
+                continue
+            corners = [e[0] for e in entry]
+            normal = unit(cross(sub(corners[1], corners[0]), sub(corners[2], corners[0])))
+            assert dot(normal, sub(corners[0], centre)) > 0, f"{part}: a face points toward the inside"
+
+
+def make_obelisk():
+    """Stepped obelisk. Dimensions in metres, origin at the centre of the base, +Y up."""
+    model = ObjWriter()
+    stone, capstone = "obelisk_stone", "obelisk_capstone"
+    box_faces(model, "plinth", stone, (-1.1, 0.0, -1.1), (1.1, 0.30, 1.1))
+    box_faces(model, "step", stone, (-0.8, 0.30, -0.8), (0.8, 0.60, 0.8))
+    frustum_faces(model, "shaft", stone, 0.60, 0.55, 3.30, 0.38)
+    pyramid_faces(model, "cap", capstone, 3.30, 0.38, 3.90)
+    check_closed_and_outward(model)
+
+    header = [
+        "# Hollow Obelisk - an original model of Hollow Engine, generated by Tools/generate_assets.py.",
+        "# Units: metres. Origin: centre of the base. +Y is up. Four closed parts: plinth, step, shaft, cap.",
+        "# Wavefront OBJ convention: right-handed, counter-clockwise front faces, V up from the bottom of the image.",
+        "# One texture tile per metre; two materials share Textures/hollow_stone.png (see hollow_obelisk.mtl).",
+        "mtllib hollow_obelisk.mtl",
+    ]
+    os.makedirs(MODELS, exist_ok=True)
+    with open(os.path.join(MODELS, "hollow_obelisk.obj"), "w", newline="\n", encoding="ascii") as handle:
+        handle.write(model.text(header))
+    mtl = (
+        "# Materials of hollow_obelisk.obj. Only Kd and map_Kd are used by the engine.\n"
+        "# The texture path is relative to this file.\n"
+        "newmtl obelisk_stone\n"
+        "Kd 1.0 1.0 1.0\n"
+        "map_Kd ../Textures/hollow_stone.png\n"
+        "\n"
+        "newmtl obelisk_capstone\n"
+        "Kd 1.0 0.86 0.5\n"
+        "map_Kd ../Textures/hollow_stone.png\n"
+    )
+    with open(os.path.join(MODELS, "hollow_obelisk.mtl"), "w", newline="\n", encoding="ascii") as handle:
+        handle.write(mtl)
+
+
 def main():
     os.makedirs(OUT, exist_ok=True)
     make_uvtest()
     make_small_formats()
     make_ground()
     make_crate()
-    for name in sorted(os.listdir(OUT)):
-        print(f"{name}: {os.path.getsize(os.path.join(OUT, name))} bytes")
+    make_stone()
+    make_obelisk()
+    for directory in (OUT, MODELS):
+        for name in sorted(os.listdir(directory)):
+            print(f"{os.path.basename(directory)}/{name}: {os.path.getsize(os.path.join(directory, name))} bytes")
     return 0
 
 

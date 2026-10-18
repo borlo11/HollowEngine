@@ -1,0 +1,6 @@
+# The smallest model: one triangle, positions only (no texture coordinates, no normals).
+# Counter-clockwise seen from +Z, as OBJ files are written.
+v 0 0 0
+v 1 0 0
+v 0 1 0
+f 1 2 3

@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Engine/Assets/ImageData.h"
+#include "Engine/Assets/MeshData.h"
 #include "Engine/Renderer/ColoredVertex.h"
 #include "Engine/Renderer/FrameMatrices.h"
 #include "Engine/Renderer/IndexBuffer.h"
@@ -44,6 +45,12 @@ public:
     [[nodiscard]] IndexBuffer CreateIndexBuffer(std::span<const std::uint32_t> indices);
     [[nodiscard]] MeshHandle CreateMesh(VertexBuffer&& vertices);
     [[nodiscard]] MeshHandle CreateMesh(VertexBuffer&& vertices, IndexBuffer&& indices);
+    // Uploads CPU mesh data (an imported model part, say) as an immutable indexed mesh. The data is
+    // validated first (ValidateMeshData: counts and limits, every index below the vertex count,
+    // finite attributes) and std::invalid_argument carries the reason - no Direct3D resource is
+    // created for a mesh that would not draw correctly. Throws std::runtime_error if Direct3D
+    // rejects the buffers.
+    [[nodiscard]] MeshHandle CreateMesh(const MeshData& mesh);
 
     // Uploads a decoded image as an immutable texture. The mip chain is generated on the CPU
     // (see BuildMipChain); sRGB textures use an *_SRGB format so filtering happens in linear

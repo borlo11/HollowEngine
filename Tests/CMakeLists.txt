@@ -25,6 +25,16 @@ set_target_properties(HollowCameraInputSmoke PROPERTIES FOLDER Tests)
 add_test(NAME Hollow.CameraInputSmoke COMMAND HollowCameraInputSmoke)
 set_tests_properties(Hollow.CameraInputSmoke PROPERTIES TIMEOUT 15 RUN_SERIAL TRUE)
 
+# Test-only files (deliberately malformed models, ...) are copied next to the executables like
+# Assets/, but into their own folder so that they never ship with the game.
+add_custom_target(HollowTestFixtures ALL
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory
+        "${CMAKE_CURRENT_SOURCE_DIR}/Fixtures" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/Fixtures"
+    COMMENT "Copying test fixtures to the runtime directory"
+    VERBATIM
+)
+set_target_properties(HollowTestFixtures PROPERTIES FOLDER Tests)
+
 # ---------------------------------------------------------------------------------------------
 # Tests added from 0.08 on. hollow_add_test builds one executable, registers one CTest test and
 # makes sure the Assets/ folder has been copied next to the executable before it runs.
@@ -43,7 +53,7 @@ function(hollow_add_test target)
     if(MSVC)
         target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8)
     endif()
-    add_dependencies(${target} HollowAssets)
+    add_dependencies(${target} HollowAssets HollowTestFixtures)
     set_target_properties(${target} PROPERTIES FOLDER Tests)
     add_test(NAME ${ARG_NAME} COMMAND ${target})
     set_tests_properties(${ARG_NAME} PROPERTIES TIMEOUT ${ARG_TIMEOUT})
@@ -91,4 +101,14 @@ hollow_add_test(HollowLightingMathTests
 hollow_add_test(HollowLightingRenderTests
     NAME Hollow.LightingRenderTests TIMEOUT 90 SERIAL
     SOURCES LightingRenderTests.cpp LightingOracle.h GpuTestSupport.h RendererTestAccess.h TestSupport.h
+    LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowMeshTests
+    NAME Hollow.MeshTests TIMEOUT 120
+    SOURCES MeshTests.cpp TestSupport.h TestFiles.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowModelRenderTests
+    NAME Hollow.ModelRenderTests TIMEOUT 120 SERIAL
+    SOURCES ModelRenderTests.cpp LightingOracle.h GpuTestSupport.h RendererTestAccess.h TestSupport.h TestFiles.h
     LIBRARIES Hollow::Engine)

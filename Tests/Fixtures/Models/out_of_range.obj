@@ -1,0 +1,5 @@
+# Corner 3 of the face names position 4, but only three positions exist.
+v 0 0 0
+v 1 0 0
+v 0 1 0
+f 1 2 4

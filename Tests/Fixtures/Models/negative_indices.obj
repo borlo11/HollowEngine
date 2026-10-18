@@ -1,0 +1,14 @@
+# Relative (negative) indices count back from the elements defined so far: -1 is the latest.
+# The second face refers to the three positions defined after the first face.
+v 0 0 0
+v 1 0 0
+v 0 1 0
+vt 0 0
+vt 1 0
+vt 0 1
+vn 0 0 1
+f -3/-3/-1 -2/-2/-1 -1/-1/-1
+v 0 0 -1
+v 1 0 -1
+v 0 1 -1
+f -3/-3/-1 -2/-2/-1 -1/-1/-1

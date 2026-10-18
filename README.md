@@ -1,15 +1,18 @@
-# Hollow Engine 0.09
+# Hollow Engine 0.10
 
-Engine minimale in C++20 per Windows x64, con Game separato. La **0.09** aggiunge
-l'illuminazione per pixel e i materiali avanzati: normali reali nei vertici (48 byte con
-`normal`), luce ambiente più fino a quattro luci direzionali con diffuso Lambert e
-speculare Blinn-Phong configurabile per materiale, matrice delle normali corretta anche con
-scala non uniforme, posizione della camera ricavata dalla view e costanti shader allineate e
-verificate. La demo mostra un piano e tre cubi texturizzati e illuminati. Restano il
-caricamento di texture della 0.08 (PNG, JPEG e BMP con WIC, mip chain, sampler,
-cache degli asset, pipeline colore sRGB), i fondamenti della 0.07 (mesh immutabili indexed e
-non-indexed, `RenderItem`, matrici di frame) e input SDL3, Camera, game loop, logging,
-VSync, ridimensionamento, depth buffer e gestione RAII.
+Engine minimale in C++20 per Windows x64, con Game separato. La **0.10** aggiunge la pipeline
+dei **modelli 3D statici**: un importatore Wavefront OBJ/MTL scritto da zero (poligoni
+triangolati, indici positivi e negativi, UV e normali mancanti, più oggetti e gruppi, file non
+validi rifiutati con il numero di riga), la deduplicazione dei vertici, la validazione degli
+indici prima di creare qualunque risorsa GPU, il caricamento CPU separato dall'upload GPU e
+`AssetManager::LoadModel` con cache e modello di ripiego visibile. La demo mostra un obelisco
+originale, caricato a runtime da `Assets/Models`, al posto del vecchio cubo scalato. Restano
+l'illuminazione per pixel e i materiali della 0.09 (normali nei vertici, luce ambiente più fino
+a quattro luci direzionali, diffuso Lambert e speculare Blinn-Phong per materiale, matrice delle
+normali corretta anche con scala non uniforme), il caricamento di texture della 0.08 (PNG, JPEG
+e BMP con WIC, mip chain, sampler, cache degli asset, pipeline colore sRGB), i fondamenti della
+0.07 (mesh immutabili indexed e non-indexed, `RenderItem`, matrici di frame) e input SDL3,
+Camera, game loop, logging, VSync, ridimensionamento, depth buffer e gestione RAII.
 
 I sorgenti delle **0.01**, **0.02**, **0.03** e **0.04**, già compilate e verificate
 in Debug e Release, sono conservati in `Milestones/HollowEngine-0.01-source.zip`,
@@ -75,9 +78,11 @@ runtime e non richiede file shader esterni né `d3dcompiler` come dipendenza run
 Dear ImGui, Jolt, loader glTF/GLB, audio, terrain, veicoli, NPC e networking non sono
 integrati. Le cartelle ancora vuote non contengono classi fittizie.
 
-Le texture in `Assets/Textures` sono **originali**: generate da `Tools/generate_assets.py`
-(Python con Pillow e NumPy, solo per sviluppatori; il motore non usa Python) senza alcun
-materiale di terze parti. Dettagli e licenza in [Assets/README.md](Assets/README.md).
+Texture e modello in `Assets/Textures` e `Assets/Models` sono **originali**: generati da
+`Tools/generate_assets.py` (Python con Pillow e NumPy, solo per sviluppatori; il motore non usa
+Python) senza alcun materiale di terze parti. L'importatore OBJ/MTL è codice del progetto: non
+include tinyobjloader, Assimp né altre librerie di modelli. Dettagli e licenza in
+[Assets/README.md](Assets/README.md).
 
 Fonti ufficiali: [release SDL3](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.18),
 [integrazione CMake SDL3](https://wiki.libsdl.org/SDL3/README-cmake),
@@ -102,7 +107,10 @@ HollowEngine/
 │   ├── HollowEngine-0.04.ppm
 │   ├── HollowEngine-0.04.png
 │   ├── HollowEngine-0.08-wine.png
-│   └── HollowEngine-0.09-wine.png
+│   ├── HollowEngine-0.09-wine.png
+│   ├── HollowEngine-0.09-pc.png
+│   ├── HollowEngine-0.10-wine.png
+│   └── HollowEngine-0.10-pc.png
 ├── Milestones/
 │   ├── HollowEngine-0.01-source.zip
 │   ├── HollowEngine-0.02-source.zip
@@ -117,7 +125,12 @@ HollowEngine/
 │   │   ├── AssetResolver.h / AssetResolver.cpp
 │   │   ├── ImageContainer.h / ImageContainer.cpp  (integrità PNG/JPEG, CRC-32, solo CPU)
 │   │   ├── ImageData.h / ImageData.cpp
+│   │   ├── MeshData.h / MeshData.cpp              (mesh CPU, validazione, box: solo CPU)
 │   │   ├── MipChain.h / MipChain.cpp
+│   │   ├── TextScan.h / TextScan.cpp              (righe, token e numeri: solo CPU)
+│   │   ├── ObjParser.h / ObjParser.cpp            (OBJ → parti e triangoli: solo CPU)
+│   │   ├── MtlParser.h / MtlParser.cpp            (MTL → materiali: solo CPU)
+│   │   ├── ModelLoader.h / ModelLoader.cpp        (file OBJ+MTL → ModelData: solo CPU)
 │   │   ├── ImageLoader.h / ImageLoader.cpp        (WIC, solo Windows)
 │   │   ├── AssetLocator.h / AssetLocator.cpp      (solo Windows)
 │   │   └── AssetManager.h / AssetManager.cpp      (solo Windows)
@@ -139,6 +152,7 @@ HollowEngine/
 │   │   ├── LightingMath.h / LightingMath.cpp
 │   │   ├── Material.h
 │   │   ├── Mesh.h
+│   │   ├── Model.h / Model.cpp
 │   │   ├── RenderHandles.h
 │   │   ├── RenderItem.h
 │   │   ├── ShaderConstants.h
@@ -162,8 +176,10 @@ HollowEngine/
 │   └── HollowGame.cpp
 ├── Assets/
 │   ├── README.md
+│   ├── Models/
+│   │   └── hollow_obelisk.obj / hollow_obelisk.mtl
 │   └── Textures/
-│       ├── hollow_ground.png   hollow_crate.png
+│       ├── hollow_ground.png   hollow_crate.png   hollow_stone.png
 │       └── hollow_uvtest.png/.bmp/.jpg   hollow_gray8.png   hollow_gray16.png
 │           hollow_palette.png   hollow_npot.png
 ├── Tools/
@@ -182,7 +198,10 @@ HollowEngine/
     ├── TextureRenderTests.cpp
     ├── LightingOracle.h
     ├── LightingMathTests.cpp
-    └── LightingRenderTests.cpp
+    ├── LightingRenderTests.cpp
+    ├── MeshTests.cpp
+    ├── ModelRenderTests.cpp
+    └── Fixtures/Models/       (18 file OBJ/MTL di prova, validi e non validi)
 ```
 
 Le cartelle senza implementazione contengono solo `.gitkeep`. `.tools` e `build`
@@ -192,16 +211,17 @@ Il motore è diviso in due librerie statiche. **`HollowCore`** (`Hollow::Core`) 
 usa SDL, Direct3D né API di Windows: `Result`, versione, logger, `FrameClock`,
 `Camera`, percorsi/risolutore/cache degli asset, validazione delle immagini, mip
 chain, la matematica dell'illuminazione (`Lighting.h`, `LightingMath`, layout dei constant
-buffer in `ShaderConstants.h`) e i tipi di dati del renderer (`ColoredVertex`,
-`RenderItem`, handle). Per questo
-i suoi test girano senza GPU né finestra. **`HollowEngine`** (`Hollow::Engine`) contiene
+buffer in `ShaderConstants.h`), i tipi di dati del renderer (`ColoredVertex`,
+`RenderItem`, handle, `Model`) e tutta l'importazione dei modelli sul lato CPU (`MeshData`,
+`ObjParser`, `MtlParser`, `ModelLoader`). Per questo i suoi test girano senza GPU né finestra. **`HollowEngine`** (`Hollow::Engine`) contiene
 finestra, input, applicazione, renderer Direct3D 11, decodifica WIC e `AssetManager` e
 collega `HollowCore` pubblicamente. `HollowGame` è l'eseguibile separato che usa il
 motore; l'engine non include file del Game. `Application` possiede SDL, finestra,
 input, renderer e `AssetManager`, gestisce eventi e loop, e invoca
 `HollowGame::Update(double)`.
-Il Game possiede due `MeshHandle`, quattro `RenderItem`, la Camera, le
-`FrameMatrices` e la `FrameLighting`. Il renderer crea e possiede le risorse D3D11 immutabili nelle mesh;
+Il Game possiede il `ModelHandle` dell'obelisco, la lista dei `RenderItem` (piano, due cubi e una
+voce per parte del modello, costruita una sola volta all'avvio: a ogni frame cambia soltanto la
+world del cubo animato), la Camera, le `FrameMatrices` e la `FrameLighting`. Il renderer crea e possiede le risorse D3D11 immutabili nelle mesh;
 `Application::Run` prende in prestito lo span degli item, le matrici e l'illuminazione
 per la durata del loop. Il renderer non conserva la submission. Il Game viene distrutto prima di
 `Application`, quindi mesh, materiali e texture rilasciano le risorse prima del device
@@ -242,7 +262,9 @@ eventi e rendering rimangono sul thread principale.
   `CreateIndexBuffer` richiede invece una lista non vuota multipla di tre.
 - Rasterizzazione solida, facce anteriori in senso orario e back-face culling.
   Il piano usa 4 vertici e 6 indici; il cubo usa 24 vertici e 36 indici. Le due
-  mesh sono create una volta all'avvio e il cubo è condiviso da tre item.
+  mesh sono create una volta all'avvio e il cubo è condiviso da due item; le quattro parti
+  dell'obelisco (88 vertici e 42 triangoli in tutto) sono mesh create all'avvio dal file OBJ con
+  `CreateMesh(const MeshData&)`, che valida i dati prima di toccare la GPU.
 - Tre constant buffer: `b0` per oggetto (vertex shader, 192 byte: world-view-projection,
   world e matrice delle normali), `b1` per materiale (pixel shader, 32 byte: colore base,
   intensità speculare, shininess) e `b2` per frame (pixel shader, 160 byte: posizione della
@@ -259,8 +281,8 @@ eventi e rendering rimangono sul thread principale.
 - Il Game usa la vista della Camera e una proiezione prospettica con FOV verticale
   di 60°, near plane 0,1 e far plane 100. Il rapporto d'aspetto deriva dalle
   dimensioni attuali della finestra in pixel, prima del disegno. L'item del cubo
-  a sinistra ruota a 0,7 rad/s con angolo limitato; piano, cubo centrale e cubo
-  scalato restano statici. Il loop non crea nuove risorse GPU a ogni frame.
+  a sinistra ruota a 0,7 rad/s con angolo limitato; piano, cubo centrale e obelisco
+  restano statici. Il loop non crea nuove risorse GPU a ogni frame.
 - Lo span degli item è facoltativo: con zero item il renderer esegue comunque clear
   e presentazione. Un item nullo è invece invalido e viene rifiutato prima del clear.
 - I frame vengono saltati se la finestra è nascosta, minimizzata, senza area client
@@ -378,8 +400,8 @@ anteriore) con UV (0,0), (1,0), (1,1), (0,1): la texture risulta diritta e non s
 su tutte e sei le facce. Il piano 100×100 ha UV da 0 a 25 (la texture si ripete ogni 4
 unità con `Wrap`). Test CPU e GPU verificano orientamento e avvolgimento di ogni faccia.
 
-**Asset inclusi.** `hollow_ground.png` e `hollow_crate.png` (128×128, originali, usati dalla
-demo) e le fixture dei test con pixel esattamente noti: `hollow_uvtest.png/.bmp/.jpg`
+**Asset inclusi.** `hollow_ground.png`, `hollow_crate.png` e (dalla 0.10) `hollow_stone.png`
+(128×128, originali, usati dalla demo) e le fixture dei test con pixel esattamente noti: `hollow_uvtest.png/.bmp/.jpg`
 (64×64, quattro quadranti colorati, marcatore bianco; il PNG ha anche una zona con alpha
 128), `hollow_gray8.png`, `hollow_gray16.png`, `hollow_palette.png` e `hollow_npot.png`
 (37×21). Sono riprodotte in modo deterministico da `Tools/generate_assets.py`.
@@ -460,17 +482,162 @@ con direzione (−0,60; −0,30; −0,70) e intensità 0,30. Il cubo centrale ha
 mapping, HDR, riflessioni, PBR, blending o trasparenza; massimo quattro luci direzionali; la
 matrice delle normali presuppone una world affine; i colori non sono gestiti da profili ICC.
 
+## Mesh statiche e OBJ (0.10)
+
+**Due fasi separate.** *Fase CPU* (`HollowCore`, senza Direct3D, SDL né API di Windows, quindi
+testabile senza GPU): `LoadModelData` legge l'OBJ e le librerie MTL tramite l'`AssetResolver`, le
+analizza (`ParseObj`, `ParseMtl`) e restituisce un `ModelData` con le parti (ognuna un `MeshData`
+già validato), i materiali, i limiti e gli avvisi. *Fase GPU* (`HollowEngine`):
+`AssetManager::LoadModel` carica le texture e crea buffer, mesh e materiali **solo dopo** che
+l'intera fase CPU è riuscita, quindi un file errato non lascia nessuno stato GPU parziale (un
+test lo verifica contando le risorse vive e le righe del log). Il Game non conosce il parser:
+chiede `LoadModelOrFallback("Models/hollow_obelisk.obj")` e riceve un `ModelHandle`.
+
+**Formato.** Solo **Wavefront OBJ**, con librerie **MTL**. L'estensione deve essere `.obj` (anche
+`.OBJ`); ogni altra dà `ErrorCode::Unsupported` e il formato non viene indovinato dal contenuto.
+Il testo può avere fine riga `\n`, `\r\n` o `\r`, un BOM UTF-8 iniziale, spazi e tab in qualsiasi
+numero, commenti `#` e righe continuate con `\` finale. Istruzioni lette:
+
+| Istruzione | Effetto |
+|---|---|
+| `v x y z` / `v x y z w` / `v x y z r g b` | posizione; `w` e i colori sono ignorati e segnalati |
+| `vt u [v [w]]` | coordinate texture; `v` mancante = 0, `w` ignorata |
+| `vn x y z` | normale di qualsiasi lunghezza (normalizzata); lunghezza zero = nessuna normale |
+| `f` | poligono con 3 o più angoli, ognuno `v`, `v/vt`, `v//vn` o `v/vt/vn` |
+| `o nome`, `g nome` | inizia una nuova parte (il resto della riga è il nome) |
+| `usemtl nome` | materiale delle facce seguenti |
+| `mtllib file [file ...]` | librerie di materiali (al massimo 64, i duplicati sono ignorati) |
+| `s ...` | accettata ma non applicata: i gruppi di smoothing non vengono usati |
+
+Ogni altra istruzione (`l`, `p`, `curv`, `surf`, `vp`, ...) è **ignorata e riportata** negli avvisi, una
+volta per istruzione, con il conteggio e la prima riga.
+
+**Convenzioni dell'importazione.**
+
+- OBJ è destrorso con facce anteriori antiorarie; il motore è mancino con facce anteriori
+  orarie. Lo Z di posizioni e normali viene **negato** e l'ordine di ogni triangolo **invertito**:
+  il modello non risulta specchiato (un testo resta leggibile), le facce anteriori restano
+  anteriori e le normali puntano verso l'esterno.
+- La coordinata V è capovolta (`v' = 1 − v`): l'origine di OBJ è in basso a sinistra
+  dell'immagine, quella del motore in alto a sinistra.
+- I poligoni con più di tre angoli sono triangolati **a ventaglio dal primo angolo**, esatto per
+  poligoni convessi e planari. Un poligono concavo o non planare è segnalato negli avvisi e può
+  essere disegnato in modo errato: non viene corretto.
+- Gli indici partono da 1; quelli negativi contano all'indietro dall'ultimo elemento definito
+  *prima* della faccia (−1 è il più recente). Zero e indici fuori range sono errori che nominano la riga.
+- Normali mancanti (o di lunghezza zero): il vertice riceve la normale piatta del triangolo. I
+  gruppi di smoothing sono ignorati e non si deducono normali lisce, quindi un modello senza `vn` appare
+  sfaccettato (avviso). UV mancanti: (0, 0) (avviso).
+- I triangoli senza area sono scartati e segnalati: angoli collineari o coincidenti, ma anche un ago
+  sottilissimo i cui primi due lati formano un angolo con seno minore di 1e-10 (la sua normale piatta
+  sarebbe solo rumore di arrotondamento); una lastra sottile ma reale, per esempio con seno 1e-9,
+  resta. Un file che non produce nessun triangolo è un errore.
+- I vertici identici (stessa posizione, UV e normale, confronto sui bit con −0 uguale a +0) sono
+  memorizzati una sola volta per parte; gli indici sono sempre `uint32_t`, quindi una parte può
+  superare i 65535 vertici.
+- **Parti.** Le facce sono raggruppate per coppia (ultimo `o`/`g`, ultimo `usemtl`); una parte nasce
+  con la sua prima faccia, le facce successive con la stessa coppia vi si aggiungono ovunque
+  compaiano nel file, e le parti escono nell'ordine della prima comparsa. Le facce prima di
+  qualunque `o`/`g` formano la parte senza nome; una parte senza triangoli utilizzabili è
+  scartata. Un modello con più oggetti diventa quindi più `ModelPart`, ognuna con la propria mesh e il
+  proprio materiale.
+
+**Materiali MTL.** Si usano soltanto `newmtl`, `Kd` (colore base, valori sRGB in [0, 1]; un solo
+valore vale per tutti e tre i canali) e `map_Kd` (texture albedo; le opzioni come `-s`, `-o`,
+`-clamp` sono saltate per trovare il nome del file ma non hanno effetto e sono segnalate). Ogni
+altra proprietà (`Ka`, `Ks`, `Ke`, `Ns`, `Ni`, `d`, `Tr`, `Tf`, `illum`, mappe bump, displacement
+e decal, estensioni PBR) è **ignorata e riportata** una volta per proprietà, con il conteggio:
+nessuna viene scartata in silenzio. Un `Kd` oltre 1 è limitato a 1 (avviso), uno negativo o non
+finito invalida l'istruzione (avviso, il materiale conserva il valore predefinito); un nome di
+materiale duplicato mantiene la prima definizione. Il materiale predefinito `default`
+(`Kd 0,8 0,8 0,8`, nessuna texture) è usato per le parti senza `usemtl` e per quelle il cui
+materiale non è definito in nessuna libreria (avviso). Le librerie si cercano relative alla cartella
+dell'OBJ e vince la prima che definisce il nome; un `map_Kd` è relativo alla cartella della libreria che
+lo definisce (`../Textures/hollow_stone.png` funziona) e non può uscire dalla radice degli asset.
+Problemi con i materiali **non fanno mai fallire il caricamento** (è la geometria a rendere un
+modello): una libreria mancante, illeggibile o non valida dà un avviso e il materiale predefinito;
+una texture che non si carica viene sostituita dalla texture di ripiego (a scacchi magenta/nero) con
+`[WARN] Model '...': the texture '...' of material '...' could not be loaded; the fallback texture
+is shown.`, oltre all'errore del caricamento della texture, scritto una sola volta. Il colore
+speculare non viene da MTL: lo sceglie il chiamante con `ModelOptions::specular` (predefinito: opaco).
+
+**Errori e robustezza.** Il caricamento fallisce, con un messaggio che nomina il file e, per il testo,
+la riga, se: l'estensione non è `.obj` (`Unsupported`); il file manca, è una cartella o non è
+leggibile (`NotFound`, `IoError`); contiene dati binari o UTF-16 (byte NUL) o è vuoto; ha numeri
+malformati o non finiti, un numero errato di operandi, indici zero o fuori range, facce con meno di
+tre angoli o nessun triangolo utilizzabile (`CorruptData`); supera un limite (`ResourceLimit`).
+Nessun dato errato lancia un'eccezione e la validazione dei buffer precede la creazione di
+qualunque risorsa Direct3D. I test comprendono file danneggiati a caso (fuzz), flussi casuali di
+istruzioni e proprietà (orientamento dei poligoni in piani qualsiasi, indici relativi e assoluti
+equivalenti, fine riga e spazi che non cambiano il modello) e girano anche sotto ASan/UBSan.
+
+**Limiti numerici.** File OBJ 256 MiB, file MTL 16 MiB; 4.000.000 posizioni (e altrettante `vt` e
+`vn`); 1024 angoli per faccia; 4096 parti; 2.000.000 vertici per parte e 12.000.000 indici (4.000.000
+triangoli) per mesh; 4096 materiali per libreria; 64 librerie per file; 64 avvisi (gli ulteriori sono
+contati e riassunti da una riga finale). Un limite superato è un errore `ResourceLimit`.
+
+**Modello e disegno.** Un `Model` è immutabile e condiviso (`ModelHandle`): per ogni parte ha nome,
+`MeshHandle`, `MaterialHandle` e limiti nello spazio del modello, più i limiti dell'insieme.
+`Model::AppendRenderItems(world, items)` aggiunge un `RenderItem` per parte con la **stessa** world
+(le parti di un OBJ condividono lo spazio del modello) e non tocca la GPU: il Game costruisce
+la lista una volta e poi modifica soltanto le world che cambiano, senza allocazioni per frame.
+`Model::Create` rifiuta un modello senza parti, una parte senza mesh o materiale e limiti non
+finiti. Il materiale delle parti nasce da `Kd` e `map_Kd` con il campionamento e lo speculare di
+`ModelOptions`; le parti con lo stesso materiale MTL condividono lo stesso `MaterialHandle`
+e le texture sono condivise con il resto della cache.
+
+**Condivisione e cache.** La chiave di un modello è il percorso normalizzato più le opzioni
+(speculare e campionamento): lo stesso file richiesto due volte, anche con grafie diverse del
+percorso, dà lo stesso `ModelHandle`; opzioni diverse danno modelli distinti, con mesh e materiali
+propri ma texture condivise. Come per le texture la cache tiene riferimenti deboli: il modello vive
+finché esiste un handle (`LiveModelCount`) e `PruneReleasedAssets()` elimina le voci scadute. Un
+fallimento non viene messo in cache ed è scritto nel log **una sola volta**
+(`[ERROR] Asset load failed: ...`); dopo un caricamento riuscito la memoria del fallimento è azzerata,
+quindi se il file si rompe di nuovo l'errore compare di nuovo. Gli avvisi del modello
+(`[WARN] Model '...': ...`) sono scritti al caricamento, insieme a una riga di riepilogo
+(`Model loaded: ... (4 parts, 88 vertices, 42 triangles, 2 materials).`).
+
+**Modello di ripiego.** `LoadModelOrFallback` non fallisce per dati errati: dopo aver riportato
+l'errore restituisce `FallbackModel()`, un box 1×1×1 con la base su y = 0 e centrato su x e z,
+rivestito dalla texture a scacchi magenta/nero, volutamente evidente. È creato al primo uso e poi
+condiviso.
+
+**API.** `ParseObj(testo, opzioni)` e `ParseMtl(testo, limiti)` (testo → dati, senza file né GPU);
+`LoadModelData(resolver, percorso, opzioni)` (file → `ModelData`); `ValidateMeshData`,
+`ComputeBounds`, `Union` e `MakeBoxMeshData` (`MeshData.h`); `D3D11Renderer::CreateMesh(const
+MeshData&)` (valida e carica una mesh indexed immutabile; `std::invalid_argument` con il
+motivo se i dati non vanno bene); `Model::Create`, `Model::Parts`, `Model::Bounds`,
+`Model::AppendRenderItems`; `AssetManager::LoadModel`, `LoadModelOrFallback`, `FallbackModel`,
+`LiveModelCount`, `PruneReleasedAssets`.
+
+**Asset della demo.** `Assets/Models/hollow_obelisk.obj` e `.mtl`: un obelisco a gradoni alto
+3,9 m, originale, generato da `Tools/generate_assets.py`. Ha quattro parti chiuse (basamento, gradino,
+fusto rastremato e punta piramidale), due materiali (`obelisk_stone` e `obelisk_capstone`, con la tinta
+calda della punta) e la texture `hollow_stone.png` (una ripetizione per metro). Origine al centro
+della base, unità in metri; il Game lo appoggia sul piano in (3, 0, 5) con rotazione Y di −0,5 rad.
+
+**Limiti della 0.10.** Solo OBJ/MTL (nessun glTF o FBX); solo mesh statiche: nessuno scheletro,
+animazione, morph target, LOD, trasformazione per parte, gerarchia o instancing; nessuna normal map
+né altre mappe oltre a `map_Kd` (le altre sono ignorate e segnalate); nessun colore speculare da
+MTL; nessuna normale liscia dedotta (niente gruppi di smoothing, un modello senza `vn` appare
+sfaccettato); triangolazione a ventaglio errata per poligoni concavi o non planari (segnalati, non
+corretti); niente superfici curve, linee, punti né tangenti; coordinate texture 3D (`w`) ignorate;
+nessun caricamento asincrono né hot reload; l'OBJ e le sue texture sono letti per intero in memoria.
+
 ## Scena e controlli
 
 La scena contiene un piano indexed 100×100 unità con la texture di pavimentazione
-`hollow_ground.png` e tre cubi che condividono la stessa mesh e la texture della cassa
-(`hollow_crate.png`): centrale a (0, 0.75, 0), animato a (-3, 0.75, 3) e scalato a
-(3, 1.125, 5). Dalla 0.09 la scena è illuminata (vedi sotto) e ha tre materiali: piano quasi
-opaco, cassa "lucida" per il cubo centrale (speculare 0,7, shininess 64) e cassa opaca
-condivisa dagli altri due cubi (speculare 0,12, shininess 8). La Camera parte da (0, 1.5, -4), guarda lungo +Z e usa la prospettiva
-della 0.04. I cubi conservano una leggera tinta per faccia nel colore dei vertici, che
-moltiplica la texture della cassa (ogni faccia resta riconoscibile e la texture leggibile).
-I controlli sono:
+`hollow_ground.png`, due cubi che condividono la stessa mesh e la texture della cassa
+(`hollow_crate.png`) — centrale a (0, 0.75, 0) e animato a (-3, 0.75, 3) — e, dalla 0.10, un
+**obelisco** importato a runtime da `Assets/Models/hollow_obelisk.obj`, appoggiato sul piano in
+(3, 0, 5) con rotazione Y di −0,5 rad al posto del cubo scalato delle versioni precedenti. Dalla
+0.09 la scena è illuminata (vedi sopra) e i materiali procedurali sono tre: piano quasi opaco, cassa
+"lucida" per il cubo centrale (speculare 0,7, shininess 64) e cassa opaca per il cubo animato
+(speculare 0,12, shininess 8); i due materiali dell'obelisco (pietra e punta calda) hanno una
+lieve lucentezza (speculare 0,15, shininess 16) scelta dal Game con `ModelOptions`. La Camera parte da
+(0, 1.5, -4), guarda lungo +Z e usa la prospettiva della 0.04. I cubi conservano una leggera tinta per
+faccia nel colore dei vertici, che moltiplica la texture della cassa (ogni faccia resta
+riconoscibile e la texture leggibile). I controlli sono:
 
 - **W/S** avanti/indietro, **A/D** strafe sinistra/destra;
 - **Space/Ctrl sinistro** salita/discesa;
@@ -481,8 +648,9 @@ La tastiera è letta come stato persistente dopo il pump degli eventi, quindi il
 movimento è continuo e non dipende dal numero di eventi key-down ricevuti. Solo il cubo
 animato ruota; la trasformazione world è indipendente per ogni item e il piano resta
 statico. Se un file texture manca o è corrotto, l'oggetto appare a scacchi magenta/nero
-e l'errore compare una volta nel log. Non sono ancora presenti mesh loader, NPC, veicoli,
-multiplayer, inventario, streaming o terreno procedurale.
+e l'errore compare una volta nel log; se manca o è corrotto il file dell'obelisco, al suo posto
+appare un box a scacchi magenta/nero (sempre con l'errore nel log). Non sono ancora presenti
+scena a entità, fisica, NPC, veicoli, multiplayer, inventario, streaming o terreno procedurale.
 
 Riferimenti ufficiali dell'integrazione:
 [handle nativo SDL](https://wiki.libsdl.org/SDL3/SDL_GetWindowProperties),
@@ -575,10 +743,10 @@ Per VS 2022 sostituisci `vs2026` con `vs2022`. Puoi anche usare Esplora file.
 
 Comportamento atteso:
 
-- Finestra ridimensionabile **Hollow Engine 0.09**, inizialmente 1280×720, con fondo
-  verde scuro, piano e tre cubi texturizzati e illuminati (facce rivolte al sole più chiare,
-  facce in ombra più scure, un riflesso sul cubo centrale); la Camera si controlla con
-  tastiera e mouse.
+- Finestra ridimensionabile **Hollow Engine 0.10**, inizialmente 1280×720, con fondo
+  verde scuro, piano, due cubi texturizzati e un obelisco di pietra con la punta calda, tutti
+  illuminati (facce rivolte al sole più chiare, facce in ombra più scure, un riflesso sul cubo
+  centrale); la Camera si controlla con tastiera e mouse.
 - Console con messaggi `[INFO]`/`[ERROR]`, adapter DirectX e feature level, e circa
   ogni secondo frequenza degli update e delta time in millisecondi.
 - La frequenza dei frame segue il VSync del display; non è più fissata dal limite
@@ -602,8 +770,9 @@ Con VS 2022 apri la soluzione generata in `build/vs2022`, normalmente
 
 ## Verifica
 
-I test richiedono un desktop Windows e una GPU compatibile; creano brevemente vere
-finestre SDL e device DirectX 11:
+I test richiedono un desktop Windows e una GPU compatibile (le suite solo CPU, `Hollow.AssetTests`,
+`Hollow.GeometryTests`, `Hollow.ImageContainerTests`, `Hollow.LightingMathTests` e `Hollow.MeshTests`,
+non ne hanno bisogno); creano brevemente vere finestre SDL e device DirectX 11:
 
 ```powershell
 ctest --preset vs2026-debug
@@ -705,6 +874,39 @@ Dalla 0.09 esistono altre due suite:
   (zero, NaN, infinito, overflow, per triangolo, in prospettiva e in spazio world), materiali
   per item, assenza di "perdite" fra frame, rifiuto di luci/matrici non valide prima del
   disegno, validazione dei materiali e le sei facce dei cubi di produzione e il piano.
+
+Dalla 0.10 esistono altre due suite:
+
+- `Hollow.MeshTests` (solo CPU, 64 test, provata anche sotto ASan/UBSan): scanner di testo (righe,
+  continuazioni, token e numeri rigorosi), validazione e limiti di `MeshData`, box con geometria
+  esatta; parser OBJ (triangolo minimo nella convenzione del motore, mano e avvolgimento
+  convertiti con modelli non specchiati, poligoni a ventaglio con orientamento mantenuto, ogni
+  forma di angolo, indici negativi, indici e istruzioni errati con la riga nel messaggio, ogni
+  layout di testo, parti per oggetto e materiale, vertici identici memorizzati una volta, normali
+  generate e normalizzate, triangoli degeneri, istruzioni non supportate segnalate una volta,
+  poligoni concavi, colori dei vertici, dati binari/UTF-16/vuoti, ogni limite, librerie in ordine,
+  determinismo); parser MTL (Kd, texture, valori predefiniti, proprietà ignorate segnalate una
+  volta, Kd fuori range, opzioni di `map_Kd`, duplicati, layout, binari e limiti); `LoadModelData`
+  sulle fixture di `Tests/Fixtures/Models` (modello minimo, quad, cubo con libreria e texture,
+  indici relativi, normali e UV mancanti, più oggetti con materiali propri, file non supportato,
+  libreria o materiale mancante, texture non controllata a questo livello, degeneri, errori precisi,
+  limiti di file e di parser, percorsi relativi alla cartella della libreria, la prima libreria
+  vince, avvisi limitati, estensione in qualunque caso, ripetibilità); fuzz su file OBJ e MTL
+  danneggiati e su flussi casuali di istruzioni (nessun crash e ogni successo è valido), proprietà
+  su poligoni casuali, indici relativi/assoluti, fine riga e spazi; l'obelisco fornito è
+  pulito, chiuso e rivolto verso l'esterno.
+- `Hollow.ModelRenderTests` (GPU reale, 19 test): modelli importati disegnati e confrontati pixel per
+  pixel con un quad costruito a mano e con l'oracolo di illuminazione indipendente
+  (`Tests/LightingOracle.h`). Coprono: texture e `Kd` che si moltiplicano in luce lineare, un cubo
+  OBJ con i colori delle facce in prospettiva, le normali importate che illuminano le facce giuste,
+  un modello condiviso disegnato con più world, l'opzione speculare che arriva ai materiali e
+  all'highlight, una griglia con più di 65535 vertici senza buchi, cache per percorso e opzioni,
+  mesh, materiali e texture rilasciati con l'ultimo utente, file mancante riportato una volta e
+  sostituito dal modello di ripiego, file malformati senza stato GPU residuo né log doppi, texture
+  o libreria mancante che danno comunque un modello visibile, percorsi, opzioni e radice
+  asset non validi rifiutati, il modello di ripiego documentato, l'obelisco fornito (struttura,
+  sagoma, texture e tinta, normali e illuminazione), `CreateMesh` che valida prima di toccare la GPU e
+  `Model::Create` che rifiuta le parti non disegnabili.
 
 Per salvare una cattura reale del render target del test, in formato PPM 800×600:
 
@@ -876,6 +1078,124 @@ della 0.08): la correzione è nella 0.08 e i risultati sopra sono quelli dei com
 provato**: il controllo interattivo (WASD, mouse, ridimensionamento, focus, Escape), perché nessun
 input è stato inviato alla finestra, e la reazione del debug layer a un errore reale. Dettagli in
 [PC_CHECK.md](PC_CHECK.md).
+
+## Verifica della 0.10
+
+Il repository partiva dal commit 0.09 (*Hollow Engine 0.09: lighting and material pipeline*, `03e2b9f`)
+sul ramo di lavoro `hollow-0.08-0.12`. Le prove del container sono state eseguite tra il **18 e il 19 ottobre
+2026** in un ambiente **Linux, non sul PC Windows di sviluppo**: CMake + Ninja Multi-Config con una
+toolchain MinGW-w64 (GCC 13, `-Wall -Wextra -Wshadow -Wconversion -Wsign-conversion`) sugli stessi
+`CMakeLists.txt`, esecuzione sotto Wine 9.0 con X virtuale e Mesa llvmpipe (Direct3D 11 tradotto da
+wined3d su OpenGL software) e shader compilati dal compilatore HLSL di Wine invece che da FXC. È un
+controllo reale del codice e della pipeline, ma **non equivale** a MSVC, a FXC, al runtime Direct3D di
+Windows né alla GTX 1080 Ti.
+
+- Build **Debug e Release** riuscite, senza errori e senza warning nel codice nuovo (GCC segnala
+  soltanto i warning già presenti in `RendererSmoke.cpp` e in `D3D11Renderer.cpp` riga 115, non
+  toccati).
+- Le dodici eseguibili di test passano in entrambe le configurazioni: `HollowMeshTests` 64/64,
+  `HollowModelRenderTests` 19/19, `HollowLightingMathTests` 23/23, `HollowLightingRenderTests` 29/29,
+  `HollowGeometryTests` 5/5, `HollowAssetTests` 26/26, `HollowImageContainerTests` 16/16,
+  `HollowImageLoaderTests` 18/18, `HollowTextureRenderTests` 24/24, più `RuntimeSmoke`, `RendererSmoke` e
+  `CameraInputSmoke`, senza modifiche alle asserzioni esistenti.
+- **La Release ha trovato un difetto di un helper di test, non del motore.** Con `-O2`/`-O3` sette
+  test di `HollowModelRenderTests` fallivano in Release (matrice view non finita o sbagliata) e passavano
+  in Debug. Causa, ricostruita con un programma minimo: `XMLoadFloat3` di DirectXMath legge x e y insieme
+  attraverso un puntatore a `double`, e l'ottimizzazione basata sul tipo (strict aliasing) di GCC può
+  ordinare quella lettura prima delle scritture che avevano riempito `eye` (con `-fno-strict-aliasing` il
+  risultato è corretto; MSVC non fa questa ottimizzazione). L'helper `PerspectiveFrame` ora usa
+  `XMVectorSet`, senza dipendere da quel comportamento; dopo la correzione i 19 test passano in Debug e
+  in Release. Nel codice dell'engine l'unico `XMLoadFloat3` (`Camera.cpp`) legge un membro, fuori dal
+  caso a rischio.
+- Le suite solo CPU `HollowMeshTests`, `HollowAssetTests`, `HollowGeometryTests`,
+  `HollowLightingMathTests` e `HollowImageContainerTests` passano anche compilate nativamente su Linux
+  con **AddressSanitizer e UBSan**, senza segnalazioni.
+- **Controllo per mutazione dei test GPU.** Sono stati iniettati 25 difetti, uno alla volta, nel codice
+  di importazione, caricamento e disegno e negli asset, rimettendo a posto i file dopo ciascuno (hash
+  verificati): Z non negata (posizioni e normali), avvolgimento non invertito, V non capovolta, U
+  specchiata, rosso e blu di Kd scambiati, opzioni speculare e campionamento perse, chiave di cache che
+  ignora speculare o campionamento, modello mai messo in cache, errori scritti a ogni tentativo, memoria
+  dell'errore mai azzerata dopo un successo, texture mancante non sostituita, opzioni non validate,
+  indici troncati a 16 bit, `MeshData` non validato dal renderer, world del modello ignorata, materiale
+  non copiato, prima mesh usata per ogni parte, UV specchiate del modello di ripiego, materiale
+  predefinito cambiato e tre difetti introdotti nel file dell'obelisco (normali del fusto inclinate, tinta
+  della punta rimossa, avvolgimento di una faccia invertito). All'inizio **uno sopravviveva**: dimenticare
+  di azzerare la memoria degli errori dopo un caricamento riuscito non cambiava nessun test. È stata
+  aggiunta un'asserzione (dopo la riparazione e il rilascio, un nuovo guasto dello stesso file viene
+  riportato di nuovo) e ora tutti i 25 difetti vengono rilevati con messaggi mirati.
+- **Controllo per mutazione dei test CPU.** Sono stati iniettati 120 difetti, uno alla volta, in copie
+  private dei sorgenti (l'albero di lavoro non è stato toccato): 58 nel parser OBJ, 18 in quello MTL,
+  18 nel caricatore, 15 nella validazione e nei box di `MeshData` e 11 nello scanner di testo (indici
+  fuori di uno e limiti, segno di Z e avvolgimento, V non capovolta, deduplicazione, normali piatte e UV
+  predefinite, triangoli e poligoni degeneri, suddivisione in parti, commenti, continuazioni, numeri
+  troppo permissivi, `Kd`, opzioni di `map_Kd`, prima libreria che vince, estensioni, limiti di
+  dimensione). Alla prima esecuzione 111 su 116 sono stati rilevati e **cinque sono sopravvissuti**;
+  ognuno ha indicato un buco reale o una ridondanza:
+  1. il limite di vertici di `ValidateMeshData` non era provato sul valore esatto;
+  2. il limite di vertici per parte del parser era provato con un quadrilatero "a farfalla" che
+     fallisce con qualunque limite vicino, quindi non toccava il confine (ora un quadrato di due
+     triangoli con esattamente 4 vertici: con limite 3 è rifiutato, con 4 è accettato, e il limite vale
+     per parte);
+  3. nessun test aveva un triangolo quasi collineare ma non esattamente (ora aghi con seno 1e-13 e
+     1e-11 sono rimossi e uno con 1e-9 è mantenuto);
+  4. tutte le continuazioni con `\` avevano uno spazio prima della barra, quindi incollare "a\" e "b"
+     in "ab" non veniva notato (ora ci sono test su testo, OBJ e MTL);
+  5. `v//` accettato era un mutante **equivalente**: il controllo `normalText.empty()` era ridondante
+     perché `ParseInteger` rifiuta già il testo vuoto (e `3/4`). Il controllo è stato tolto, con un
+     commento, e i casi `1/2/`, `1/2/3/` e `1///1` sono entrati nei test.
+
+  Dopo le correzioni, con quattro mutanti in più sulla soglia dei triangoli sottili e tre adattati al
+  codice semplificato, **tutti i 120 vengono rilevati**. Uno di essi (un indice di normale accettato
+  oltre la fine, cioè una lettura fuori dai limiti) è rilevato perché la suite si interrompe con un
+  crash e non con un'asserzione.
+- `HollowGame.exe` avviato sotto Wine in Debug e Release (12 secondi ciascuna): log "Starting Hollow
+  Engine 0.10", texture `hollow_stone.png` e modello caricati
+  (`Model loaded: Models/hollow_obelisk.obj (4 parts, 88 vertices, 42 triangles, 2 materials).`), nessuna
+  riga `[ERROR]` né `[WARN]`. La schermata sotto, catturata dal display virtuale, è stata ispezionata:
+  l'obelisco appoggia sul piano con basamento, gradino, fusto rastremato a corsi sfalsati e punta
+  dorata; le facce rivolte alla luce sono più chiare di quelle opposte, la muratura non è specchiata e
+  le facce sono rivolte verso l'esterno. Nella regione dell'obelisco la schermata Debug e quella Release
+  sono identiche. È una cattura di rendering software nel container, non una cattura GPU dei test né
+  del desktop del PC.
+
+![Demo 0.10 (Wine + rendering software, container)](Docs/HollowEngine-0.10-wine.png)
+
+**Non eseguito nel container** (eseguito sul PC reale, vedi sotto): build MSVC con il preset `vs2026`,
+compilazione degli shader con FXC, `ctest` Debug e Release e avvio desktop con debug layer Direct3D.
+
+**Sul PC reale** (19 ottobre 2026). L'albero di sorgenti del commit di lavoro `dbea34f` (poi ritoccato
+soltanto in `README.md`, `PC_CHECK.md` e nelle catture in `Docs/`) è stato verificato da solo, con una
+build **da zero** (cartella di build cancellata) nel clone separato e con gli stessi comandi di questo
+file: configurazione con il preset `vs2026`, build **Debug e Release senza una sola riga di warning o
+errore** (MSVC 19.51.36260.0), shader compilati da FXC dell'SDK 10.0.26100.0 e `ctest` **12/12 in Debug e
+12/12 in Release**, comprese `HollowMeshTests` e `HollowModelRenderTests`, che leggono i pixel dei modelli
+importati dalla GPU reale. `HollowGame.exe` è stato avviato su desktop in Debug (debug layer attivo) e in
+Release, a circa 240 aggiornamenti al secondo con VSync, e chiuso con una normale richiesta di chiusura:
+exit code 0, nessuna riga `[WARN]` o `[ERROR]`, il log riporta `Model loaded: Models/hollow_obelisk.obj
+(4 parts, 88 vertices, 42 triangles, 2 materials).` e dal processo non è arrivato nessun messaggio
+`OutputDebugString` (NVIDIA GeForce GTX 1080 Ti, feature level 11.1). La cattura sotto è la **finestra
+reale** sul desktop (`PrintWindow`), non un readback GPU dei test; nella regione dell'obelisco Debug e
+Release differiscono di 1 pixel su 73.600.
+
+![Demo 0.10 sul desktop del PC (finestra reale, GTX 1080 Ti)](Docs/HollowEngine-0.10-pc.png)
+
+**Difetto trovato da questa verifica (era del test, non del motore).** La prima esecuzione sul PC, sul
+commit `73dc8e5`, ha fatto fallire `Hollow.ModelRenderTests` (1 test su 19): il confronto pixel per
+pixel fra il quad importato da OBJ e quello costruito a mano trovava 50 pixel diversi, tutti nella riga
+y = 412, mentre sotto Wine erano 0. Quella riga ha il centro del pixel esattamente sul bordo fra due
+texel (v = 56/64, il bordo superiore della zona con alpha 128) e con il campionamento a punto la GPU
+può scegliere l'uno o l'altro a seconda dell'ultimo bit della coordinata interpolata, che dipende
+dalla triangolazione (il ventaglio dell'importatore parte dall'angolo in basso a sinistra, il quad a
+mano da quello in alto a sinistra); un rasterizzatore software si era trovato d'accordo per caso. Il
+test ora esclude soltanto i pixel il cui lookup è ambiguo (4 righe e 16 colonne, 6336 pixel su 120000,
+calcolati dalla geometria e verificati con un'asserzione) e confronta tutto il resto, compresi i pixel
+fuori dal quad, esattamente. I 25 difetti iniettati nel percorso GPU sono stati rilanciati con il test
+corretto (vedi sopra).
+
+**Non provato sul PC**: il controllo interattivo (WASD, mouse, ridimensionamento, focus, Escape),
+perché nessun input è stato inviato alla finestra; la reazione del debug layer a un errore reale; il
+preset VS 2022; altre GPU (il comportamento sui bordi dei texel di AMD o Intel non è stato osservato).
+Dettagli in [PC_CHECK.md](PC_CHECK.md).
 
 ## Limiti e risoluzione problemi
 

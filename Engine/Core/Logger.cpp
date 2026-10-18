@@ -10,6 +10,10 @@ void Logger::Info(std::string_view message) noexcept {
     Write("INFO", message);
 }
 
+void Logger::Warning(std::string_view message) noexcept {
+    Write("WARN", message);
+}
+
 void Logger::Error(std::string_view message) noexcept {
     Write("ERROR", message);
 }

@@ -3,6 +3,8 @@
 #include "Engine/Assets/AssetCache.h"
 #include "Engine/Assets/AssetResolver.h"
 #include "Engine/Core/Result.h"
+#include "Engine/Renderer/Lighting.h"
+#include "Engine/Renderer/Model.h"
 #include "Engine/Renderer/RenderHandles.h"
 #include "Engine/Renderer/TextureTypes.h"
 
@@ -17,14 +19,25 @@ namespace hollow {
 class D3D11Renderer;
 class Logger;
 
+// What an OBJ/MTL file cannot say about a model's look. MTL highlight properties (Ks, Ns) are not
+// imported, so the caller chooses one highlight for every material of the model; the default is
+// matte. The options are part of the cache identity: the same file loaded with different options
+// gives separate models (and separate GPU meshes).
+struct ModelOptions {
+    SpecularParams specular{};
+    TextureSampling sampling{};
+};
+
 // Loads game content from the asset root and shares it: a texture requested twice (under any
-// spelling of the same path) is decoded and uploaded once, and the GPU resource lives exactly as
-// long as someone holds the handle. Main thread only; the renderer and logger must outlive it.
+// spelling of the same path) is decoded and uploaded once, a model likewise, and the GPU resource
+// lives exactly as long as someone holds the handle. Main thread only; the renderer and logger
+// must outlive it.
 //
-// Failure policy: LoadTexture returns a Result that names the file and the failing step and
-// never throws for bad data. Each distinct failure is also written to the log once.
-// LoadTextureOrFallback never fails: it returns the renderer's visible "missing texture" image
-// after reporting the error, so a broken asset is obvious on screen instead of invisible.
+// Failure policy: LoadTexture/LoadModel return a Result that names the file and the failing step
+// and never throw for bad data. Each distinct failure is also written to the log once.
+// LoadTextureOrFallback/LoadModelOrFallback never fail for bad data: they return the engine's
+// visible stand-in (a magenta/black checker texture, a checker-textured unit box) after reporting
+// the error, so a broken asset is obvious on screen instead of invisible.
 class AssetManager final {
 public:
     // `resolver` is empty when no asset root could be located; every load then fails with
@@ -46,10 +59,24 @@ public:
     [[nodiscard]] TextureHandle LoadTextureOrFallback(std::string_view path,
         const TextureOptions& options = {});
 
-    // Textures currently alive and reachable through the cache.
+    // Loads an OBJ model (and the MTL libraries and textures it references) and uploads it to the
+    // GPU. The CPU data (LoadModelData) is read, parsed and validated completely before the first
+    // Direct3D resource is created, so a bad file leaves no partial GPU state. Problems that do not
+    // prevent rendering - unsupported properties, a missing material library or material, a texture
+    // that fails to load (it is replaced by the fallback texture) - are logged as warnings.
+    // Fails with InvalidArgument for invalid options, NotFound/IoError/Unsupported/CorruptData/
+    // ResourceLimit for the file, DeviceError when Direct3D rejects a resource.
+    [[nodiscard]] Result<ModelHandle> LoadModel(std::string_view path, const ModelOptions& options = {});
+    [[nodiscard]] ModelHandle LoadModelOrFallback(std::string_view path, const ModelOptions& options = {});
+    // The stand-in model: a unit box (1 x 1 x 1, base on y = 0, centered on x and z) with the
+    // fallback texture. Created on first use; throws only if Direct3D cannot create it.
+    [[nodiscard]] const ModelHandle& FallbackModel();
+
+    // Textures and models currently alive and reachable through the caches.
     [[nodiscard]] std::size_t LiveTextureCount() const noexcept { return textures_.LiveCount(); }
-    // Forgets cache entries whose textures have been released; returns how many.
-    std::size_t PruneReleasedAssets() { return textures_.Prune(); }
+    [[nodiscard]] std::size_t LiveModelCount() const noexcept { return models_.LiveCount(); }
+    // Forgets cache entries whose assets have been released; returns how many.
+    std::size_t PruneReleasedAssets() { return textures_.Prune() + models_.Prune(); }
 
 private:
     [[nodiscard]] Error Report(const std::string& failureKey, Error error);
@@ -58,6 +85,8 @@ private:
     D3D11Renderer& renderer_;
     std::optional<AssetResolver> resolver_;
     AssetCache<Texture> textures_;
+    AssetCache<Model> models_;
+    ModelHandle fallbackModel_;
     std::unordered_set<std::string> reportedFailures_;
 };
 

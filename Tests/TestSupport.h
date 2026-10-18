@@ -17,6 +17,7 @@
 #include <exception>
 #include <filesystem>
 #include <iostream>
+#include <iterator>
 #include <source_location>
 #include <sstream>
 #include <stdexcept>
@@ -55,6 +56,16 @@ std::string Show(const T& value) {
         stream.precision(9);
         stream << value;
         return stream.str();
+    } else if constexpr (requires { std::begin(value); std::end(value); }) {
+        // std::array, std::vector, ...: "{a, b, c}" so a failed comparison shows the contents.
+        std::string text = "{";
+        bool first = true;
+        for (const auto& element : value) {
+            text += first ? "" : ", ";
+            text += Show(element);
+            first = false;
+        }
+        return text + "}";
     } else {
         return "<value>";
     }
@@ -165,6 +176,9 @@ inline std::filesystem::path TestBinaryDirectory() {
     return std::filesystem::absolute(ExecutablePathStorage()).parent_path();
 }
 inline std::filesystem::path TestAssetsDirectory() { return TestBinaryDirectory() / "Assets"; }
+// Test-only files (deliberately malformed models, ...) that CMake copies next to the executable from
+// Tests/Fixtures; they are kept out of Assets/ so that they never ship with the game.
+inline std::filesystem::path TestFixturesDirectory() { return TestBinaryDirectory() / "Fixtures"; }
 
 inline std::vector<TestCase>& Registry() {
     static std::vector<TestCase> cases;

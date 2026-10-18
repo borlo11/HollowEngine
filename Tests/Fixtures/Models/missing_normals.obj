@@ -1,0 +1,13 @@
+# No "vn" lines at all: the loader generates flat normals. The first face has texture coordinates,
+# the second one has none (they become 0, 0).
+v 0 0 0
+v 1 0 0
+v 0 1 0
+v 2 0 0
+v 3 0 0
+v 2 1 0
+vt 0 0
+vt 1 0
+vt 0 1
+f 1/1 2/2 3/3
+f 4 5 6

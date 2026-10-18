@@ -6,4 +6,7 @@
 *.jpg binary
 *.jpeg binary
 *.bmp binary
+# A deliberately binary file with an .obj name: the model loader must reject it, so git must never
+# convert its line endings.
+Tests/Fixtures/Models/corrupt.obj binary
 * !text !filter !merge !diff

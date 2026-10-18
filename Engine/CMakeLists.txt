@@ -68,8 +68,9 @@ add_custom_target(HollowShaders DEPENDS ${hollow_shader_headers})
 set_target_properties(HollowShaders PROPERTIES FOLDER Engine)
 
 # HollowCore: everything that needs neither Direct3D, SDL nor any other Windows API - result types,
-# asset paths/cache/mip generation, lighting math and constant-buffer layouts, and render-facing
-# data types. It is built (and its tests run) without a GPU or a window.
+# asset paths/cache/mip generation, the OBJ/MTL parsers and model loader, lighting math and
+# constant-buffer layouts, and render-facing data types. It is built (and its tests run) without a
+# GPU or a window.
 add_library(HollowCore STATIC
     Assets/AssetCache.h
     Assets/AssetPath.cpp
@@ -80,8 +81,18 @@ add_library(HollowCore STATIC
     Assets/ImageContainer.h
     Assets/ImageData.cpp
     Assets/ImageData.h
+    Assets/MeshData.cpp
+    Assets/MeshData.h
     Assets/MipChain.cpp
     Assets/MipChain.h
+    Assets/ModelLoader.cpp
+    Assets/ModelLoader.h
+    Assets/MtlParser.cpp
+    Assets/MtlParser.h
+    Assets/ObjParser.cpp
+    Assets/ObjParser.h
+    Assets/TextScan.cpp
+    Assets/TextScan.h
     Core/FrameClock.cpp
     Core/FrameClock.h
     Core/Logger.cpp
@@ -94,6 +105,8 @@ add_library(HollowCore STATIC
     Renderer/Lighting.h
     Renderer/LightingMath.cpp
     Renderer/LightingMath.h
+    Renderer/Model.cpp
+    Renderer/Model.h
     Renderer/RenderHandles.h
     Renderer/RenderItem.h
     Renderer/ShaderConstants.h

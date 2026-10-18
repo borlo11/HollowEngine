@@ -1,0 +1,8 @@
+# The material library does not exist and the named material is therefore undefined: the part is
+# drawn with the default material and the loader says so.
+mtllib does_not_exist.mtl
+usemtl stone
+v 0 0 0
+v 1 0 0
+v 0 1 0
+f 1 2 3
