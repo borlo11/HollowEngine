@@ -20,7 +20,7 @@ int main(int, char*[]) {
             hollow::game::HollowGame game(logger, application.Renderer(), application.InputState(),
                                           application.Assets());
             application.Run([&game](double deltaSeconds) { game.Update(deltaSeconds); },
-                            game.RenderItems(), &game.Frame());
+                            game.RenderItems(), &game.Frame(), &game.Lighting());
         }
         logger.Info(std::string(hollow::kEngineName) + " " + std::string(hollow::kEngineVersion)
                     + " stopped successfully");

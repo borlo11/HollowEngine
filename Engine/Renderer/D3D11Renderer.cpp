@@ -2,6 +2,7 @@
 
 #include "Engine/Assets/MipChain.h"
 #include "Engine/Core/Logger.h"
+#include "Engine/Renderer/LightingMath.h"
 
 #include "ColoredVertexShader.h"
 #include "ColoredPixelShader.h"
@@ -61,13 +62,6 @@ bool IsValidSampling(const TextureSampling& sampling) noexcept {
     return static_cast<unsigned>(sampling.filter) <= static_cast<unsigned>(TextureFilter::Anisotropic)
         && static_cast<unsigned>(sampling.address) <= static_cast<unsigned>(TextureAddress::Clamp);
 }
-
-// Per-material constants (register b1). 16 bytes: one HLSL register.
-struct MaterialConstants {
-    DirectX::XMFLOAT4 baseColor;
-};
-static_assert(sizeof(MaterialConstants) == 16);
-static_assert(offsetof(MaterialConstants, baseColor) == 0);
 
 } // namespace
 
@@ -168,8 +162,9 @@ D3D11Renderer::~D3D11Renderer() noexcept {
     depthStencilView_.Reset();
     depthTexture_.Reset();
     depthStencilState_.Reset();
-    transformBuffer_.Reset();
+    objectBuffer_.Reset();
     materialBuffer_.Reset();
+    frameBuffer_.Reset();
     for (auto& sampler : samplers_) {
         sampler.Reset();
     }
@@ -202,8 +197,15 @@ VertexBuffer D3D11Renderer::CreateVertexBuffer(std::span<const ColoredVertex> ve
     Microsoft::WRL::ComPtr<ID3D11Buffer> buffer;
     Check(device_->CreateBuffer(&description, &initialData, buffer.GetAddressOf()),
         "ID3D11Device::CreateBuffer (colored vertices)");
+    // Zero or non-finite normals are accepted (the pixel shader shades such triangles with their
+    // geometric normal) but worth a note: usually they mean a mesh that lost its normals.
+    const auto withoutNormal = static_cast<std::size_t>(std::count_if(vertices.begin(), vertices.end(),
+        [](const ColoredVertex& vertex) { return !HasUsableNormal(vertex); }));
     logger_.Info("Immutable vertex buffer created: " + std::to_string(vertices.size())
-        + " vertices.");
+        + " vertices"
+        + (withoutNormal == 0 ? std::string()
+            : ", " + std::to_string(withoutNormal) + " without a usable normal (flat shading fallback)")
+        + ".");
     return VertexBuffer(std::move(buffer), static_cast<std::uint32_t>(vertices.size()));
 }
 
@@ -355,7 +357,7 @@ void D3D11Renderer::ValidateTextureOwnership(const TextureHandle& texture) const
 }
 
 MaterialHandle D3D11Renderer::CreateMaterial(DirectX::XMFLOAT4 baseColor, TextureHandle texture,
-        TextureSampling sampling) {
+        TextureSampling sampling, SpecularParams specular) {
     const std::array<float, 4> components{baseColor.x, baseColor.y, baseColor.z, baseColor.w};
     for (const float component : components) {
         if (!std::isfinite(component) || component < 0.0f) {
@@ -365,8 +367,11 @@ MaterialHandle D3D11Renderer::CreateMaterial(DirectX::XMFLOAT4 baseColor, Textur
     if (!IsValidSampling(sampling)) {
         throw std::invalid_argument("A material texture sampling mode is out of range.");
     }
+    if (auto valid = ValidateSpecular(specular); !valid) {
+        throw std::invalid_argument("Invalid material: " + valid.GetError().message);
+    }
     ValidateTextureOwnership(texture);
-    return Material::Create(baseColor, std::move(texture), sampling);
+    return Material::Create(baseColor, std::move(texture), sampling, specular);
 }
 
 float D3D11Renderer::AspectRatio() const {
@@ -415,9 +420,23 @@ void D3D11Renderer::ValidateItems(std::span<const RenderItem> items) const {
     }
 }
 
+FrameConstants D3D11Renderer::PrepareFrameConstants(const FrameMatrices& frame,
+        const FrameLighting& lighting) {
+    if (auto matrices = ValidateFrameMatrices(frame); !matrices) {
+        throw std::invalid_argument(matrices.GetError().message);
+    }
+    auto constants = BuildFrameConstants(lighting, frame.view);
+    if (!constants) {
+        throw std::invalid_argument(constants.GetError().message);
+    }
+    return std::move(constants).Value();
+}
+
 bool D3D11Renderer::RenderFrame(const std::array<float, 4>& clearColor,
-        std::span<const RenderItem> items, const FrameMatrices& frame) {
+        std::span<const RenderItem> items, const FrameMatrices& frame,
+        const FrameLighting& lighting) {
     ValidateItems(items);
+    const FrameConstants frameConstants = PrepareFrameConstants(frame, lighting);
 
     const SDL_WindowFlags flags = SDL_GetWindowFlags(window_);
     if ((flags & (SDL_WINDOW_MINIMIZED | SDL_WINDOW_HIDDEN)) != 0) {
@@ -446,7 +465,7 @@ bool D3D11Renderer::RenderFrame(const std::array<float, 4>& clearColor,
         Resize(static_cast<UINT>(width), static_cast<UINT>(height));
     }
 
-    DrawFrame(clearColor, items, frame);
+    DrawFrame(clearColor, items, frame, frameConstants);
     const HRESULT result = swapChain_->Present(1, 0);
     if (result == DXGI_STATUS_OCCLUDED) {
         occluded_ = true;
@@ -457,7 +476,8 @@ bool D3D11Renderer::RenderFrame(const std::array<float, 4>& clearColor,
 }
 
 void D3D11Renderer::DrawFrame(const std::array<float, 4>& clearColor,
-        std::span<const RenderItem> items, const FrameMatrices& frame) {
+        std::span<const RenderItem> items, const FrameMatrices& frame,
+        const FrameConstants& frameConstants) {
     // Flip-model presentation unbinds the back buffer; bind it again every frame.
     ID3D11RenderTargetView* target = renderTarget_.Get();
     context_->OMSetRenderTargets(1, &target, depthStencilView_.Get());
@@ -466,11 +486,16 @@ void D3D11Renderer::DrawFrame(const std::array<float, 4>& clearColor,
     context_->ClearDepthStencilView(depthStencilView_.Get(), D3D11_CLEAR_DEPTH, 1.0f, 0);
     const DirectX::XMMATRIX viewProjection = DirectX::XMLoadFloat4x4(&frame.view)
         * DirectX::XMLoadFloat4x4(&frame.projection);
-    ID3D11Buffer* constants = transformBuffer_.Get();
-    context_->VSSetConstantBuffers(0, 1, &constants);
+
+    // b0: per draw, vertex shader. b1: per draw, pixel shader. b2: per frame, pixel shader.
+    ID3D11Buffer* objectConstants = objectBuffer_.Get();
+    context_->VSSetConstantBuffers(0, 1, &objectConstants);
     ID3D11Buffer* materialConstants = materialBuffer_.Get();
-    context_->VSSetConstantBuffers(1, 1, &materialConstants);
     context_->PSSetConstantBuffers(1, 1, &materialConstants);
+    ID3D11Buffer* frameBuffer = frameBuffer_.Get();
+    context_->PSSetConstantBuffers(2, 1, &frameBuffer);
+    context_->UpdateSubresource(frameBuffer_.Get(), 0, nullptr, &frameConstants, 0, 0);
+
     context_->IASetInputLayout(inputLayout_.Get());
     context_->IASetPrimitiveTopology(D3D11_PRIMITIVE_TOPOLOGY_TRIANGLELIST);
     context_->VSSetShader(vertexShader_.Get(), nullptr, 0);
@@ -480,16 +505,19 @@ void D3D11Renderer::DrawFrame(const std::array<float, 4>& clearColor,
     constexpr UINT offset = 0;
     for (const auto& item : items) {
         const DirectX::XMMATRIX world = DirectX::XMLoadFloat4x4(&item.world);
-        RenderTransform transform{};
-        DirectX::XMStoreFloat4x4(&transform.worldViewProjection, world * viewProjection);
-        context_->UpdateSubresource(transformBuffer_.Get(), 0, nullptr,
-            &transform.worldViewProjection, 0, 0);
+        ObjectConstants object{};
+        DirectX::XMStoreFloat4x4(&object.worldViewProjection, world * viewProjection);
+        object.world = item.world;
+        object.normalMatrix = ComputeNormalMatrix(item.world);
+        context_->UpdateSubresource(objectBuffer_.Get(), 0, nullptr, &object, 0, 0);
+
         MaterialConstants material{};
-        material.baseColor = {1.0f, 1.0f, 1.0f, 1.0f};
         ID3D11ShaderResourceView* textureView = whiteTexture_->view_.Get();
         TextureSampling sampling{};
         if (item.material) {
             material.baseColor = item.material->BaseColor();
+            material.specularIntensity = item.material->Specular().intensity;
+            material.shininess = item.material->Specular().shininess;
             sampling = item.material->Sampling();
             if (item.material->HasTexture()) {
                 textureView = item.material->texture_->view_.Get();
@@ -555,7 +583,6 @@ void D3D11Renderer::CreateRenderTarget() {
 
 void D3D11Renderer::CreateColorPipeline() {
     static_assert(std::is_standard_layout_v<ColoredVertex>);
-    static_assert(sizeof(RenderTransform) == 64);
     Check(device_->CreateVertexShader(HollowColoredVertexShader, sizeof(HollowColoredVertexShader),
         nullptr, vertexShader_.GetAddressOf()), "ID3D11Device::CreateVertexShader");
     Check(device_->CreatePixelShader(HollowColoredPixelShader, sizeof(HollowColoredPixelShader),
@@ -567,7 +594,9 @@ void D3D11Renderer::CreateColorPipeline() {
         {"COLOR", 0, DXGI_FORMAT_R32G32B32A32_FLOAT, 0,
             static_cast<UINT>(offsetof(ColoredVertex, color)), D3D11_INPUT_PER_VERTEX_DATA, 0},
         {"TEXCOORD", 0, DXGI_FORMAT_R32G32_FLOAT, 0,
-            static_cast<UINT>(offsetof(ColoredVertex, uv)), D3D11_INPUT_PER_VERTEX_DATA, 0}
+            static_cast<UINT>(offsetof(ColoredVertex, uv)), D3D11_INPUT_PER_VERTEX_DATA, 0},
+        {"NORMAL", 0, DXGI_FORMAT_R32G32B32_FLOAT, 0,
+            static_cast<UINT>(offsetof(ColoredVertex, normal)), D3D11_INPUT_PER_VERTEX_DATA, 0}
     };
     Check(device_->CreateInputLayout(elements, static_cast<UINT>(std::size(elements)),
         HollowColoredVertexShader, sizeof(HollowColoredVertexShader), inputLayout_.GetAddressOf()),
@@ -580,18 +609,20 @@ void D3D11Renderer::CreateColorPipeline() {
     Check(device_->CreateRasterizerState(&rasterizer, rasterizerState_.GetAddressOf()),
         "ID3D11Device::CreateRasterizerState");
 
-    D3D11_BUFFER_DESC transformDescription{};
-    transformDescription.ByteWidth = sizeof(RenderTransform);
-    transformDescription.Usage = D3D11_USAGE_DEFAULT;
-    transformDescription.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-    Check(device_->CreateBuffer(&transformDescription, nullptr,
-        transformBuffer_.GetAddressOf()), "ID3D11Device::CreateBuffer (render transform)");
-    D3D11_BUFFER_DESC materialDescription{};
-    materialDescription.ByteWidth = sizeof(MaterialConstants);
-    materialDescription.Usage = D3D11_USAGE_DEFAULT;
-    materialDescription.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
-    Check(device_->CreateBuffer(&materialDescription, nullptr,
-        materialBuffer_.GetAddressOf()), "ID3D11Device::CreateBuffer (material)");
+    const auto createConstantBuffer = [&](UINT byteWidth, ID3D11Buffer** buffer, const char* operation) {
+        // Constant buffer sizes must be a multiple of 16 bytes (the ShaderConstants.h structs are).
+        D3D11_BUFFER_DESC description{};
+        description.ByteWidth = byteWidth;
+        description.Usage = D3D11_USAGE_DEFAULT;
+        description.BindFlags = D3D11_BIND_CONSTANT_BUFFER;
+        Check(device_->CreateBuffer(&description, nullptr, buffer), operation);
+    };
+    createConstantBuffer(sizeof(ObjectConstants), objectBuffer_.GetAddressOf(),
+        "ID3D11Device::CreateBuffer (object constants)");
+    createConstantBuffer(sizeof(MaterialConstants), materialBuffer_.GetAddressOf(),
+        "ID3D11Device::CreateBuffer (material constants)");
+    createConstantBuffer(sizeof(FrameConstants), frameBuffer_.GetAddressOf(),
+        "ID3D11Device::CreateBuffer (frame constants)");
     // One immutable sampler per (filter, address) pair; materials select by index at draw time.
     constexpr std::array<D3D11_FILTER, kSamplerFilterCount> filters{
         D3D11_FILTER_MIN_MAG_MIP_POINT, D3D11_FILTER_MIN_MAG_LINEAR_MIP_POINT,
@@ -620,7 +651,9 @@ void D3D11Renderer::CreateColorPipeline() {
     depthDescription.DepthFunc = D3D11_COMPARISON_LESS;
     Check(device_->CreateDepthStencilState(&depthDescription, depthStencilState_.GetAddressOf()),
         "ID3D11Device::CreateDepthStencilState");
-    logger_.Info("Colored 3D shader pipeline created: world-view-projection and depth testing.");
+    logger_.Info("Colored 3D shader pipeline created: per-pixel lighting (ambient, "
+        + std::to_string(kMaxDirectionalLights) + " directional lights, Blinn-Phong), "
+        "world-view-projection and depth testing.");
 }
 
 void D3D11Renderer::Resize(UINT width, UINT height) {

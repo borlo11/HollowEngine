@@ -19,9 +19,12 @@ public:
     Application(Logger& logger, const WindowConfig& windowConfig,
                 std::array<float, 4> clearColor = {0.10f, 0.18f, 0.16f, 1.0f});
 
-    // Items and frame matrices are borrowed for the duration of Run.
+    // Items, frame matrices and lighting are borrowed for the duration of Run and read again every
+    // frame, after `update` returned. Without lighting the scene is drawn unlit (colors exactly as
+    // authored).
     void Run(const std::function<void(double)>& update,
-             std::span<const RenderItem> items = {}, const FrameMatrices* frame = nullptr);
+             std::span<const RenderItem> items = {}, const FrameMatrices* frame = nullptr,
+             const FrameLighting* lighting = nullptr);
     [[nodiscard]] D3D11Renderer& Renderer() noexcept;
     [[nodiscard]] Input& InputState() noexcept;
     [[nodiscard]] AssetManager& Assets() noexcept;

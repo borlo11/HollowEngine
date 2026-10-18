@@ -37,7 +37,8 @@ Application::Application(Logger& logger, const WindowConfig& windowConfig,
       assets_(logger, renderer_, LocateAssets(logger)), clearColor_(clearColor) {}
 
 void Application::Run(const std::function<void(double)>& update,
-                      std::span<const RenderItem> items, const FrameMatrices* frame) {
+                      std::span<const RenderItem> items, const FrameMatrices* frame,
+                      const FrameLighting* lighting) {
     if (!update) {
         throw std::invalid_argument("The game update callback must be callable.");
     }
@@ -48,6 +49,7 @@ void Application::Run(const std::function<void(double)>& update,
     FrameClock clock;
     clock.Reset();
     const FrameMatrices identityFrame;
+    const FrameLighting unlit;
     bool running = true;
     while (running) {
         const double deltaTime = clock.Tick();
@@ -72,7 +74,8 @@ void Application::Run(const std::function<void(double)>& update,
         update(deltaTime);
 
         // Present supplies VSync pacing; skipped frames still yield the CPU.
-        if (!renderer_.RenderFrame(clearColor_, items, frame ? *frame : identityFrame)) {
+        if (!renderer_.RenderFrame(clearColor_, items, frame ? *frame : identityFrame,
+                lighting ? *lighting : unlit)) {
             SDL_Delay(16);
         }
     }

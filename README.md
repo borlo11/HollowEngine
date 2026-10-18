@@ -1,12 +1,13 @@
-# Hollow Engine 0.08
+# Hollow Engine 0.09
 
-Engine minimale in C++20 per Windows x64, con Game separato. La **0.08** aggiunge
-il caricamento reale di texture e un sistema di asset minimo: decodifica di PNG, JPEG
-e BMP con Windows Imaging Component (WIC), validazione con errori recuperabili,
-texture D3D11 con mip chain e sampler configurabili, materiali con colore base e
-texture albedo, cache degli asset con risorse GPU condivise e una pipeline colore
-sRGB corretta. La demo mostra un piano e tre cubi texturizzati da file reali in
-`Assets/Textures`. Restano i fondamenti della 0.07 (mesh immutabili indexed e
+Engine minimale in C++20 per Windows x64, con Game separato. La **0.09** aggiunge
+l'illuminazione per pixel e i materiali avanzati: normali reali nei vertici (48 byte con
+`normal`), luce ambiente più fino a quattro luci direzionali con diffuso Lambert e
+speculare Blinn-Phong configurabile per materiale, matrice delle normali corretta anche con
+scala non uniforme, posizione della camera ricavata dalla view e costanti shader allineate e
+verificate. La demo mostra un piano e tre cubi texturizzati e illuminati. Restano il
+caricamento di texture della 0.08 (PNG, JPEG e BMP con WIC, mip chain, sampler,
+cache degli asset, pipeline colore sRGB), i fondamenti della 0.07 (mesh immutabili indexed e
 non-indexed, `RenderItem`, matrici di frame) e input SDL3, Camera, game loop, logging,
 VSync, ridimensionamento, depth buffer e gestione RAII.
 
@@ -66,7 +67,8 @@ ridistribuiti). Nessuna libreria di immagini di terze parti (stb, libpng, …) �
 **DirectXMath**, disponibile come header nel Windows SDK, calcola le matrici nel
 Game. Non aggiunge DLL o librerie scaricate.
 
-**FXC**, incluso nel Windows SDK, compila i due shader HLSL durante la build. Il
+**FXC**, incluso nel Windows SDK, compila i due shader HLSL (vertex e pixel, con
+illuminazione) durante la build. Il
 bytecode è incorporato nella libreria Engine; l'eseguibile non compila shader a
 runtime e non richiede file shader esterni né `d3dcompiler` come dipendenza runtime.
 
@@ -98,7 +100,9 @@ HollowEngine/
 │   ├── HollowEngine-0.03.ppm
 │   ├── HollowEngine-0.03.png
 │   ├── HollowEngine-0.04.ppm
-│   └── HollowEngine-0.04.png
+│   ├── HollowEngine-0.04.png
+│   ├── HollowEngine-0.08-wine.png
+│   └── HollowEngine-0.09-wine.png
 ├── Milestones/
 │   ├── HollowEngine-0.01-source.zip
 │   ├── HollowEngine-0.02-source.zip
@@ -131,11 +135,13 @@ HollowEngine/
 │   │   ├── ColoredVertex.h
 │   │   ├── FrameMatrices.h
 │   │   ├── IndexBuffer.h
+│   │   ├── Lighting.h
+│   │   ├── LightingMath.h / LightingMath.cpp
 │   │   ├── Material.h
 │   │   ├── Mesh.h
 │   │   ├── RenderHandles.h
 │   │   ├── RenderItem.h
-│   │   ├── RenderTransform.h
+│   │   ├── ShaderConstants.h
 │   │   ├── Texture.h
 │   │   ├── TextureTypes.h
 │   │   ├── VertexBuffer.h
@@ -169,10 +175,14 @@ HollowEngine/
     ├── CameraInputSmoke.cpp
     ├── RendererTestAccess.h
     ├── RendererSmoke.cpp
+    ├── TestPaths.h.in
     ├── AssetTests.cpp
     ├── GeometryTests.cpp
     ├── ImageLoaderTests.cpp
-    └── TextureRenderTests.cpp
+    ├── TextureRenderTests.cpp
+    ├── LightingOracle.h
+    ├── LightingMathTests.cpp
+    └── LightingRenderTests.cpp
 ```
 
 Le cartelle senza implementazione contengono solo `.gitkeep`. `.tools` e `build`
@@ -181,17 +191,19 @@ sono locali e ignorati da Git.
 Il motore è diviso in due librerie statiche. **`HollowCore`** (`Hollow::Core`) non
 usa SDL, Direct3D né API di Windows: `Result`, versione, logger, `FrameClock`,
 `Camera`, percorsi/risolutore/cache degli asset, validazione delle immagini, mip
-chain e i tipi di dati del renderer (`ColoredVertex`, `RenderItem`, handle). Per questo
+chain, la matematica dell'illuminazione (`Lighting.h`, `LightingMath`, layout dei constant
+buffer in `ShaderConstants.h`) e i tipi di dati del renderer (`ColoredVertex`,
+`RenderItem`, handle). Per questo
 i suoi test girano senza GPU né finestra. **`HollowEngine`** (`Hollow::Engine`) contiene
 finestra, input, applicazione, renderer Direct3D 11, decodifica WIC e `AssetManager` e
 collega `HollowCore` pubblicamente. `HollowGame` è l'eseguibile separato che usa il
 motore; l'engine non include file del Game. `Application` possiede SDL, finestra,
 input, renderer e `AssetManager`, gestisce eventi e loop, e invoca
 `HollowGame::Update(double)`.
-Il Game possiede due `MeshHandle`, quattro `RenderItem`, la Camera e le
-`FrameMatrices`. Il renderer crea e possiede le risorse D3D11 immutabili nelle mesh;
-`Application::Run` prende in prestito lo span degli item e le matrici per la durata
-del loop. Il renderer non conserva la submission. Il Game viene distrutto prima di
+Il Game possiede due `MeshHandle`, quattro `RenderItem`, la Camera, le
+`FrameMatrices` e la `FrameLighting`. Il renderer crea e possiede le risorse D3D11 immutabili nelle mesh;
+`Application::Run` prende in prestito lo span degli item, le matrici e l'illuminazione
+per la durata del loop. Il renderer non conserva la submission. Il Game viene distrutto prima di
 `Application`, quindi mesh, materiali e texture rilasciano le risorse prima del device
 DirectX. Mesh, materiali e texture sono condivisi da più item tramite
 `std::shared_ptr<const T>`; le world appartengono agli item per valore.
@@ -214,8 +226,8 @@ eventi e rendering rimangono sul thread principale.
   Prima di `ResizeBuffers` sono scollegati e rilasciati i riferimenti al back buffer.
 - Clear del colore di fondo verde scuro, RGBA **(0.10, 0.18, 0.16, 1.0)**,
   disegno della geometria fornita dal Game e `Present(1, 0)` con VSync.
-- Vertici con posizione `float3`, colore `float4` e coordinate texture `float2`
-  (dalla 0.08), input layout corrispondente,
+- Vertici da 48 byte con posizione `float3`, colore `float4`, coordinate texture `float2`
+  (dalla 0.08) e normale `float3` (dalla 0.09, semantica `NORMAL`), input layout corrispondente,
   vertex buffer immutabile e primitive `TRIANGLELIST`. `VertexBuffer` usa RAII e
   può essere spostato, non copiato. `CreateVertexBuffer` rifiuta soltanto uno span
   vuoto; una mesh non-indexed richiede un numero di vertici multiplo di tre.
@@ -231,12 +243,16 @@ eventi e rendering rimangono sul thread principale.
 - Rasterizzazione solida, facce anteriori in senso orario e back-face culling.
   Il piano usa 4 vertici e 6 indici; il cubo usa 24 vertici e 36 indici. Le due
   mesh sono create una volta all'avvio e il cubo è condiviso da tre item.
-- Constant buffer da 64 byte (`b0`) per la matrice world-view-projection e da 16 byte
-  (`b1`) per il colore base del materiale, entrambi aggiornati per item prima di
-  ogni draw (texture e sampler del materiale vengono ricollegati a ogni draw, quindi
-  nessun binding resta "appeso" da un item al successivo). `FrameMatrices` fornisce view/projection comuni e il
-  renderer compone `world * view * projection`. CPU e HLSL usano matrici row-major
-  e vettori riga, senza trasposizione.
+- Tre constant buffer: `b0` per oggetto (vertex shader, 192 byte: world-view-projection,
+  world e matrice delle normali), `b1` per materiale (pixel shader, 32 byte: colore base,
+  intensità speculare, shininess) e `b2` per frame (pixel shader, 160 byte: posizione della
+  camera, ambiente e quattro luci direzionali). `b0` e `b1` sono aggiornati per item prima
+  di ogni draw, `b2` una volta per frame (texture e sampler del materiale vengono
+  ricollegati a ogni draw, quindi nessun binding resta "appeso" da un item al successivo).
+  `FrameMatrices` fornisce view/projection comuni e il renderer compone
+  `world * view * projection`. CPU e HLSL usano matrici row-major e vettori riga, senza
+  trasposizione; i layout C++ sono bloccati da `static_assert` e un test li confronta con le
+  dichiarazioni dei `cbuffer` nei sorgenti HLSL.
 - Depth buffer `D32_FLOAT`, scrittura abilitata e confronto `LESS`; viene
   cancellato a profondità 1 a ogni frame e ricreato insieme al render target
   dopo ogni resize.
@@ -373,12 +389,85 @@ compressa (DDS/BC), normal map, cubemap, sRGB per profilo ICC, generazione dei m
 GPU, caricamento asincrono o hot reload. Il formato della texture non viene scelto in
 base al contenuto: chi carica dati non colore deve chiedere `ColorSpace::Linear`.
 
+## Illuminazione e materiali (0.09)
+
+**Modello.** Per ogni pixel il pixel shader calcola, in luce lineare:
+
+```text
+lit = albedo · (ambient + Σ colore_i · max(N·L_i, 0))
+      + Σ colore_i · specularIntensity · max(N·H_i, 0)^shininess      [solo se N·L_i > 0]
+albedo = colore vertice · colore base · texture      H_i = normalize(L_i + V)
+```
+
+`N` è la normale interpolata e rinormalizzata, `L_i` il vettore verso la luce, `V` quello verso
+la camera. La componente speculare (Blinn-Phong) è bianca: prende il colore della luce e non
+quello della superficie. Il risultato è ricodificato in sRGB per il back buffer. Non esistono
+tone mapping (il risultato è saturato a 1), ombre, attenuazione, luci puntiformi o spot, normal
+map, HDR né PBR. Le luci direzionali sono al massimo **quattro** (`kMaxDirectionalLights`): lo
+shader le calcola sempre tutte e quattro e quelle non usate hanno colore zero.
+
+**Strutture** (`Engine/Renderer/Lighting.h`):
+
+- `DirectionalLight { direction, color, intensity }`. La `direction` è il verso in cui la luce
+  *viaggia* (verso il basso = `{0, -1, 0}`), non occorre che sia normalizzata ma deve essere
+  finita e non nulla; la CPU la normalizza e la inverte (`L = −direction`).
+- `FrameLighting { ambientColor, ambientIntensity, directionalLights[4], directionalLightCount }`.
+  Il valore di default è "senza luce": ambiente bianco con intensità 1 e nessuna luce, che
+  riproduce esattamente i colori della 0.08 (verificato dai test pixel per pixel). Si passa a
+  `D3D11Renderer::RenderFrame(clear, items, frame, lighting)` e ad `Application::Run`.
+- `SpecularParams { intensity, shininess }` nel materiale
+  (`CreateMaterial(base, texture, sampling, specular)`): intensità 0 (default, materiale
+  opaco) fino a 100, shininess da 1 a 1024.
+
+**Colori e unità.** Tutti i colori scritti nel codice (vertici, materiale, luci, ambiente) sono
+valori sRGB di display in [0, 1] e vengono decodificati sulla CPU; le intensità (luci fino a
+10000), l'intensità speculare e la shininess sono numeri lineari.
+
+**Convenzioni matematiche.** Matrici row-major e vettori riga (DirectXMath), mondo
+left-handed con +Y in alto, `world * view * projection` senza trasposizioni, in CPU e in HLSL.
+La **matrice delle normali** è l'inversa trasposta della parte 3×3 della world, calcolata in
+doppia precisione (`cofactor(A) / det(A)`, `ComputeNormalMatrix`): le normali restano
+perpendicolari con scala non uniforme, ruotano con la world e non si ribaltano con gli
+specchiamenti. Se la 3×3 è singolare (scala zero) o non finita la matrice è nulla e lo shader usa
+la normale geometrica del triangolo, `normalize(cross(ddx(P), ddy(P)))`; lo stesso ripiego vale
+per normali zero, NaN, infinite o di lunghezza non rappresentabile, senza propagare NaN. La
+**posizione della camera** per lo speculare non è un parametro del Game: deriva dall'inversa
+della matrice view realmente usata per disegnare (errore se non è finita o invertibile).
+
+**Normali nei vertici.** `ColoredVertex` ha 48 byte (`position`, `color`, `uv`, `normal`) e un
+costruttore con tutti e quattro i valori: i vecchi inizializzatori a tre campi non compilano più,
+così nessun vertice può restare senza normale per distrazione (le fixture dei test e la
+geometria di Game sono state migrate esplicitamente). Il cubo ha 24 vertici con la normale
+uscente della propria faccia (spigoli netti), il piano ha la normale `(0, 1, 0)`.
+
+**Validazione.** `RenderFrame` (e la cattura dei test) controllano matrici e luci *prima* di
+toccare la GPU e lanciano `std::invalid_argument` per valori non finiti, matrice view non
+invertibile, colori negativi, intensità fuori range, direzione nulla, più di quattro luci;
+`CreateMaterial` rifiuta parametri speculari non validi. Un frame rifiutato non cambia nulla.
+
+**Costanti.** `b0` (`ObjectConstants`, vertex shader, 192 byte), `b1` (`MaterialConstants`,
+pixel shader, 32 byte) e `b2` (`FrameConstants`, pixel shader, 160 byte) sono definiti in
+`Engine/Renderer/ShaderConstants.h` con `static_assert` su dimensioni e offset e allineati a 16
+byte; `HollowLightingMathTests` confronta le dichiarazioni dei `cbuffer` in HLSL con queste
+struct. Il Game non conosce né i registri né i layout.
+
+**Demo.** Ambiente freddo (0,62; 0,70; 0,85) × 0,30, "sole" caldo (1,00; 0,95; 0,85) con
+direzione (0,45; −0,80; 0,40) e intensità 1, luce di riempimento fredda (0,55; 0,65; 0,85)
+con direzione (−0,60; −0,30; −0,70) e intensità 0,30. Il cubo centrale ha materiale lucido
+(speculare 0,7, shininess 64).
+
+**Limiti della 0.09.** Nessuna ombra, attenuazione, luce puntiforme/spot, normal map, tone
+mapping, HDR, riflessioni, PBR, blending o trasparenza; massimo quattro luci direzionali; la
+matrice delle normali presuppone una world affine; i colori non sono gestiti da profili ICC.
+
 ## Scena e controlli
 
 La scena contiene un piano indexed 100×100 unità con la texture di pavimentazione
-`hollow_ground.png` e tre cubi che condividono la stessa mesh e lo stesso materiale
+`hollow_ground.png` e tre cubi che condividono la stessa mesh e la texture della cassa
 (`hollow_crate.png`): centrale a (0, 0.75, 0), animato a (-3, 0.75, 3) e scalato a
-(3, 1.125, 5). La Camera parte da (0, 1.5, -4), guarda lungo +Z e usa la prospettiva
+(3, 1.125, 5). Dalla 0.09 la scena è illuminata (vedi sotto) e ha tre materiali: piano quasi
+opaco, cassa "lucida" per il cubo centrale (speculare 0,7, shininess 64) e cassa opaca
+condivisa dagli altri due cubi (speculare 0,12, shininess 8). La Camera parte da (0, 1.5, -4), guarda lungo +Z e usa la prospettiva
 della 0.04. I cubi conservano una leggera tinta per faccia nel colore dei vertici, che
 moltiplica la texture della cassa (ogni faccia resta riconoscibile e la texture leggibile).
 I controlli sono:
@@ -392,8 +481,8 @@ La tastiera è letta come stato persistente dopo il pump degli eventi, quindi il
 movimento è continuo e non dipende dal numero di eventi key-down ricevuti. Solo il cubo
 animato ruota; la trasformazione world è indipendente per ogni item e il piano resta
 statico. Se un file texture manca o è corrotto, l'oggetto appare a scacchi magenta/nero
-e l'errore compare una volta nel log. Non sono ancora presenti illuminazione, mesh
-loader, NPC, veicoli, multiplayer, inventario, streaming o terreno procedurale.
+e l'errore compare una volta nel log. Non sono ancora presenti mesh loader, NPC, veicoli,
+multiplayer, inventario, streaming o terreno procedurale.
 
 Riferimenti ufficiali dell'integrazione:
 [handle nativo SDL](https://wiki.libsdl.org/SDL3/SDL_GetWindowProperties),
@@ -486,8 +575,10 @@ Per VS 2022 sostituisci `vs2026` con `vs2022`. Puoi anche usare Esplora file.
 
 Comportamento atteso:
 
-- Finestra ridimensionabile **Hollow Engine 0.08**, inizialmente 1280×720, con fondo
-  verde scuro, piano e tre cubi texturizzati; la Camera si controlla con tastiera e mouse.
+- Finestra ridimensionabile **Hollow Engine 0.09**, inizialmente 1280×720, con fondo
+  verde scuro, piano e tre cubi texturizzati e illuminati (facce rivolte al sole più chiare,
+  facce in ombra più scure, un riflesso sul cubo centrale); la Camera si controlla con
+  tastiera e mouse.
 - Console con messaggi `[INFO]`/`[ERROR]`, adapter DirectX e feature level, e circa
   ogni secondo frequenza degli update e delta time in millisecondi.
 - La frequenza dei frame segue il VSync del display; non è più fissata dal limite
@@ -590,6 +681,31 @@ casi per nome, ad esempio `HollowAssetTests.exe Mip`):
   file corrotti/non supportati/directory, nessuna radice, percorsi malformati), validazione
   di materiali e immagini, device estranei e tutte e sei le facce del cubo di produzione.
 
+Dalla 0.09 esistono altre due suite:
+
+- `Hollow.LightingMathTests` (solo CPU, 23 test): layout e intervallo delle normali dei vertici,
+  layout dei constant buffer e confronto con i `cbuffer` degli shader HLSL, matrice delle
+  normali (identità e rigidi, valori calcolati a mano con scala uniforme e non uniforme, 200
+  matrici affini casuali con verifica di perpendicolarità e verso, convenzione a vettori
+  riga con shear, specchiamenti, matrici singolari/non finite/denormali che danno la matrice
+  nulla, scale estreme ma invertibili), posizione della camera da matrici view (identità,
+  traslazione, 100 pose casuali della `Camera`), impacchettamento di `FrameConstants`
+  (direzioni normalizzate e invertite anche per valori enormi o minuscoli, colori sRGB
+  decodificati × intensità, luci inutilizzate ignorate anche se non valide) e validazione di
+  luci, materiali e matrici (limiti accettati, ogni caso non valido, indice della luce citato).
+- `Hollow.LightingRenderTests` (GPU reale, 29 test): ogni pixel è confrontato con un oracolo
+  indipendente in doppia precisione (`Tests/LightingOracle.h`, scritto dalle formule, senza
+  codice del motore). Coprono: frame di default identico ai colori scritti, ambiente, diffuso
+  (sette angoli), colore e intensità, somma di più luci, solo le luci dichiarate, alpha non
+  influenzato, normali non unitarie, interpolazione e rinormalizzazione per pixel, highlight
+  Blinn-Phong con luce a specchio, colore dell'highlight dalla luce, nessun highlight senza
+  superficie illuminata (anche con luce radente *dietro* la superficie) né con intensità 0,
+  shininess, posizione della camera dalla view, uso della posizione world del pixel, scala
+  non uniforme tramite inversa trasposta, rotazione della world, ripiego sulla normale piatta
+  (zero, NaN, infinito, overflow, per triangolo, in prospettiva e in spazio world), materiali
+  per item, assenza di "perdite" fra frame, rifiuto di luci/matrici non valide prima del
+  disegno, validazione dei materiali e le sei facce dei cubi di produzione e il piano.
+
 Per salvare una cattura reale del render target del test, in formato PPM 800×600:
 
 ```powershell
@@ -657,9 +773,11 @@ pipeline, ma **non equivale** a MSVC, a FXC, al runtime Direct3D di Windows o al
 - Configurazione e build **Debug e Release** riuscite, senza errori e senza warning nel codice
   nuovo (GCC segnala soltanto warning già presenti in `RendererSmoke.cpp` e in
   `D3D11Renderer.cpp` riga 121, non toccati).
-- Le sette eseguibili di test passano in entrambe le configurazioni: `HollowAssetTests` 26/26,
-  `HollowGeometryTests` 3/3, `HollowImageLoaderTests` 15/15, `HollowTextureRenderTests`
-  24/24, più `RuntimeSmoke`, `RendererSmoke` e `CameraInputSmoke`, invariati.
+- Le sette eseguibili di test di allora passano in entrambe le configurazioni: `HollowAssetTests`
+  26/26, `HollowGeometryTests` 3/3, `HollowImageLoaderTests` 15/15, `HollowTextureRenderTests`
+  24/24, più `RuntimeSmoke`, `RendererSmoke` e `CameraInputSmoke`, invariati (conteggi precedenti
+  alla correzione descritta più sotto, che ha aggiunto `HollowImageContainerTests` e tre test a
+  `HollowImageLoaderTests`).
 - Le due suite solo CPU (`HollowAssetTests`, `HollowGeometryTests`) passano anche compilate
   nativamente su Linux con **AddressSanitizer e UBSan**, senza segnalazioni.
 - Controllo di sensibilità dei test: introdotti di proposito tre difetti (lo shader non
@@ -676,10 +794,10 @@ pipeline, ma **non equivale** a MSVC, a FXC, al runtime Direct3D di Windows o al
 
 ![Demo 0.08 (Wine + rendering software, container)](Docs/HollowEngine-0.08-wine.png)
 
-**Non eseguito in questo ambiente** (da fare sul PC con i comandi di questo file):
-build MSVC con il preset `vs2026`, compilazione degli shader con FXC (con `/WX`),
-`ctest` Debug e Release, avvio desktop con debug layer Direct3D e controllo interattivo
-(WASD, mouse, ridimensionamento, focus).
+**Non eseguito in questo ambiente**: build MSVC con il preset `vs2026`, compilazione degli shader
+con FXC, `ctest` Debug e Release, avvio desktop con debug layer Direct3D e controllo interattivo
+(WASD, mouse, ridimensionamento, focus). Il resto di questa sezione e la sezione della 0.09
+riportano ciò che è stato eseguito poi sul PC.
 
 **Differenza scoperta sul PC reale.** Sotto Wine il test `Decoder_RejectsTruncatedFiles`
 passava perché il decoder PNG di Wine rifiuta i file troncati. Una verifica successiva sul PC
@@ -689,6 +807,75 @@ JPEG e BMP ha mostrato che PNG e JPEG troncati (e PNG con CRC sbagliato) sono ac
 i BMP troncati sono rifiutati. Il difetto era dell'engine, non del test: il caricamento ora
 verifica il contenitore prima di decodificare (sezione "Integrità dei file" sopra), con i test
 `Hollow.ImageContainerTests` e quelli estesi di `Hollow.ImageLoaderTests`.
+
+**Sul PC reale, dopo la correzione.** Il commit 0.08 è stato verificato da solo nel clone separato:
+configurazione con il preset `vs2026`, build **Debug e Release senza errori né warning** (MSVC
+19.51.36260.0), shader compilati da FXC dell'SDK 10.0.26100.0, `ctest` **8/8 in Debug e 8/8 in
+Release**, `HollowGame.exe` avviato in entrambe le configurazioni e chiuso con exit code 0 (device
+NVIDIA GeForce GTX 1080 Ti, feature level 11.1, debug layer attivo in Debug, nessuna riga `[ERROR]`).
+La finestra catturata mostra piano a lastre e casse di legno con le texture dei PNG, senza
+illuminazione. Il controllo interattivo (WASD, mouse, ridimensionamento, focus, Escape) **non è stato
+provato**: nessun input è stato inviato alla finestra. Dettagli e limiti in [PC_CHECK.md](PC_CHECK.md).
+
+## Verifica della 0.09
+
+Il repository partiva dal commit 0.08 (*Hollow Engine 0.08: real texture and asset loading*) sul ramo di
+lavoro `hollow-0.08-0.12`. Come per la 0.08, le prove del container sono state eseguite il **18 ottobre 2026** in un ambiente **Linux, non sul PC
+Windows di sviluppo**: CMake + Ninja Multi-Config con una toolchain MinGW-w64 (GCC 13,
+`-Wall -Wextra -Wshadow -Wconversion -Wsign-conversion`) sugli stessi `CMakeLists.txt`, esecuzione
+sotto Wine 9.0 con X virtuale e Mesa llvmpipe (Direct3D 11 tradotto da wined3d su OpenGL software)
+e shader compilati dal compilatore HLSL di Wine invece che da FXC. È un controllo reale del codice
+e della pipeline, ma **non equivale** a MSVC, a FXC, al runtime Direct3D di Windows né alla
+GTX 1080 Ti.
+
+- Build **Debug e Release** riuscite, senza errori e senza warning nel codice nuovo (GCC segnala
+  soltanto i warning già presenti in `RendererSmoke.cpp` e in `D3D11Renderer.cpp`, non toccati).
+- Le dieci eseguibili di test passano in entrambe le configurazioni: `HollowLightingMathTests`
+  23/23, `HollowLightingRenderTests` 29/29, `HollowGeometryTests` 5/5, `HollowAssetTests` 26/26,
+  `HollowImageContainerTests` 16/16, `HollowImageLoaderTests` 18/18, `HollowTextureRenderTests`
+  24/24, più `RuntimeSmoke`, `RendererSmoke` e `CameraInputSmoke`, invariati. Le suite della 0.08 passano senza modifiche alle
+  asserzioni: con l'illuminazione di default il rendering è identico.
+- **Controllo per mutazione.** Sono stati iniettati 26 difetti, uno alla volta, rimettendo a posto il
+  codice dopo ciascuno: normali trasformate con la world invece che con l'inversa trasposta, matrice
+  delle normali trasposta o con orientamento perso, nessuna normalizzazione, luce con verso
+  sbagliato (nello shader e nella CPU), speculare senza la condizione `N·L > 0` o con esponente
+  sbagliato, vettore half sbagliato, diffuso non saturato, ambiente dimenticato, colori delle luci non
+  decodificati da sRGB, camera ricavata dalla traslazione della view, posizione del pixel in spazio
+  oggetto, normale geometrica col segno sbagliato, NaN accettati dal test di validità, costanti di
+  frame o di materiale caricate una volta sola, buffer legati allo slot sbagliato o non legati,
+  luci inutilizzate non azzerate, limiti e validazioni rimossi. All'inizio **due sopravvivevano**
+  (la condizione `N·L > 0` dello speculare e l'uso della posizione world del pixel): i test non
+  coprivano quei casi, quindi ne sono stati scritti di nuovi (luce radente dietro la superficie con
+  controllo positivo, speculare su un quad traslato, normale piatta in spazio world, luce dietro la
+  superficie con ambiente). Dopo l'aggiunta tutti i 26 difetti vengono rilevati con messaggi
+  mirati.
+- `HollowLightingMathTests`, `HollowGeometryTests` e `HollowAssetTests` passano anche compilate
+  nativamente su Linux con **AddressSanitizer e UBSan**, senza segnalazioni.
+- `HollowGame.exe` avviato per 10 secondi in Debug sotto Wine: log "Starting Hollow Engine 0.09",
+  pipeline con illuminazione, texture caricate e nessuna riga `[ERROR]`. La schermata sotto,
+  catturata dal display virtuale, è stata ispezionata: le facce rivolte al sole sono più chiare, quelle
+  opposte restano scure e il piano è leggermente modulato. È una cattura di rendering software nel
+  container, non una cattura GPU dei test né del desktop del PC.
+
+![Demo 0.09 (Wine + rendering software, container)](Docs/HollowEngine-0.09-wine.png)
+
+**Sul PC reale.** Il commit 0.09 è stato verificato da solo nel clone separato, con gli stessi
+comandi di questo file: configurazione con il preset `vs2026`, build **Debug e Release senza errori né
+warning** (MSVC 19.51.36260.0), shader compilati da FXC dell'SDK 10.0.26100.0, `ctest` **10/10 in
+Debug e 10/10 in Release**, `HollowGame.exe` avviato in entrambe le configurazioni e chiuso con exit
+code 0 (NVIDIA GeForce GTX 1080 Ti, feature level 11.1, debug layer attivo in Debug, nessuna riga
+`[ERROR]`, nessun messaggio `OutputDebugString` dal processo). La finestra, catturata con
+`PrintWindow`, mostra le casse e il piano illuminati dalle luci direzionali: è la **finestra reale
+sul desktop**, non un readback GPU dei test.
+
+![Demo 0.09 sul desktop del PC (finestra reale, GTX 1080 Ti)](Docs/HollowEngine-0.09-pc.png)
+
+Il commit 0.09 *come scritto in origine* aveva fallito `Hollow.ImageLoaderTests` e
+`Hollow.TextureRenderTests` su questo PC (vedi "Differenza scoperta sul PC reale" nella sezione
+della 0.08): la correzione è nella 0.08 e i risultati sopra sono quelli dei commit corretti. **Non
+provato**: il controllo interattivo (WASD, mouse, ridimensionamento, focus, Escape), perché nessun
+input è stato inviato alla finestra, e la reazione del debug layer a un errore reale. Dettagli in
+[PC_CHECK.md](PC_CHECK.md).
 
 ## Limiti e risoluzione problemi
 

@@ -1,9 +1,10 @@
-# Controllo PC per Hollow Engine 0.08
+# Controllo PC per Hollow Engine 0.09
 
-Controllo toolchain e hardware della macchina locale. La 0.08 mantiene la
+Controllo toolchain e hardware della macchina locale. La 0.09 mantiene la
 configurazione Windows x64, MSVC, CMake 4.4.4, Windows SDK 10.0.26100.0, FXC,
-SDL3 3.4.18 e DirectX 11 della base approvata; aggiunge soltanto le librerie di sistema
-`windowscodecs` e `ole32` del Windows SDK (decodifica WIC delle texture).
+SDL3 3.4.18 e DirectX 11 della base approvata; dalla 0.08 usa le librerie di sistema
+`windowscodecs` e `ole32` del Windows SDK (decodifica WIC delle texture) e la 0.09 non aggiunge
+dipendenze (l'illuminazione è codice dell'engine e HLSL compilato da FXC).
 
 ## Hardware e toolchain
 
@@ -48,22 +49,53 @@ compositore desktop. Le verifiche sono state eseguite nella sessione desktop loc
 La 0.06 non introduce sorting, batching, instancing, materiali, texture,
 illuminazione, physics, editor, streaming, NPC, veicoli, multiplayer o inventario.
 
-## Stato della verifica 0.08 su questo PC
+## Verifica reale della 0.08 e della 0.09 su questo PC
 
-Questo file registra solo verifiche eseguite davvero sul PC. Per la **0.08** la build MSVC,
-la compilazione degli shader con FXC, `ctest` Debug/Release, l'avvio desktop con debug layer
-Direct3D e il controllo interattivo **non sono stati eseguiti su questo PC**: la sessione che ha
-sviluppato la 0.08 non disponeva di una shell Windows. Le verifiche effettivamente eseguite
-(build MinGW-w64, test sotto Wine con rendering software, sanitizer su Linux) sono descritte
-in [README.md](README.md#verifica-della-008) e non sostituiscono questi controlli.
+Eseguita il **18 ottobre 2026** su questo PC con la toolchain della tabella sopra (MSVC 19.51.36260.0
+di Visual Studio 2026, CMake 4.4.4, Windows SDK 10.0.26100.0, FXC dello stesso SDK), in un **clone
+separato** del repository, in modo che il working tree principale non venisse toccato. I comandi sono
+quelli del README: `cmake --preset vs2026 '-DCMAKE_SYSTEM_VERSION=10.0.26100.0'`, build e `ctest` dei
+preset `vs2026-debug` e `vs2026-release`. Ogni commit è stato portato nel clone ed è stato verificato da
+solo, dal suo albero di sorgenti:
 
-Da eseguire sul PC per chiudere la verifica:
+| Commit | Build Debug e Release | `ctest` Debug / Release | `HollowGame.exe` Debug e Release |
+|---|---|---|---|
+| 0.08, *real texture and asset loading* | senza errori né warning, shader compilati da FXC | 8/8 e 8/8 | exit code 0 |
+| 0.09, *lighting and material pipeline* | senza errori né warning, shader compilati da FXC | 10/10 e 10/10 | exit code 0 |
 
-```powershell
-cmake --preset vs2026 '-DCMAKE_SYSTEM_VERSION=10.0.26100.0'
-cmake --build --preset vs2026-debug --parallel 4
-cmake --build --preset vs2026-release --parallel 4
-ctest --preset vs2026-debug
-ctest --preset vs2026-release
-& '.\build\vs2026\bin\Debug\HollowGame.exe'
-```
+L'avvio del gioco è stato fatto su desktop per alcuni secondi per configurazione, senza inviare alcun
+input: la finestra (1280 x 720 di area client, VSync attivo, ~240 aggiornamenti al secondo sul
+monitor di questo PC) è stata catturata con `PrintWindow`, poi chiusa con una normale richiesta di
+chiusura (non con Escape), e il processo è terminato da solo con exit code 0. Il log del motore mostra
+"Direct3D 11 hardware device: NVIDIA GeForce GTX 1080 Ti; feature level 11.1" con **debug layer
+attivo** in Debug e disattivato in Release, nessuna riga `[ERROR]` e, per la 0.09, il messaggio della
+pipeline con illuminazione per pixel. Mentre il gioco girava un ascoltatore di `OutputDebugString`
+(il canale su cui scrive il debug layer Direct3D) non ha ricevuto nessuna riga dal processo; l'ascoltatore
+è stato verificato con una stringa di controllo scritta dallo script stesso.
+
+![Finestra di HollowGame 0.09 sul desktop di questo PC (PrintWindow, GTX 1080 Ti)](Docs/HollowEngine-0.09-pc.png)
+
+La cattura è la **finestra reale** sul desktop del PC, non un readback GPU dei test: piano a lastre e
+tre casse di legno con texture caricate da PNG, facce rivolte al sole più chiare e facce opposte
+scure. La stessa prova sulla 0.08 mostra le stesse casse senza ombreggiatura.
+
+**Difetto trovato da questa verifica.** Il commit 0.09 come era stato scritto in origine passava la
+build ma non i test: `Hollow.ImageLoaderTests` e `Hollow.TextureRenderTests` fallivano (2 eseguibili
+di test su 9, in Debug e in Release, ciascuno con un test fallito) perché il WIC di Windows decodifica senza errore un PNG troncato, mentre la
+verifica precedente sotto Wine non lo rivelava (il decoder PNG di Wine, basato su libpng, lo rifiuta).
+Il difetto era del caricatore, non dei test: ora `ImageContainer` verifica il contenitore prima della
+decodifica (vedi [README.md](README.md#asset-e-texture-008)), e i commit 0.08 e 0.09 sono stati
+riscritti localmente (mai pubblicati) perché la correzione stia nella 0.08, dove nasce il
+caricamento delle texture. I risultati della tabella sono quelli dei commit corretti.
+
+**Non verificato su questo PC** (non va considerato eseguito):
+
+- il controllo interattivo: WASD, mouse relativo, ridimensionamento, perdita e ripresa del focus ed
+  Escape non sono stati provati, perché nessun input è stato inviato alla finestra;
+- la reazione del debug layer a un errore reale: l'assenza di messaggi sopra è un'osservazione, non
+  una dimostrazione che il canale li avrebbe mostrati, perché non è stato provocato un messaggio vero;
+- il preset VS 2022 e altre macchine o GPU.
+
+Le prove eseguite fuori da questo PC (MinGW-w64 e Wine nel container, controllo per mutazione,
+sanitizer su Linux) sono descritte in [README.md](README.md#verifica-della-009) e non sostituiscono
+quelle sopra.

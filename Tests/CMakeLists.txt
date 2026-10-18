@@ -35,7 +35,8 @@ function(hollow_add_test target)
     cmake_parse_arguments(ARG "SERIAL" "NAME;TIMEOUT" "SOURCES;LIBRARIES;DEFINITIONS" ${ARGN})
     add_executable(${target} ${ARG_SOURCES})
     target_link_libraries(${target} PRIVATE ${ARG_LIBRARIES})
-    target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}"
+        "${CMAKE_CURRENT_BINARY_DIR}/generated")
     if(ARG_DEFINITIONS)
         target_compile_definitions(${target} PRIVATE ${ARG_DEFINITIONS})
     endif()
@@ -50,6 +51,11 @@ function(hollow_add_test target)
         set_tests_properties(${ARG_NAME} PROPERTIES RUN_SERIAL TRUE)
     endif()
 endfunction()
+
+# Absolute source directory for tests that cross-check the HLSL sources (a generated header rather
+# than a compile definition, so paths containing spaces need no quoting tricks).
+configure_file("${CMAKE_CURRENT_SOURCE_DIR}/TestPaths.h.in"
+    "${CMAKE_CURRENT_BINARY_DIR}/generated/TestPaths.h" @ONLY)
 
 hollow_add_test(HollowAssetTests
     NAME Hollow.AssetTests TIMEOUT 30
@@ -75,4 +81,14 @@ hollow_add_test(HollowImageLoaderTests
 hollow_add_test(HollowTextureRenderTests
     NAME Hollow.TextureRenderTests TIMEOUT 90 SERIAL
     SOURCES TextureRenderTests.cpp GpuTestSupport.h RendererTestAccess.h TestSupport.h TestFiles.h
+    LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowLightingMathTests
+    NAME Hollow.LightingMathTests TIMEOUT 30
+    SOURCES LightingMathTests.cpp TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowLightingRenderTests
+    NAME Hollow.LightingRenderTests TIMEOUT 90 SERIAL
+    SOURCES LightingRenderTests.cpp LightingOracle.h GpuTestSupport.h RendererTestAccess.h TestSupport.h
     LIBRARIES Hollow::Engine)

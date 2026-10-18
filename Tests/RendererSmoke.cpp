@@ -27,14 +27,18 @@
 namespace {
 constexpr std::array<float, 4> ClearColor{0.18f, 0.28f, 0.38f, 1.0f};
 constexpr float Fov = DirectX::XM_PI / 3.0f;
+// These shapes are drawn unlit with identity matrices (the camera looks along +Z), so their
+// normals point back at the camera: (0, 0, -1).
 constexpr std::array<hollow::ColoredVertex, 3> Triangle{{
-    {{0.0f, 0.6f, 0.5f}, {1.0f, 0.0f, 0.0f, 1.0f}},
-    {{0.6f, -0.6f, 0.5f}, {0.0f, 1.0f, 0.0f, 1.0f}},
-    {{-0.6f, -0.6f, 0.5f}, {0.0f, 0.0f, 1.0f, 1.0f}}
+    {{0.0f, 0.6f, 0.5f}, {1.0f, 0.0f, 0.0f, 1.0f}, {0.0f, 0.0f}, {0.0f, 0.0f, -1.0f}},
+    {{0.6f, -0.6f, 0.5f}, {0.0f, 1.0f, 0.0f, 1.0f}, {0.0f, 0.0f}, {0.0f, 0.0f, -1.0f}},
+    {{-0.6f, -0.6f, 0.5f}, {0.0f, 0.0f, 1.0f, 1.0f}, {0.0f, 0.0f}, {0.0f, 0.0f, -1.0f}}
 }};
 constexpr std::array<hollow::ColoredVertex, 4> QuadWhite{{
-    {{-0.35f, 0.35f, 0.5f}, {1, 1, 1, 1}}, {{0.35f, 0.35f, 0.5f}, {1, 1, 1, 1}},
-    {{0.35f, -0.35f, 0.5f}, {1, 1, 1, 1}}, {{-0.35f, -0.35f, 0.5f}, {1, 1, 1, 1}}
+    {{-0.35f, 0.35f, 0.5f}, {1, 1, 1, 1}, {0, 0}, {0, 0, -1}},
+    {{0.35f, 0.35f, 0.5f}, {1, 1, 1, 1}, {0, 0}, {0, 0, -1}},
+    {{0.35f, -0.35f, 0.5f}, {1, 1, 1, 1}, {0, 0}, {0, 0, -1}},
+    {{-0.35f, -0.35f, 0.5f}, {1, 1, 1, 1}, {0, 0}, {0, 0, -1}}
 }};
 constexpr std::array<std::uint32_t, 6> QuadIndices{{0, 1, 2, 0, 2, 3}};
 
@@ -271,8 +275,10 @@ void CheckRenderer(hollow::Logger& logger, const char* capturePath) {
     RequirePixel(quadFrame, 400, 100, ClearPixels(), 2, "indexed quad outside");
 
     auto redQuad = std::array<hollow::ColoredVertex, 4>{
-        hollow::ColoredVertex{{-0.3f,0.3f,0.5f},{1,0,0,1}}, hollow::ColoredVertex{{0.3f,0.3f,0.5f},{1,0,0,1}},
-        hollow::ColoredVertex{{0.3f,-0.3f,0.5f},{1,0,0,1}}, hollow::ColoredVertex{{-0.3f,-0.3f,0.5f},{1,0,0,1}}};
+        hollow::ColoredVertex{{-0.3f,0.3f,0.5f},{1,0,0,1},{0,0},{0,0,-1}},
+        hollow::ColoredVertex{{0.3f,0.3f,0.5f},{1,0,0,1},{0,0},{0,0,-1}},
+        hollow::ColoredVertex{{0.3f,-0.3f,0.5f},{1,0,0,1},{0,0},{0,0,-1}},
+        hollow::ColoredVertex{{-0.3f,-0.3f,0.5f},{1,0,0,1},{0,0},{0,0,-1}}};
     auto blueTriangle = SolidTriangle(0.5f, {0,0,1,1});
     auto redMesh = MakeMesh(renderer, redQuad, QuadIndices);
     auto blueMesh = MakeMesh(renderer, blueTriangle);

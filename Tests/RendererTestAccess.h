@@ -21,10 +21,13 @@ struct CapturedFrame {
 struct RendererTestAccess {
     static CapturedFrame Capture(D3D11Renderer& renderer,
             const std::array<float, 4>& clearColor,
-            std::span<const RenderItem> items = {}, const FrameMatrices& matrices = {}) {
+            std::span<const RenderItem> items = {}, const FrameMatrices& matrices = {},
+            const FrameLighting& lighting = {}) {
+        // The same validation and draw path as RenderFrame, stopping before Present can discard
+        // the flip-buffer contents.
         renderer.ValidateItems(items);
-        // Use the production draw path before Present can discard flip-buffer contents.
-        renderer.DrawFrame(clearColor, items, matrices);
+        const FrameConstants frameConstants = D3D11Renderer::PrepareFrameConstants(matrices, lighting);
+        renderer.DrawFrame(clearColor, items, matrices, frameConstants);
         Microsoft::WRL::ComPtr<ID3D11Resource> resource;
         renderer.renderTarget_->GetResource(resource.GetAddressOf());
         Microsoft::WRL::ComPtr<ID3D11Texture2D> source;

@@ -126,6 +126,31 @@ HOLLOW_TEST(Ground_IsAFacingUpTexturedQuadTiledEveryFourUnits) {
     RequireNear(v[1].uv[1], 0.0, 0.0, "top-left v");
 }
 
+HOLLOW_TEST(Cube_VerticesCarryTheOutwardUnitNormalOfTheirFace) {
+    const auto& vertices = game::CubeVertices;
+    const std::array<Vec3, 6> normals{{{0, 0, -1}, {0, 0, 1}, {-1, 0, 0}, {1, 0, 0}, {0, 1, 0}, {0, -1, 0}}};
+    for (std::size_t face = 0; face < 6; ++face) {
+        for (std::size_t corner = 0; corner < 4; ++corner) {
+            const ColoredVertex& vertex = vertices[face * 4 + corner];
+            const std::string name = "face " + std::to_string(face) + " corner " + std::to_string(corner);
+            RequireVec(vertex.normal, normals[face], 0.0f, name + ": per-face normal, so edges stay hard");
+            RequireNear(Length(vertex.normal), 1.0, 1e-6, name + ": unit length");
+            Require(HasUsableNormal(vertex), name + ": usable normal");
+            // The normal points away from the cube center (the origin) on the face's side.
+            RequireNear(vertex.position[0] * vertex.normal[0] + vertex.position[1] * vertex.normal[1]
+                + vertex.position[2] * vertex.normal[2], 0.75, 1e-6, name + ": the face plane lies 0.75 out along the normal");
+        }
+    }
+}
+
+HOLLOW_TEST(Ground_VerticesCarryTheUpwardNormal) {
+    for (std::size_t i = 0; i < game::GroundVertices.size(); ++i) {
+        const ColoredVertex& vertex = game::GroundVertices[i];
+        RequireVec(vertex.normal, {0, 1, 0}, 0.0f, "ground vertex " + std::to_string(i));
+        Require(HasUsableNormal(vertex), "usable normal");
+    }
+}
+
 int main(int argc, char** argv) {
     return hollow::test::RunAll("HollowGeometryTests", argc, argv);
 }

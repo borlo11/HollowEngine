@@ -39,14 +39,29 @@ HollowGame::HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input, As
     const TextureHandle groundTexture = assets.LoadTextureOrFallback("Textures/hollow_ground.png");
     const TextureHandle crateTexture = assets.LoadTextureOrFallback("Textures/hollow_crate.png");
 
+    // Three materials: a nearly matte ground, a polished crate (the middle cube shows a clear
+    // Blinn-Phong highlight) and a dull crate shared by the other two cubes.
     items_[0].mesh = groundMesh_;
-    items_[0].material = renderer_.CreateMaterial({0.85f, 0.95f, 0.85f, 1.0f}, groundTexture);
+    items_[0].material = renderer_.CreateMaterial({0.85f, 0.95f, 0.85f, 1.0f}, groundTexture,
+        TextureSampling{}, SpecularParams{0.06f, 12.0f});
+    const MaterialHandle polishedCrate = renderer_.CreateMaterial({1.0f, 1.0f, 1.0f, 1.0f},
+        crateTexture, TextureSampling{}, SpecularParams{0.7f, 64.0f});
+    const MaterialHandle dullCrate = renderer_.CreateMaterial({1.0f, 1.0f, 1.0f, 1.0f},
+        crateTexture, TextureSampling{}, SpecularParams{0.12f, 8.0f});
     items_[1].mesh = cubeMesh_;
-    items_[1].material = renderer_.CreateMaterial({1.0f, 1.0f, 1.0f, 1.0f}, crateTexture);
+    items_[1].material = polishedCrate;
     items_[2].mesh = cubeMesh_;
-    items_[2].material = items_[1].material;
+    items_[2].material = dullCrate;
     items_[3].mesh = cubeMesh_;
-    items_[3].material = items_[1].material;
+    items_[3].material = dullCrate;
+
+    // Cool ambient sky light, a warm sun from the upper left behind the camera (it travels toward
+    // +X, -Y and +Z) and a weak cool fill from the right.
+    lighting_.ambientColor = {0.62f, 0.70f, 0.85f};
+    lighting_.ambientIntensity = 0.30f;
+    lighting_.directionalLights[0] = DirectionalLight{{0.45f, -0.80f, 0.40f}, {1.00f, 0.95f, 0.85f}, 1.00f};
+    lighting_.directionalLights[1] = DirectionalLight{{-0.60f, -0.30f, -0.70f}, {0.55f, 0.65f, 0.85f}, 0.30f};
+    lighting_.directionalLightCount = 2;
     UpdateItems();
     UpdateFrame();
 }
@@ -57,6 +72,10 @@ std::span<const RenderItem> HollowGame::RenderItems() const noexcept {
 
 const FrameMatrices& HollowGame::Frame() const noexcept {
     return frame_;
+}
+
+const FrameLighting& HollowGame::Lighting() const noexcept {
+    return lighting_;
 }
 
 void HollowGame::UpdateItems() {

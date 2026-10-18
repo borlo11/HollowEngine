@@ -4,11 +4,12 @@
 #include "Engine/Renderer/ColoredVertex.h"
 #include "Engine/Renderer/FrameMatrices.h"
 #include "Engine/Renderer/IndexBuffer.h"
+#include "Engine/Renderer/Lighting.h"
 #include "Engine/Renderer/Material.h"
 #include "Engine/Renderer/Mesh.h"
 #include "Engine/Renderer/RenderHandles.h"
 #include "Engine/Renderer/RenderItem.h"
-#include "Engine/Renderer/RenderTransform.h"
+#include "Engine/Renderer/ShaderConstants.h"
 #include "Engine/Renderer/Texture.h"
 #include "Engine/Renderer/TextureTypes.h"
 #include "Engine/Renderer/VertexBuffer.h"
@@ -57,14 +58,20 @@ public:
     [[nodiscard]] const TextureHandle& FallbackTexture() const noexcept { return fallbackTexture_; }
 
     // Throws std::invalid_argument for non-finite or negative colors, out-of-range sampling
-    // enums, or a texture created by another renderer/device.
+    // enums or specular parameters (see ValidateSpecular), or a texture created by another
+    // renderer/device. A material without specular parameters is matte.
     [[nodiscard]] MaterialHandle CreateMaterial(
         DirectX::XMFLOAT4 baseColor = {1.0f, 1.0f, 1.0f, 1.0f},
-        TextureHandle texture = {}, TextureSampling sampling = {});
+        TextureHandle texture = {}, TextureSampling sampling = {}, SpecularParams specular = {});
 
     [[nodiscard]] float AspectRatio() const;
+    // Draws and presents one frame. Throws std::invalid_argument, before touching the GPU, for
+    // invalid items, a non-finite or non-invertible view matrix, or invalid lighting. The default
+    // lighting is "unlit" (white ambient, no lights), which reproduces the colors exactly as
+    // authored; the camera position used for specular highlights is derived from `frame.view`.
     [[nodiscard]] bool RenderFrame(const std::array<float, 4>& clearColor,
-        std::span<const RenderItem> items = {}, const FrameMatrices& frame = {});
+        std::span<const RenderItem> items = {}, const FrameMatrices& frame = {},
+        const FrameLighting& lighting = {});
 
 private:
     friend struct RendererTestAccess;
@@ -75,8 +82,13 @@ private:
     void CreateDefaultTextures();
     void ValidateItems(std::span<const RenderItem> items) const;
     void ValidateTextureOwnership(const TextureHandle& texture) const;
+    // Validates the frame matrices and lighting and packs the per-frame constants (throws
+    // std::invalid_argument). Called before any GPU work so a rejected frame changes nothing.
+    [[nodiscard]] static FrameConstants PrepareFrameConstants(const FrameMatrices& frame,
+        const FrameLighting& lighting);
     void DrawFrame(const std::array<float, 4>& clearColor,
-        std::span<const RenderItem> items, const FrameMatrices& frame);
+        std::span<const RenderItem> items, const FrameMatrices& frame,
+        const FrameConstants& frameConstants);
     void Resize(UINT width, UINT height);
 
     static constexpr std::size_t kSamplerFilterCount = 4;
@@ -91,8 +103,9 @@ private:
     Microsoft::WRL::ComPtr<ID3D11Texture2D> depthTexture_;
     Microsoft::WRL::ComPtr<ID3D11DepthStencilView> depthStencilView_;
     Microsoft::WRL::ComPtr<ID3D11DepthStencilState> depthStencilState_;
-    Microsoft::WRL::ComPtr<ID3D11Buffer> transformBuffer_;
+    Microsoft::WRL::ComPtr<ID3D11Buffer> objectBuffer_;
     Microsoft::WRL::ComPtr<ID3D11Buffer> materialBuffer_;
+    Microsoft::WRL::ComPtr<ID3D11Buffer> frameBuffer_;
     Microsoft::WRL::ComPtr<ID3D11VertexShader> vertexShader_;
     Microsoft::WRL::ComPtr<ID3D11PixelShader> pixelShader_;
     Microsoft::WRL::ComPtr<ID3D11InputLayout> inputLayout_;

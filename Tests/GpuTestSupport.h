@@ -69,6 +69,8 @@ inline void RequirePixel(const CapturedFrame& frame, UINT x, UINT y, const Rgba&
 // Axis-aligned quad in normalized device coordinates (identity view/projection), drawn as an
 // indexed pair of clockwise (front-facing) triangles. `u0,v0` belong to the top-left corner and
 // `u1,v1` to the bottom-right one, so the default maps a texture upright and unmirrored.
+// With identity matrices the camera sits at the origin looking along +Z, so the front face points
+// back at it: the default normal is (0, 0, -1). Lighting tests override `normal`.
 struct Quad {
     float left = -0.5f;
     float top = 0.5f;
@@ -80,14 +82,15 @@ struct Quad {
     float u1 = 1.0f;
     float v1 = 1.0f;
     std::array<float, 4> color{1.0f, 1.0f, 1.0f, 1.0f};
+    std::array<float, 3> normal{0.0f, 0.0f, -1.0f};
 };
 
 inline std::array<ColoredVertex, 4> QuadVertices(const Quad& quad) {
     return {{
-        {{quad.left, quad.top, quad.depth}, quad.color, {quad.u0, quad.v0}},
-        {{quad.right, quad.top, quad.depth}, quad.color, {quad.u1, quad.v0}},
-        {{quad.right, quad.bottom, quad.depth}, quad.color, {quad.u1, quad.v1}},
-        {{quad.left, quad.bottom, quad.depth}, quad.color, {quad.u0, quad.v1}},
+        {{quad.left, quad.top, quad.depth}, quad.color, {quad.u0, quad.v0}, quad.normal},
+        {{quad.right, quad.top, quad.depth}, quad.color, {quad.u1, quad.v0}, quad.normal},
+        {{quad.right, quad.bottom, quad.depth}, quad.color, {quad.u1, quad.v1}, quad.normal},
+        {{quad.left, quad.bottom, quad.depth}, quad.color, {quad.u0, quad.v1}, quad.normal},
     }};
 }
 
@@ -146,8 +149,9 @@ public:
     [[nodiscard]] std::string LogText() const { return log_.str(); }
 
     // Draws through the production path and reads the actual GPU render target back.
-    CapturedFrame Capture(std::span<const RenderItem> items, const FrameMatrices& frame = {}) {
-        CapturedFrame captured = RendererTestAccess::Capture(renderer_, kClearColor, items, frame);
+    CapturedFrame Capture(std::span<const RenderItem> items, const FrameMatrices& frame = {},
+            const FrameLighting& lighting = {}) {
+        CapturedFrame captured = RendererTestAccess::Capture(renderer_, kClearColor, items, frame, lighting);
         Require(captured.width == kTargetWidth && captured.height == kTargetHeight,
             "the render target is " + std::to_string(captured.width) + "x"
             + std::to_string(captured.height) + " but the tests assume "
