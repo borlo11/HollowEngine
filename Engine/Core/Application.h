@@ -1,5 +1,6 @@
 #pragma once
 
+#include "Engine/Assets/AssetManager.h"
 #include "Engine/Core/SdlContext.h"
 #include "Engine/Core/Input.h"
 #include "Engine/Core/Window.h"
@@ -23,14 +24,16 @@ public:
              std::span<const RenderItem> items = {}, const FrameMatrices* frame = nullptr);
     [[nodiscard]] D3D11Renderer& Renderer() noexcept;
     [[nodiscard]] Input& InputState() noexcept;
+    [[nodiscard]] AssetManager& Assets() noexcept;
 
 private:
-    // Destruction order: renderer, window, SDL. The logger outlives all three.
+    // Destruction order: assets, renderer, window, SDL. The logger outlives all of them.
     Logger& logger_;
     SdlContext sdl_;
     Window window_;
     Input input_;
     D3D11Renderer renderer_;
+    AssetManager assets_;
     std::array<float, 4> clearColor_;
 };
 

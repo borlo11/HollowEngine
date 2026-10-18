@@ -1,6 +1,7 @@
 #pragma once
 
 #include "Engine/Renderer/IndexBuffer.h"
+#include "Engine/Renderer/RenderHandles.h"
 #include "Engine/Renderer/VertexBuffer.h"
 
 #include <cstdint>
@@ -10,8 +11,6 @@
 namespace hollow {
 
 class D3D11Renderer;
-class Mesh;
-using MeshHandle = std::shared_ptr<const Mesh>;
 
 class Mesh final {
 public:

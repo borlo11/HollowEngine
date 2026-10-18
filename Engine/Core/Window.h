@@ -1,5 +1,7 @@
 #pragma once
 
+#include "Engine/Core/Version.h"
+
 #include <SDL3/SDL_video.h>
 
 #include <memory>
@@ -10,7 +12,7 @@ namespace hollow {
 class Logger;
 
 struct WindowConfig {
-    std::string title = "Hollow Engine 0.07";
+    std::string title = std::string(kEngineName) + " " + std::string(kEngineVersion);
     int width = 1280;
     int height = 720;
 };

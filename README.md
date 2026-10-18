@@ -1,11 +1,14 @@
-# Hollow Engine 0.07
+# Hollow Engine 0.08
 
-Engine minimale in C++20 per Windows x64, con Game separato. La **0.07** aggiunge
-la fondazione di rendering della scena: mesh immutabili indexed/non-indexed, index
-buffer `uint32_t`, istanze `RenderItem` con world indipendenti, matrici comuni di
-frame e submission tramite `std::span<const RenderItem>`. La demo contiene un piano
-e tre cubi, con una sola istanza animata. Conserva input SDL3, Camera, game loop,
-logging, VSync, ridimensionamento, depth buffer e gestione RAII.
+Engine minimale in C++20 per Windows x64, con Game separato. La **0.08** aggiunge
+il caricamento reale di texture e un sistema di asset minimo: decodifica di PNG, JPEG
+e BMP con Windows Imaging Component (WIC), validazione con errori recuperabili,
+texture D3D11 con mip chain e sampler configurabili, materiali con colore base e
+texture albedo, cache degli asset con risorse GPU condivise e una pipeline colore
+sRGB corretta. La demo mostra un piano e tre cubi texturizzati da file reali in
+`Assets/Textures`. Restano i fondamenti della 0.07 (mesh immutabili indexed e
+non-indexed, `RenderItem`, matrici di frame) e input SDL3, Camera, game loop, logging,
+VSync, ridimensionamento, depth buffer e gestione RAII.
 
 I sorgenti delle **0.01**, **0.02**, **0.03** e **0.04**, già compilate e verificate
 in Debug e Release, sono conservati in `Milestones/HollowEngine-0.01-source.zip`,
@@ -56,6 +59,10 @@ che include gli eventi.
 runtime presente in Windows. Le risorse COM usano `Microsoft::WRL::ComPtr`, fornito
 dall'SDK. Non sono necessari download di librerie aggiuntive.
 
+**Windows Imaging Component (WIC)** decodifica PNG, JPEG e BMP (`windowscodecs.lib`
+e `ole32.lib` dal Windows SDK; i codec sono componenti di Windows e non vengono
+ridistribuiti). Nessuna libreria di immagini di terze parti (stb, libpng, …) è inclusa.
+
 **DirectXMath**, disponibile come header nel Windows SDK, calcola le matrici nel
 Game. Non aggiunge DLL o librerie scaricate.
 
@@ -65,6 +72,10 @@ runtime e non richiede file shader esterni né `d3dcompiler` come dipendenza run
 
 Dear ImGui, Jolt, loader glTF/GLB, audio, terrain, veicoli, NPC e networking non sono
 integrati. Le cartelle ancora vuote non contengono classi fittizie.
+
+Le texture in `Assets/Textures` sono **originali**: generate da `Tools/generate_assets.py`
+(Python con Pillow e NumPy, solo per sviluppatori; il motore non usa Python) senza alcun
+materiale di terze parti. Dettagli e licenza in [Assets/README.md](Assets/README.md).
 
 Fonti ufficiali: [release SDL3](https://github.com/libsdl-org/SDL/releases/tag/release-3.4.18),
 [integrazione CMake SDL3](https://wiki.libsdl.org/SDL3/README-cmake),
@@ -96,28 +107,43 @@ HollowEngine/
 │   └── HollowEngine-0.05-source.zip
 ├── Engine/
 │   ├── CMakeLists.txt
+│   ├── Assets/
+│   │   ├── AssetCache.h
+│   │   ├── AssetPath.h / AssetPath.cpp
+│   │   ├── AssetResolver.h / AssetResolver.cpp
+│   │   ├── ImageContainer.h / ImageContainer.cpp  (integrità PNG/JPEG, CRC-32, solo CPU)
+│   │   ├── ImageData.h / ImageData.cpp
+│   │   ├── MipChain.h / MipChain.cpp
+│   │   ├── ImageLoader.h / ImageLoader.cpp        (WIC, solo Windows)
+│   │   ├── AssetLocator.h / AssetLocator.cpp      (solo Windows)
+│   │   └── AssetManager.h / AssetManager.cpp      (solo Windows)
 │   ├── Core/
 │   │   ├── Application.h / Application.cpp
 │   │   ├── Input.h / Input.cpp
 │   │   ├── FrameClock.h / FrameClock.cpp
 │   │   ├── Logger.h / Logger.cpp
+│   │   ├── Result.h / Result.cpp
 │   │   ├── SdlContext.h / SdlContext.cpp
+│   │   ├── Version.h
 │   │   └── Window.h / Window.cpp
 │   ├── Renderer/
 │   │   ├── D3D11Renderer.h / D3D11Renderer.cpp
 │   │   ├── ColoredVertex.h
 │   │   ├── FrameMatrices.h
 │   │   ├── IndexBuffer.h
+│   │   ├── Material.h
 │   │   ├── Mesh.h
+│   │   ├── RenderHandles.h
 │   │   ├── RenderItem.h
 │   │   ├── RenderTransform.h
+│   │   ├── Texture.h
+│   │   ├── TextureTypes.h
 │   │   ├── VertexBuffer.h
 │   │   └── Shaders/
 │   │       ├── ColoredVertex.hlsl
 │   │       └── ColoredPixel.hlsl
 │   ├── World/
 │   │   └── Camera.h / Camera.cpp
-│   ├── Assets/
 │   ├── Physics/
 │   └── Audio/
 ├── Editor/
@@ -129,27 +155,46 @@ HollowEngine/
 │   ├── HollowGame.h
 │   └── HollowGame.cpp
 ├── Assets/
+│   ├── README.md
+│   └── Textures/
+│       ├── hollow_ground.png   hollow_crate.png
+│       └── hollow_uvtest.png/.bmp/.jpg   hollow_gray8.png   hollow_gray16.png
+│           hollow_palette.png   hollow_npot.png
+├── Tools/
+│   └── generate_assets.py
 └── Tests/
     ├── CMakeLists.txt
+    ├── TestSupport.h / TestFiles.h / GpuTestSupport.h
     ├── RuntimeSmoke.cpp
     ├── CameraInputSmoke.cpp
     ├── RendererTestAccess.h
-    └── RendererSmoke.cpp
+    ├── RendererSmoke.cpp
+    ├── AssetTests.cpp
+    ├── GeometryTests.cpp
+    ├── ImageLoaderTests.cpp
+    └── TextureRenderTests.cpp
 ```
 
 Le cartelle senza implementazione contengono solo `.gitkeep`. `.tools` e `build`
 sono locali e ignorati da Git.
 
-`HollowEngine` è una libreria statica; `HollowGame` è l'eseguibile separato che la
-usa. L'engine non include file del Game. `Application` possiede SDL, finestra e
-renderer e input, gestisce eventi e loop, e invoca `HollowGame::Update(double)`.
+Il motore è diviso in due librerie statiche. **`HollowCore`** (`Hollow::Core`) non
+usa SDL, Direct3D né API di Windows: `Result`, versione, logger, `FrameClock`,
+`Camera`, percorsi/risolutore/cache degli asset, validazione delle immagini, mip
+chain e i tipi di dati del renderer (`ColoredVertex`, `RenderItem`, handle). Per questo
+i suoi test girano senza GPU né finestra. **`HollowEngine`** (`Hollow::Engine`) contiene
+finestra, input, applicazione, renderer Direct3D 11, decodifica WIC e `AssetManager` e
+collega `HollowCore` pubblicamente. `HollowGame` è l'eseguibile separato che usa il
+motore; l'engine non include file del Game. `Application` possiede SDL, finestra,
+input, renderer e `AssetManager`, gestisce eventi e loop, e invoca
+`HollowGame::Update(double)`.
 Il Game possiede due `MeshHandle`, quattro `RenderItem`, la Camera e le
 `FrameMatrices`. Il renderer crea e possiede le risorse D3D11 immutabili nelle mesh;
 `Application::Run` prende in prestito lo span degli item e le matrici per la durata
 del loop. Il renderer non conserva la submission. Il Game viene distrutto prima di
-`Application`, quindi mesh e item rilasciano le risorse prima del device DirectX.
-Le mesh possono essere condivise da più item tramite `std::shared_ptr<const Mesh>`;
-le world appartengono agli item per valore.
+`Application`, quindi mesh, materiali e texture rilasciano le risorse prima del device
+DirectX. Mesh, materiali e texture sono condivisi da più item tramite
+`std::shared_ptr<const T>`; le world appartengono agli item per valore.
 `FrameClock` usa `std::chrono::steady_clock` e restituisce secondi come `double`.
 Il delta time comprende update, rendering e attesa del frame precedente, senza
 clamp; il primo valore è vicino a zero.
@@ -159,7 +204,7 @@ finestra e la finestra prima di `SDL_Quit`, anche quando il Game lancia un'eccez
 Il logger è passato esplicitamente e vive più a lungo delle risorse. Finestra,
 eventi e rendering rimangono sul thread principale.
 
-## Renderer DirectX 11: fondazione scene rendering 0.06
+## Renderer DirectX 11: scene rendering
 
 - Device hardware DirectX 11, con feature level minimo 11.0. Adapter scelto e
   feature level effettivo sono scritti nel log all'avvio.
@@ -169,7 +214,8 @@ eventi e rendering rimangono sul thread principale.
   Prima di `ResizeBuffers` sono scollegati e rilasciati i riferimenti al back buffer.
 - Clear del colore di fondo verde scuro, RGBA **(0.10, 0.18, 0.16, 1.0)**,
   disegno della geometria fornita dal Game e `Present(1, 0)` con VSync.
-- Vertici con posizione `float3` e colore `float4`, input layout corrispondente,
+- Vertici con posizione `float3`, colore `float4` e coordinate texture `float2`
+  (dalla 0.08), input layout corrispondente,
   vertex buffer immutabile e primitive `TRIANGLELIST`. `VertexBuffer` usa RAII e
   può essere spostato, non copiato. `CreateVertexBuffer` rifiuta soltanto uno span
   vuoto; una mesh non-indexed richiede un numero di vertici multiplo di tre.
@@ -185,8 +231,10 @@ eventi e rendering rimangono sul thread principale.
 - Rasterizzazione solida, facce anteriori in senso orario e back-face culling.
   Il piano usa 4 vertici e 6 indici; il cubo usa 24 vertici e 36 indici. Le due
   mesh sono create una volta all'avvio e il cubo è condiviso da tre item.
-- Constant buffer da 64 byte per la matrice world-view-projection, aggiornato per
-  item prima di ogni draw. `FrameMatrices` fornisce view/projection comuni e il
+- Constant buffer da 64 byte (`b0`) per la matrice world-view-projection e da 16 byte
+  (`b1`) per il colore base del materiale, entrambi aggiornati per item prima di
+  ogni draw (texture e sampler del materiale vengono ricollegati a ogni draw, quindi
+  nessun binding resta "appeso" da un item al successivo). `FrameMatrices` fornisce view/projection comuni e il
   renderer compone `world * view * projection`. CPU e HLSL usano matrici row-major
   e vettori riga, senza trasposizione.
 - Depth buffer `D32_FLOAT`, scrittura abilitata e confronto `LESS`; viene
@@ -208,10 +256,131 @@ eventi e rendering rimangono sul thread principale.
   device includono anche la relativa causa. Sono fatali: non è implementata la
   ricreazione del device.
 
-## Scena e controlli 0.07
+## Asset e texture (0.08)
 
-La scena contiene un piano indexed 100×100 unità e tre cubi condividenti la stessa mesh: centrale a (0, 0.75, 0), animato a (-3, 0.75, 3) e scalato a (3, 1.125, 5).
-La Camera parte da (0, 1.5, -4), guarda lungo +Z e usa la prospettiva della 0.04.
+**Percorsi** (`AssetPath`). Un asset è identificato da un percorso *relativo alla
+radice* `Assets/`. `/` e `\` sono equivalenti, i segmenti vuoti e `.` sono rimossi e
+`..` è risolto lessicalmente senza mai uscire dalla radice. Sono rifiutati (con
+`ErrorCode::InvalidArgument` e un messaggio che cita il percorso): percorso vuoto o
+oltre 1024 byte, caratteri di controllo, `:` (lettere di unità e stream), `< > " | ? *`,
+percorsi assoluti o UNC, segmenti che terminano con `.` o spazio (Windows li scarta
+in silenzio, creando alias) e percorsi che si riducono a nulla. La chiave di cache
+è lo stesso percorso in minuscolo ASCII: `Textures/A.png` e `textures\.\a.PNG` sono
+lo stesso asset; i caratteri non ASCII non vengono normalizzati.
+
+**Radice** (`AssetResolver`, `LocateAssetRoot`). La radice è la cartella `Assets`
+accanto all'eseguibile, ricavata da `GetModuleFileNameW`: non dipende dalla directory di
+lavoro. Il target CMake `HollowAssets` (parte di `ALL`, dipendenza di Game e test)
+copia `Assets/` in `<build>/bin/<config>/Assets` a ogni build; i file eliminati dal
+sorgente restano nella cartella di build finché non la si pulisce. Se la cartella manca
+l'applicazione parte comunque, scrive un errore nel log e ogni richiesta di texture
+restituisce la texture "mancante" descritta sotto.
+
+**Decodifica** (`LoadImageFile`, `DecodeImageMemory`). WIC legge **PNG, JPEG e BMP**; il
+formato è identificato dal GUID del container, non dall'estensione (un PNG chiamato
+`.jpg` funziona, un GIF chiamato `.png` è rifiutato come `Unsupported`). L'output è
+RGBA8 con alpha *straight*, righe compatte (`pitch = larghezza × 4`) e prima riga in
+alto. Scala di grigi 8/16 bit e palette sono convertite da WIC. Orientamento EXIF,
+profili colore ICC e gamma del file sono ignorati: i pixel sono trattati come sRGB.
+Limiti: lato massimo 16384 pixel e 64 Mi pixel totali (256 MiB), con aritmetica a 64 bit
+per evitare overflow su intestazioni ostili. File mancanti, cartelle, file vuoti,
+troncati o corrotti restituiscono un `Result` con nome del file, passo fallito e HRESULT
+(`NotFound`, `InvalidArgument`, `CorruptData`, `Unsupported`, `ResourceLimit`): nessun
+input errato lancia un'eccezione. COM è inizializzato per chiamata (MTA; se SDL ha già
+impostato un apartment STA il thread viene usato così com'è) e bilanciato in uscita,
+quindi il decoder funziona su qualunque thread.
+
+**Integrità dei file** (`VerifyImageContainer`, in `HollowCore`). WIC non basta a riconoscere
+un file danneggiato. Misurato con una sonda sul PC di sviluppo (Windows 11, WIC di sistema): un
+PNG troncato in qualunque punto dopo l'intestazione — anche privo del solo ultimo byte — viene
+decodificato **senza errore** in un'immagine nera da quel punto in poi; byte alterati nei dati
+compressi e CRC sbagliati non vengono notati; un JPEG che si interrompe a metà scansione viene
+decodificato con grigio al posto della parte mancante. I BMP troncati sono invece rifiutati.
+Una texture che diventa nera in silenzio è peggio di un errore chiaro, quindi `LoadImageFile` e
+`DecodeImageMemory` controllano prima il contenitore sui byte grezzi (codice puro, provato anche
+sotto sanitizer):
+
+- **PNG**: firma; IHDR per primo e lungo 13 byte; ogni chunk dichiarato per intero dentro il file;
+  CRC-32 corretto di ogni chunk *critico* (IHDR, PLTE, IDAT, IEND e ogni chunk con la prima
+  lettera maiuscola); almeno un IDAT; IEND vuoto. I byte dopo IEND sono ignorati.
+- **JPEG**: SOI; ogni segmento di marcatore completo (i segmenti si saltano per lunghezza, quindi
+  un `FF D9` dentro una miniatura EXIF non è scambiato per la fine); un frame (SOF) e una
+  scansione (SOS) prima del marcatore EOI; l'EOI stesso. I byte dopo l'EOI sono ignorati.
+- **BMP e altri formati**: non giudicati qui; decide il decoder (che rifiuta i BMP troncati).
+
+Un file incompleto o danneggiato restituisce `CorruptData` con un messaggio che dice cosa manca e
+a quale byte. Il controllo **non** può verificare ciò che solo un decoder sa: il contenuto dei
+flussi compressi (zlib, Huffman), i CRC dei chunk ausiliari (metadati che l'engine ignora; libpng
+li tollera allo stesso modo) e i pixel. Un file che lo supera è completo e con la struttura
+intatta, ma può ancora decodificarsi in rumore se i suoi dati compressi sono stati alterati *e* il
+CRC ricalcolato; un file che non lo supera è certamente troncato o danneggiato. I file sono letti
+per intero in memoria (massimo 512 MiB, altrimenti `ResourceLimit`) e gli stessi byte vengono
+verificati e decodificati.
+
+**Texture GPU** (`D3D11Renderer::CreateTexture`). La mip chain è generata sulla CPU con
+un filtro box pesato per area (media esatta 2×2 per dimensioni pari, pesi frazionari per
+le dispari; per le texture colore la media avviene in luce lineare, l'alpha è lineare).
+La risorsa è immutabile: `R8G8B8A8_UNORM_SRGB` per i colori (`ColorSpace::Srgb`, il
+default) o `R8G8B8A8_UNORM` per i dati (`ColorSpace::Linear`). `generateMips = false`
+crea un solo livello. Un `ImageData` non valido o fuori dai limiti lancia
+`std::invalid_argument` (è un errore di programmazione per chi lo costruisce a mano;
+`LoadImageFile`/`MakeImage` lo validano).
+
+**Pipeline colore.** Colori dei vertici e colori base dei materiali sono valori sRGB "di
+display", come quelli scritti nel codice. Il campionatore decodifica le texture sRGB in
+luce lineare (quindi bilinear/trilinear/anisotropico mediano in luce lineare), il pixel
+shader moltiplica `vertice × base × texel` in luce lineare e ricodifica in sRGB per il
+back buffer `R8G8B8A8_UNORM`. Senza texture il risultato coincide con il colore scritto
+(i test verificano 0 e 1 esattamente e ±1 sui valori intermedi), quindi le scene della
+0.07 non cambiano aspetto. L'alpha è il prodotto lineare dei tre alpha; non c'è blending.
+
+**Materiali** (`Material`, `D3D11Renderer::CreateMaterial`). Un materiale immutabile ha un
+colore base (finito e non negativo), una texture albedo opzionale e un `TextureSampling`
+(`TextureFilter`: Point, Bilinear, Trilinear, Anisotropic 8×; `TextureAddress`: Wrap,
+Clamp). Senza texture il renderer collega una texture bianca 1×1 interna; un `RenderItem`
+senza materiale usa solo il colore dei vertici. Materiali con texture di un altro device,
+valori enum fuori range o colori non finiti sono rifiutati con `std::invalid_argument`.
+Tutti i campionatori (4 filtri × 2 modalità di indirizzamento) sono creati una volta
+all'avvio; nessuna risorsa GPU viene creata durante i frame.
+
+**Condivisione e cache** (`AssetManager`). `LoadTexture(percorso, opzioni)` restituisce un
+`Result<TextureHandle>`. La chiave è `percorso normalizzato | spazio colore | mip`:
+la stessa texture richiesta due volte, anche con grafie diverse del percorso, è decodificata
+e caricata una volta sola e tutti i materiali condividono una singola risorsa GPU.
+La cache tiene riferimenti deboli: la risorsa vive finché esiste almeno un handle (un
+materiale, un item) e viene rilasciata con l'ultimo; `PruneReleasedAssets()` elimina le
+voci scadute. Un fallimento non viene mai messo in cache: correggendo il file, la
+richiesta successiva riesce. Ogni errore distinto è scritto nel log **una sola volta**,
+anche se il Game riprova a ogni frame. `LoadTextureOrFallback` non fallisce mai: dopo aver
+riportato l'errore restituisce `D3D11Renderer::FallbackTexture()`, una texture 16×16 a
+scacchi magenta/nero (celle da 8 texel) volutamente evidente. Il `AssetManager` è usato
+solo dal thread principale.
+
+**Coordinate UV.** Ogni faccia del cubo (24 vertici) elenca gli angoli in alto a sinistra,
+alto a destra, basso a destra e basso a sinistra *visti da fuori* (senso orario = faccia
+anteriore) con UV (0,0), (1,0), (1,1), (0,1): la texture risulta diritta e non specchiata
+su tutte e sei le facce. Il piano 100×100 ha UV da 0 a 25 (la texture si ripete ogni 4
+unità con `Wrap`). Test CPU e GPU verificano orientamento e avvolgimento di ogni faccia.
+
+**Asset inclusi.** `hollow_ground.png` e `hollow_crate.png` (128×128, originali, usati dalla
+demo) e le fixture dei test con pixel esattamente noti: `hollow_uvtest.png/.bmp/.jpg`
+(64×64, quattro quadranti colorati, marcatore bianco; il PNG ha anche una zona con alpha
+128), `hollow_gray8.png`, `hollow_gray16.png`, `hollow_palette.png` e `hollow_npot.png`
+(37×21). Sono riprodotte in modo deterministico da `Tools/generate_assets.py`.
+
+**Limiti della 0.08.** Solo texture 2D immutabili da PNG/JPEG/BMP; nessuna texture
+compressa (DDS/BC), normal map, cubemap, sRGB per profilo ICC, generazione dei mip sulla
+GPU, caricamento asincrono o hot reload. Il formato della texture non viene scelto in
+base al contenuto: chi carica dati non colore deve chiedere `ColorSpace::Linear`.
+
+## Scena e controlli
+
+La scena contiene un piano indexed 100×100 unità con la texture di pavimentazione
+`hollow_ground.png` e tre cubi che condividono la stessa mesh e lo stesso materiale
+(`hollow_crate.png`): centrale a (0, 0.75, 0), animato a (-3, 0.75, 3) e scalato a
+(3, 1.125, 5). La Camera parte da (0, 1.5, -4), guarda lungo +Z e usa la prospettiva
+della 0.04. I cubi conservano una leggera tinta per faccia nel colore dei vertici, che
+moltiplica la texture della cassa (ogni faccia resta riconoscibile e la texture leggibile).
 I controlli sono:
 
 - **W/S** avanti/indietro, **A/D** strafe sinistra/destra;
@@ -220,12 +389,11 @@ I controlli sono:
 - **Escape**, chiusura finestra o Alt+F4 terminano il loop.
 
 La tastiera è letta come stato persistente dopo il pump degli eventi, quindi il
-movimento è continuo e non dipende dal numero di eventi key-down ricevuti. Il
-piano e i cubi usano colori uniformi e stilizzati. Solo il cubo animato ruota;
-la trasformazione world è indipendente per ogni item e il piano resta statico.
-Non sono ancora presenti
-illuminazione, texture, mesh loader, NPC, veicoli, multiplayer, inventario,
-streaming o terreno procedurale.
+movimento è continuo e non dipende dal numero di eventi key-down ricevuti. Solo il cubo
+animato ruota; la trasformazione world è indipendente per ogni item e il piano resta
+statico. Se un file texture manca o è corrotto, l'oggetto appare a scacchi magenta/nero
+e l'errore compare una volta nel log. Non sono ancora presenti illuminazione, mesh
+loader, NPC, veicoli, multiplayer, inventario, streaming o terreno procedurale.
 
 Riferimenti ufficiali dell'integrazione:
 [handle nativo SDL](https://wiki.libsdl.org/SDL3/SDL_GetWindowProperties),
@@ -318,8 +486,8 @@ Per VS 2022 sostituisci `vs2026` con `vs2022`. Puoi anche usare Esplora file.
 
 Comportamento atteso:
 
-- Finestra ridimensionabile **Hollow Engine 0.06**, inizialmente 1280×720, con fondo
-  verde scuro, piano e tre cubi colorati; la Camera si controlla con tastiera e mouse.
+- Finestra ridimensionabile **Hollow Engine 0.08**, inizialmente 1280×720, con fondo
+  verde scuro, piano e tre cubi texturizzati; la Camera si controlla con tastiera e mouse.
 - Console con messaggi `[INFO]`/`[ERROR]`, adapter DirectX e feature level, e circa
   ogni secondo frequenza degli update e delta time in millisecondi.
 - La frequenza dei frame segue il VSync del display; non è più fissata dal limite
@@ -381,6 +549,47 @@ test. Queste letture non campionano il risultato finale del compositore desktop.
 Se Windows non espone lo stato minimizzato richiesto, quel singolo controllo è
 indicato come `SKIP`. I controlli sono attivi anche in Release.
 
+Dalla 0.08 esistono quattro suite aggiuntive, con un harness minimo condiviso
+(`Tests/TestSupport.h`, un caso fallito non nasconde gli altri; un argomento filtra i
+casi per nome, ad esempio `HollowAssetTests.exe Mip`):
+
+- `Hollow.AssetTests` (solo CPU, nessuna finestra): `Result`, coerenza fra versione
+  CMake e `kEngineVersion`, normalizzazione e rifiuto dei percorsi asset, risolutore
+  indipendente dalla directory di lavoro, cache (condivisione, scadenza, prune), limiti
+  e overflow delle immagini, funzioni sRGB e mip chain (conteggi, layout, medie esatte in
+  spazio lineare, dimensioni dispari, scacchiera → grigio 188).
+- `Hollow.GeometryTests` (solo CPU): ogni faccia del cubo è avvolta verso l'esterno con UV
+  diritte e non specchiate, 12 triangoli in uscita, piano orientato verso l'alto con
+  ripetizione ogni 4 unità.
+- `Hollow.ImageContainerTests` (solo CPU, provati anche sotto ASan/UBSan): CRC-32 contro valori
+  pubblicati e contro un'implementazione bit a bit indipendente, anche in modo incrementale;
+  PNG e JPEG completi (chunk ausiliari, più IDAT, JPEG progressivo, marcatori senza payload,
+  byte di riempimento, byte dopo la fine) accettati; **ogni** troncamento di un PNG reale e di
+  un JPEG reale rifiutato, e i troncamenti di un PNG da 28 KB nei punti critici; ogni singolo
+  bit alterato nei chunk critici rifiutato e le alterazioni nei chunk ausiliari tollerate; ogni
+  difetto strutturale (niente IEND/IDAT, IHDR sbagliato, lunghezze oltre il file o oltre 2³¹−1,
+  tipo non valido, CRC sbagliato, JPEG senza EOI/SOF/SOS, segmenti con lunghezza assurda, un
+  `FF D9` dentro un segmento) rifiutato con il motivo e l'offset; un chunk da 16 MiB; i dati
+  non PNG/JPEG non giudicati.
+- `Hollow.ImageLoaderTests` (WIC): pixel esatti di PNG e BMP, JPEG entro la tolleranza di
+  compressione, grigio 8/16 bit, palette, dimensioni non potenza di due, decodifica da
+  memoria identica a quella da file, formato dedotto dal contenuto e non dall'estensione,
+  file mancanti, cartelle, vuoti, rumore, GIF non supportato, dimensioni dichiarate assurde
+  (PNG completo con IHDR 40000×40000), COM bilanciato su thread senza COM, STA e MTA, e — dalla
+  scoperta sul PC reale — file PNG/JPEG/BMP troncati in ~20 punti ciascuno (da file e da
+  memoria, stesso codice d'errore; per PNG/JPEG il messaggio deve dire "truncated"), PNG con un
+  byte alterato (il messaggio nomina il CRC-32), byte dopo la fine dell'immagine ignorati e file
+  oltre il limite rifiutato senza leggerlo.
+- `Hollow.TextureRenderTests` (GPU reale): texture PNG/BMP/JPEG e formati convertiti
+  mostrati pixel per pixel su un quad (ogni pixel confrontato con il texel atteso),
+  orientamento e alpha, Wrap e Clamp, filtro point/bilinear/trilinear/anisotropico in luce
+  lineare, mip su una scacchiera minimizzata (188), texture sRGB e lineari, moltiplicazione
+  vertice × base × texture, alpha, condivisione di una texture fra molti materiali senza
+  nuove risorse GPU, binding rinnovati a ogni draw, durata delle risorse, texture
+  "mancante", `AssetManager` (grafie multiple, opzioni, rilascio, errori una sola volta,
+  file corrotti/non supportati/directory, nessuna radice, percorsi malformati), validazione
+  di materiali e immagini, device estranei e tutte e sei le facce del cubo di produzione.
+
 Per salvare una cattura reale del render target del test, in formato PPM 800×600:
 
 ```powershell
@@ -433,6 +642,53 @@ i rispettivi sorgenti sono conservati negli archivi dei milestone.
 Non sono emersi errori di compilazione o runtime nelle prove finali. Non sono
 stati indotti errori di rimozione del device o l'occlusione mediante
 sovrapposizione di finestre.
+
+## Verifica della 0.08
+
+Prima delle modifiche il repository era al commit `f785306` (0.07), con l'albero di lavoro
+pulito. Le verifiche qui sotto sono state eseguite il **18 ottobre 2026** in un ambiente di
+sviluppo **Linux, non sul PC Windows di sviluppo**: CMake 3.28.3 + Ninja Multi-Config con
+una toolchain MinGW-w64 (GCC 13, `-Wall -Wextra -Wshadow -Wconversion -Wsign-conversion`),
+gli stessi `CMakeLists.txt` del repository, esecuzione sotto Wine 9.0 con X virtuale e
+Mesa llvmpipe (Direct3D 11 tradotto da wined3d su OpenGL software) e gli shader compilati
+dal compilatore HLSL di Wine invece che da FXC. È un controllo reale del codice e della
+pipeline, ma **non equivale** a MSVC, a FXC, al runtime Direct3D di Windows o alla GTX 1080 Ti.
+
+- Configurazione e build **Debug e Release** riuscite, senza errori e senza warning nel codice
+  nuovo (GCC segnala soltanto warning già presenti in `RendererSmoke.cpp` e in
+  `D3D11Renderer.cpp` riga 121, non toccati).
+- Le sette eseguibili di test passano in entrambe le configurazioni: `HollowAssetTests` 26/26,
+  `HollowGeometryTests` 3/3, `HollowImageLoaderTests` 15/15, `HollowTextureRenderTests`
+  24/24, più `RuntimeSmoke`, `RendererSmoke` e `CameraInputSmoke`, invariati.
+- Le due suite solo CPU (`HollowAssetTests`, `HollowGeometryTests`) passano anche compilate
+  nativamente su Linux con **AddressSanitizer e UBSan**, senza segnalazioni.
+- Controllo di sensibilità dei test: introdotti di proposito tre difetti (lo shader non
+  ricodifica in sRGB, texture colore create come UNORM, coordinata U specchiata su una faccia
+  del cubo), 8 test GPU e 1 test di geometria falliscono con messaggi mirati; ripristinato il
+  codice, tornano tutti verdi.
+- `HollowGame.exe` avviato per 9 secondi in Debug e Release sotto Wine: radice asset trovata
+  accanto all'eseguibile, texture `hollow_ground.png` e `hollow_crate.png` caricate e
+  nessuna riga `[ERROR]`. L'adapter nel log (una "GeForce GTX 470") è l'emulazione di
+  wined3d, non la GPU reale. La schermata sotto, catturata dal display virtuale, è
+  stata ispezionata: piano a lastre e casse di legno con rinforzo diagonale, orientate
+  correttamente. È una cattura di rendering software nel container, non una cattura GPU
+  dei test né del desktop del PC.
+
+![Demo 0.08 (Wine + rendering software, container)](Docs/HollowEngine-0.08-wine.png)
+
+**Non eseguito in questo ambiente** (da fare sul PC con i comandi di questo file):
+build MSVC con il preset `vs2026`, compilazione degli shader con FXC (con `/WX`),
+`ctest` Debug e Release, avvio desktop con debug layer Direct3D e controllo interattivo
+(WASD, mouse, ridimensionamento, focus).
+
+**Differenza scoperta sul PC reale.** Sotto Wine il test `Decoder_RejectsTruncatedFiles`
+passava perché il decoder PNG di Wine rifiuta i file troncati. Una verifica successiva sul PC
+di sviluppo (Windows 11, WIC di sistema) lo faceva fallire: WIC decodifica senza errore un PNG
+troncato in un'immagine nera. Una sonda con troncamenti in ~20 punti e byte alterati su PNG,
+JPEG e BMP ha mostrato che PNG e JPEG troncati (e PNG con CRC sbagliato) sono accettati, mentre
+i BMP troncati sono rifiutati. Il difetto era dell'engine, non del test: il caricamento ora
+verifica il contenitore prima di decodificare (sezione "Integrità dei file" sopra), con i test
+`Hollow.ImageContainerTests` e quelli estesi di `Hollow.ImageLoaderTests`.
 
 ## Limiti e risoluzione problemi
 

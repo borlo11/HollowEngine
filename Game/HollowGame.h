@@ -11,6 +11,7 @@
 #include <span>
 
 namespace hollow {
+class AssetManager;
 class Logger;
 class D3D11Renderer;
 }
@@ -19,7 +20,7 @@ namespace hollow::game {
 
 class HollowGame final {
 public:
-    HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input);
+    HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input, AssetManager& assets);
     HollowGame(const HollowGame&) = delete;
     HollowGame& operator=(const HollowGame&) = delete;
     HollowGame(HollowGame&&) = delete;

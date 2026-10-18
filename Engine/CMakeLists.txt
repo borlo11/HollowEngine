@@ -67,34 +67,71 @@ endforeach()
 add_custom_target(HollowShaders DEPENDS ${hollow_shader_headers})
 set_target_properties(HollowShaders PROPERTIES FOLDER Engine)
 
-add_library(HollowEngine STATIC
-    Core/Application.cpp
-    Core/Application.h
+# HollowCore: everything that needs neither Direct3D, SDL nor any other Windows API - result types,
+# asset paths/cache/mip generation, math helpers and render-facing data types. It is built (and its
+# tests run) without a GPU or a window.
+add_library(HollowCore STATIC
+    Assets/AssetCache.h
+    Assets/AssetPath.cpp
+    Assets/AssetPath.h
+    Assets/AssetResolver.cpp
+    Assets/AssetResolver.h
+    Assets/ImageContainer.cpp
+    Assets/ImageContainer.h
+    Assets/ImageData.cpp
+    Assets/ImageData.h
+    Assets/MipChain.cpp
+    Assets/MipChain.h
     Core/FrameClock.cpp
     Core/FrameClock.h
-    Core/Input.cpp
-    Core/Input.h
     Core/Logger.cpp
     Core/Logger.h
+    Core/Result.cpp
+    Core/Result.h
+    Core/Version.h
+    Renderer/ColoredVertex.h
+    Renderer/FrameMatrices.h
+    Renderer/RenderHandles.h
+    Renderer/RenderItem.h
+    Renderer/TextureTypes.h
+    World/Camera.cpp
+    World/Camera.h
+)
+add_library(Hollow::Core ALIAS HollowCore)
+target_include_directories(HollowCore PUBLIC "${PROJECT_SOURCE_DIR}")
+target_compile_features(HollowCore PUBLIC cxx_std_20)
+if(MSVC)
+    target_compile_options(HollowCore PRIVATE /W4 /permissive- /utf-8)
+endif()
+set_target_properties(HollowCore PROPERTIES FOLDER Engine)
+
+# HollowEngine: window/input/application, the Direct3D 11 renderer and the Windows-specific asset
+# loading (WIC). Links HollowCore publicly, so consumers of Hollow::Engine get both.
+add_library(HollowEngine STATIC
+    Assets/AssetLocator.cpp
+    Assets/AssetLocator.h
+    Assets/AssetManager.cpp
+    Assets/AssetManager.h
+    Assets/ImageLoader.cpp
+    Assets/ImageLoader.h
+    Core/Application.cpp
+    Core/Application.h
+    Core/Input.cpp
+    Core/Input.h
     Core/SdlContext.cpp
     Core/SdlContext.h
     Core/Window.cpp
     Core/Window.h
     Renderer/D3D11Renderer.cpp
     Renderer/D3D11Renderer.h
-    Renderer/ColoredVertex.h
-    Renderer/FrameMatrices.h
     Renderer/IndexBuffer.h
     Renderer/Material.h
     Renderer/Mesh.h
-    Renderer/RenderItem.h
-    Renderer/Texture.h
     Renderer/RenderTransform.h
+    Renderer/Texture.h
     Renderer/VertexBuffer.h
     Renderer/Shaders/ColoredVertex.hlsl
     Renderer/Shaders/ColoredPixel.hlsl
-    World/Camera.cpp
-    World/Camera.h
     ${hollow_shader_headers}
 )
 add_library(Hollow::Engine ALIAS HollowEngine)
@@ -105,13 +142,24 @@ set_source_files_properties(
     PROPERTIES HEADER_FILE_ONLY TRUE
 )
 
-target_include_directories(HollowEngine PUBLIC "${PROJECT_SOURCE_DIR}")
 target_include_directories(HollowEngine PRIVATE "${hollow_shader_directory}")
-target_link_libraries(HollowEngine PUBLIC SDL3::SDL3)
-target_link_libraries(HollowEngine PRIVATE d3d11 dxgi)
+target_link_libraries(HollowEngine PUBLIC Hollow::Core SDL3::SDL3)
+target_link_libraries(HollowEngine PRIVATE d3d11 dxgi windowscodecs ole32)
 target_compile_definitions(HollowEngine PUBLIC WIN32_LEAN_AND_MEAN NOMINMAX)
 target_compile_features(HollowEngine PUBLIC cxx_std_20)
 if(MSVC)
     target_compile_options(HollowEngine PRIVATE /W4 /permissive- /utf-8)
 endif()
 set_target_properties(HollowEngine PROPERTIES FOLDER Engine)
+
+# Runtime content: the repository's Assets/ folder is copied next to the executables
+# (<build>/bin/<config>/Assets), which is where AssetLocator looks. Targets that run with assets
+# depend on HollowAssets. Files deleted from the source folder stay in the build folder until it is
+# cleaned; the copy never touches the source tree.
+add_custom_target(HollowAssets ALL
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory
+        "${PROJECT_SOURCE_DIR}/Assets" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/Assets"
+    COMMENT "Copying Assets to the runtime directory"
+    VERBATIM
+)
+set_target_properties(HollowAssets PROPERTIES FOLDER Engine)

@@ -1,5 +1,6 @@
 #include "Engine/Core/Application.h"
 
+#include "Engine/Assets/AssetLocator.h"
 #include "Engine/Core/FrameClock.h"
 #include "Engine/Core/Logger.h"
 
@@ -7,15 +8,33 @@
 #include <SDL3/SDL_keycode.h>
 #include <SDL3/SDL_timer.h>
 
+#include <optional>
 #include <stdexcept>
+#include <string>
+#include <utility>
 
 namespace hollow {
+namespace {
+
+// A missing asset folder is reported but not fatal: the engine still starts and every texture
+// request then falls back to the visible "missing texture" image.
+std::optional<AssetResolver> LocateAssets(Logger& logger) {
+    auto located = LocateAssetRoot();
+    if (!located) {
+        logger.Error("Asset root unavailable: " + located.GetError().Describe());
+        return std::nullopt;
+    }
+    logger.Info("Asset root: " + PathToUtf8(located.Value().Root()));
+    return std::move(located).Value();
+}
+
+} // namespace
 
 Application::Application(Logger& logger, const WindowConfig& windowConfig,
                          std::array<float, 4> clearColor)
     : logger_(logger), sdl_(logger), window_(logger, windowConfig),
       input_(logger, window_.Handle()), renderer_(logger, window_.Handle()),
-      clearColor_(clearColor) {}
+      assets_(logger, renderer_, LocateAssets(logger)), clearColor_(clearColor) {}
 
 void Application::Run(const std::function<void(double)>& update,
                       std::span<const RenderItem> items, const FrameMatrices* frame) {
@@ -67,6 +86,10 @@ D3D11Renderer& Application::Renderer() noexcept {
 
 Input& Application::InputState() noexcept {
     return input_;
+}
+
+AssetManager& Application::Assets() noexcept {
+    return assets_;
 }
 
 } // namespace hollow

@@ -1,8 +1,9 @@
-# Controllo PC per Hollow Engine 0.06
+# Controllo PC per Hollow Engine 0.08
 
-Controllo toolchain e hardware della macchina locale. La 0.06 mantiene la
+Controllo toolchain e hardware della macchina locale. La 0.08 mantiene la
 configurazione Windows x64, MSVC, CMake 4.4.4, Windows SDK 10.0.26100.0, FXC,
-SDL3 3.4.18 e DirectX 11 della base approvata.
+SDL3 3.4.18 e DirectX 11 della base approvata; aggiunge soltanto le librerie di sistema
+`windowscodecs` e `ole32` del Windows SDK (decodifica WIC delle texture).
 
 ## Hardware e toolchain
 
@@ -46,3 +47,23 @@ Il readback GPU campiona il render target prima di `Present` e non sostituisce i
 compositore desktop. Le verifiche sono state eseguite nella sessione desktop locale.
 La 0.06 non introduce sorting, batching, instancing, materiali, texture,
 illuminazione, physics, editor, streaming, NPC, veicoli, multiplayer o inventario.
+
+## Stato della verifica 0.08 su questo PC
+
+Questo file registra solo verifiche eseguite davvero sul PC. Per la **0.08** la build MSVC,
+la compilazione degli shader con FXC, `ctest` Debug/Release, l'avvio desktop con debug layer
+Direct3D e il controllo interattivo **non sono stati eseguiti su questo PC**: la sessione che ha
+sviluppato la 0.08 non disponeva di una shell Windows. Le verifiche effettivamente eseguite
+(build MinGW-w64, test sotto Wine con rendering software, sanitizer su Linux) sono descritte
+in [README.md](README.md#verifica-della-008) e non sostituiscono questi controlli.
+
+Da eseguire sul PC per chiudere la verifica:
+
+```powershell
+cmake --preset vs2026 '-DCMAKE_SYSTEM_VERSION=10.0.26100.0'
+cmake --build --preset vs2026-debug --parallel 4
+cmake --build --preset vs2026-release --parallel 4
+ctest --preset vs2026-debug
+ctest --preset vs2026-release
+& '.\build\vs2026\bin\Debug\HollowGame.exe'
+```

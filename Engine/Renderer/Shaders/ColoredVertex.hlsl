@@ -3,12 +3,6 @@ cbuffer RenderTransform : register(b0)
     row_major float4x4 worldViewProjection;
 };
 
-cbuffer MaterialData : register(b1)
-{
-    float4 baseColor;
-    float hasTexture;
-};
-
 struct VertexInput
 {
     float3 position : POSITION;

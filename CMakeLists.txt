@@ -1,15 +1,15 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(HollowEngine VERSION 0.0.7 LANGUAGES C CXX)
+project(HollowEngine VERSION 0.0.8 LANGUAGES C CXX)
 
 if(NOT WIN32)
-    message(FATAL_ERROR "Hollow Engine 0.07 supports Windows x64 only.")
+    message(FATAL_ERROR "Hollow Engine 0.08 supports Windows x64 only.")
 endif()
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "Configure an x64 build (Visual Studio: -A x64).")
 endif()
 if(MSVC AND NOT MSVC_CXX_ARCHITECTURE_ID STREQUAL "x64")
-    message(FATAL_ERROR "Hollow Engine 0.07 requires the MSVC x64 architecture.")
+    message(FATAL_ERROR "Hollow Engine 0.08 requires the MSVC x64 architecture.")
 endif()
 
 set(CMAKE_CXX_STANDARD 20)
@@ -29,7 +29,7 @@ set(SDL_DISABLE_INSTALL ON CACHE BOOL "Build SDL only for this project" FORCE)
 
 # DirectX is owned by Hollow's renderer; SDL only supplies window/input/timing.
 foreach(subsystem AUDIO GPU RENDER CAMERA JOYSTICK HAPTIC HIDAPI POWER SENSOR DIALOG TRAY)
-    set(SDL_${subsystem} OFF CACHE BOOL "Unused in Hollow Engine 0.07" FORCE)
+    set(SDL_${subsystem} OFF CACHE BOOL "Unused in Hollow Engine 0.08" FORCE)
 endforeach()
 set(SDL_OPENGL OFF CACHE BOOL "Hollow uses DirectX 11" FORCE)
 set(SDL_OPENGLES OFF CACHE BOOL "Hollow uses DirectX 11" FORCE)

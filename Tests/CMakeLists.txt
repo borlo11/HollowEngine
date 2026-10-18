@@ -24,3 +24,55 @@ endif()
 set_target_properties(HollowCameraInputSmoke PROPERTIES FOLDER Tests)
 add_test(NAME Hollow.CameraInputSmoke COMMAND HollowCameraInputSmoke)
 set_tests_properties(Hollow.CameraInputSmoke PROPERTIES TIMEOUT 15 RUN_SERIAL TRUE)
+
+# ---------------------------------------------------------------------------------------------
+# Tests added from 0.08 on. hollow_add_test builds one executable, registers one CTest test and
+# makes sure the Assets/ folder has been copied next to the executable before it runs.
+#   SERIAL   - run alone (anything that creates a window/GPU device or changes process state)
+# CPU-only suites link Hollow::Core and need no GPU, window or SDL.
+# ---------------------------------------------------------------------------------------------
+function(hollow_add_test target)
+    cmake_parse_arguments(ARG "SERIAL" "NAME;TIMEOUT" "SOURCES;LIBRARIES;DEFINITIONS" ${ARGN})
+    add_executable(${target} ${ARG_SOURCES})
+    target_link_libraries(${target} PRIVATE ${ARG_LIBRARIES})
+    target_include_directories(${target} PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+    if(ARG_DEFINITIONS)
+        target_compile_definitions(${target} PRIVATE ${ARG_DEFINITIONS})
+    endif()
+    if(MSVC)
+        target_compile_options(${target} PRIVATE /W4 /permissive- /utf-8)
+    endif()
+    add_dependencies(${target} HollowAssets)
+    set_target_properties(${target} PROPERTIES FOLDER Tests)
+    add_test(NAME ${ARG_NAME} COMMAND ${target})
+    set_tests_properties(${ARG_NAME} PROPERTIES TIMEOUT ${ARG_TIMEOUT})
+    if(ARG_SERIAL)
+        set_tests_properties(${ARG_NAME} PROPERTIES RUN_SERIAL TRUE)
+    endif()
+endfunction()
+
+hollow_add_test(HollowAssetTests
+    NAME Hollow.AssetTests TIMEOUT 30
+    SOURCES AssetTests.cpp TestSupport.h TestFiles.h
+    LIBRARIES Hollow::Core
+    DEFINITIONS HOLLOW_PROJECT_VERSION_PATCH=${PROJECT_VERSION_PATCH})
+
+hollow_add_test(HollowGeometryTests
+    NAME Hollow.GeometryTests TIMEOUT 30
+    SOURCES GeometryTests.cpp TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowImageContainerTests
+    NAME Hollow.ImageContainerTests TIMEOUT 60
+    SOURCES ImageContainerTests.cpp TestSupport.h TestFiles.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowImageLoaderTests
+    NAME Hollow.ImageLoaderTests TIMEOUT 60 SERIAL
+    SOURCES ImageLoaderTests.cpp TestSupport.h TestFiles.h
+    LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowTextureRenderTests
+    NAME Hollow.TextureRenderTests TIMEOUT 90 SERIAL
+    SOURCES TextureRenderTests.cpp GpuTestSupport.h RendererTestAccess.h TestSupport.h TestFiles.h
+    LIBRARIES Hollow::Engine)
