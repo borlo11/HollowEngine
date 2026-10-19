@@ -1,6 +1,11 @@
-# Hollow Engine 0.10
+# Hollow Engine 0.11
 
-Engine minimale in C++20 per Windows x64, con Game separato. La **0.10** aggiunge la pipeline
+Engine minimale in C++20 per Windows x64, con Game separato. La **0.11** aggiunge la **scena a
+entità**: `Scene` con identificatori stabili (indice + generazione, quindi un id obsoleto non può
+mai agire su un'altra entità), trasformazioni posizione/rotazione/scala, gerarchia padre/figli
+completa (cicli rifiutati, distruzione del sottoalbero, attivazione ereditata), generazione della
+lista di rendering e un contratto per frame in `Application` (eventi, aggiornamento, preparazione
+dei dati di rendering, disegno). La demo è costruita con le entità. La **0.10** aggiunge la pipeline
 dei **modelli 3D statici**: un importatore Wavefront OBJ/MTL scritto da zero (poligoni
 triangolati, indici positivi e negativi, UV e normali mancanti, più oggetti e gruppi, file non
 validi rifiutati con il numero di riga), la deduplicazione dei vertici, la validazione degli
@@ -110,7 +115,8 @@ HollowEngine/
 │   ├── HollowEngine-0.09-wine.png
 │   ├── HollowEngine-0.09-pc.png
 │   ├── HollowEngine-0.10-wine.png
-│   └── HollowEngine-0.10-pc.png
+│   ├── HollowEngine-0.10-pc.png
+│   └── HollowEngine-0.11-pc.png
 ├── Milestones/
 │   ├── HollowEngine-0.01-source.zip
 │   ├── HollowEngine-0.02-source.zip
@@ -163,7 +169,9 @@ HollowEngine/
 │   │       ├── ColoredVertex.hlsl
 │   │       └── ColoredPixel.hlsl
 │   ├── World/
-│   │   └── Camera.h / Camera.cpp
+│   │   ├── Camera.h / Camera.cpp
+│   │   ├── Scene.h / Scene.cpp                    (entità, gerarchia, lista di rendering: solo CPU)
+│   │   └── Transform.h / Transform.cpp            (posizione, rotazione, scala: solo CPU)
 │   ├── Physics/
 │   └── Audio/
 ├── Editor/
@@ -183,7 +191,8 @@ HollowEngine/
 │       └── hollow_uvtest.png/.bmp/.jpg   hollow_gray8.png   hollow_gray16.png
 │           hollow_palette.png   hollow_npot.png
 ├── Tools/
-│   └── generate_assets.py
+│   ├── generate_assets.py
+│   └── interact-game.ps1     (verifica interattiva su desktop: tastiera, mouse, resize, focus, Escape)
 └── Tests/
     ├── CMakeLists.txt
     ├── TestSupport.h / TestFiles.h / GpuTestSupport.h
@@ -201,6 +210,8 @@ HollowEngine/
     ├── LightingRenderTests.cpp
     ├── MeshTests.cpp
     ├── ModelRenderTests.cpp
+    ├── SceneTests.cpp          (scena, id, trasformazioni, gerarchia: solo CPU)
+    ├── SceneRenderTests.cpp    (la lista della scena contro una lista scritta a mano, pixel per pixel)
     └── Fixtures/Models/       (18 file OBJ/MTL di prova, validi e non validi)
 ```
 
@@ -209,7 +220,7 @@ sono locali e ignorati da Git.
 
 Il motore è diviso in due librerie statiche. **`HollowCore`** (`Hollow::Core`) non
 usa SDL, Direct3D né API di Windows: `Result`, versione, logger, `FrameClock`,
-`Camera`, percorsi/risolutore/cache degli asset, validazione delle immagini, mip
+`Camera`, scena a entità (`Scene`, `Transform`), percorsi/risolutore/cache degli asset, validazione delle immagini, mip
 chain, la matematica dell'illuminazione (`Lighting.h`, `LightingMath`, layout dei constant
 buffer in `ShaderConstants.h`), i tipi di dati del renderer (`ColoredVertex`,
 `RenderItem`, handle, `Model`) e tutta l'importazione dei modelli sul lato CPU (`MeshData`,
@@ -219,11 +230,13 @@ collega `HollowCore` pubblicamente. `HollowGame` è l'eseguibile separato che us
 motore; l'engine non include file del Game. `Application` possiede SDL, finestra,
 input, renderer e `AssetManager`, gestisce eventi e loop, e invoca
 `HollowGame::Update(double)`.
-Il Game possiede il `ModelHandle` dell'obelisco, la lista dei `RenderItem` (piano, due cubi e una
-voce per parte del modello, costruita una sola volta all'avvio: a ogni frame cambia soltanto la
-world del cubo animato), la Camera, le `FrameMatrices` e la `FrameLighting`. Il renderer crea e possiede le risorse D3D11 immutabili nelle mesh;
-`Application::Run` prende in prestito lo span degli item, le matrici e l'illuminazione
-per la durata del loop. Il renderer non conserva la submission. Il Game viene distrutto prima di
+Il Game possiede il `ModelHandle` dell'obelisco, una `Scene` (il piano, i due cubi e le parti
+dell'obelisco sono entità: a ogni frame `Update` sposta solo l'entità del cubo animato e la scena
+genera la lista dei `RenderItem`), la Camera, le `FrameMatrices` e la `FrameLighting`. Il renderer
+crea e possiede le risorse D3D11 immutabili nelle mesh; a ogni frame `Application::Run(update,
+prepare)` chiama `update`, poi `prepare` (che restituisce un `FrameView` con lista, matrici e luci)
+e disegna: la lista viene riletta ogni volta e non deve restare valida oltre il frame. Il
+renderer non conserva la submission. Il Game viene distrutto prima di
 `Application`, quindi mesh, materiali e texture rilasciano le risorse prima del device
 DirectX. Mesh, materiali e texture sono condivisi da più item tramite
 `std::shared_ptr<const T>`; le world appartengono agli item per valore.
@@ -624,8 +637,109 @@ sfaccettato); triangolazione a ventaglio errata per poligoni concavi o non plana
 corretti); niente superfici curve, linee, punti né tangenti; coordinate texture 3D (`w`) ignorate;
 nessun caricamento asincrono né hot reload; l'OBJ e le sue texture sono letti per intero in memoria.
 
+## Scena ed entità (0.11)
+
+**Che cos'è.** Un contenitore piccolo, non un ECS: un'entità è una trasformazione, una coppia
+facoltativa mesh + materiale, un flag di attivazione e il suo posto in un albero padre/figli.
+`Scene` vive in `HollowCore` (`Engine/World/Scene.h`, `Transform.h`): non conosce Direct3D né SDL
+(conserva solo gli handle di rendering di `RenderHandles.h`) e i suoi test girano senza GPU. Il
+renderer non conosce la scena, e la fisica della 0.12 terrà i propri dati per entità, chiavi
+`EntityId`, chiedendo le trasformazioni alla scena: nessuna dipendenza circolare tra rendering,
+scena e fisica.
+
+**Identificatori.** `EntityId` è `{indice, generazione}`. Distruggere un'entità incrementa la
+generazione del suo slot e rimette lo slot nella lista libera; ogni chiamata della scena confronta
+la generazione, quindi un id rimasto in giro dopo la distruzione risponde `NotFound` e **non può mai
+agire sull'entità che riusa lo slot** (un test lo verifica sia con una sequenza scritta a mano sia
+con 4000 operazioni pseudo-casuali confrontate con un modello di riferimento). La generazione 0
+non è mai usata da un'entità viva: l'id predefinito è l'id nullo (`kNullEntity`), anche padre delle
+radici. Uno slot la cui generazione arriverebbe a 2³²−1 viene **ritirato** invece di essere
+riciclato, così un contatore che si riavvolge non può far rivivere un id antichissimo. La scena non
+consegna mai puntatori né riferimenti alle sue entità, solo id e copie: far crescere, distruggere o
+riusare gli slot non può lasciare nulla di pendente. Un id non porta il nome della scena che lo ha
+emesso: passarlo a un'altra scena è un errore di programmazione.
+
+**Errori.** Id obsoleto o nullo, trasformazione non valida, ciclo nella gerarchia, limiti superati
+si riportano con `Result` (`NotFound`, `InvalidArgument`, `OutOfRange`, `ResourceLimit`) e lasciano
+la scena invariata. Al massimo `Scene::kMaxEntities` (1 048 576) entità vive.
+
+**Trasformazione.** `Transform` = posizione, rotazione (quaternione, `RotationAroundY` per il caso
+comune) e scala per asse, relative al padre. Convenzione DirectXMath a vettore riga, come il
+renderer: matrice locale `S * R * T` (prima la scala nei propri assi, poi la rotazione, poi la
+traslazione) e world = `locale * world del padre`. Valori ammessi: tutto finito; |posizione| ≤ 10⁷;
+scala per asse in [10⁻⁴, 10⁴]; quaternione non nullo (se non è unitario viene normalizzato). La
+**scala negativa non è supportata** (una mesh specchiata inverte l'avvolgimento e verrebbe
+eliminata dal culling), e non è supportata nemmeno scala nulla. Con un padre a scala non uniforme e
+un figlio ruotato la matrice composta contiene uno shear: viene tenuta come matrice (mai riscomposta
+in posizione/rotazione/scala) e la matrice delle normali del renderer (inversa trasposta) mantiene
+corretta l'illuminazione. Tutte le validazioni avvengono **prima** di cambiare lo stato:
+`SetTransform`/`SetPosition` con valori non validi lasciano l'entità com'era.
+
+**Gerarchia.** `Create` accetta un padre; `SetParent(id, padre)` lo cambia (padre nullo = radice).
+Regole: un'entità non è padre di sé stessa né di un proprio antenato (`InvalidArgument`, stato
+invariato); al massimo `Scene::kMaxHierarchyDepth` (32) livelli sotto una radice, controllato anche
+per l'intero sottoalbero che si sposta (`OutOfRange`); `SetParent` conserva la trasformazione
+**locale** (non compensa per mantenere la posizione nel mondo); **distruggere un padre distrugge
+tutto il sottoalbero** e rende obsoleti i suoi id; un'entità è disegnata e visitata solo se è attiva
+lei e lo sono tutti i suoi antenati (`IsActiveInHierarchy`), mentre il flag proprio (`IsActive`)
+non viene toccato dall'attivazione del padre. Nulla è messo in cache: la world si compone a richiesta
+risalendo la catena dei padri (al massimo 33 prodotti di matrici), quindi non esiste una matrice
+"vecchia" che possa restare dietro a una modifica.
+
+**Lista di rendering.** `BuildRenderItems()` riscrive nella scena la lista dei `RenderItem`: uno per
+ogni entità attiva nella gerarchia che abbia una mesh, **in ordine di slot** (non di creazione, gli
+slot vengono riusati), con la world corrente; materiale nullo = aspetto predefinito del renderer.
+Mesh e materiali sono handle condivisi: più entità possono usare la stessa mesh, e la stessa mesh
+può avere materiali diversi. La lista è riscritta sul posto: la capacità cresce solo (in modo
+geometrico) quando il numero di entità vive supera ogni valore precedente, mai a ogni frame
+(`RenderListCapacity`, verificato dai test con il puntatore dei dati). Un item la cui world non è
+finita (scale estreme impilate in una gerarchia profonda) non viene disegnato ed è contato in
+`SkippedItemCount`. Lo span restituito vale fino alla modifica successiva della scena.
+`ForEachActive(visitatore)` visita le entità attive in ordine di slot; durante la visita si possono
+leggere e modificare trasformazioni, attivazione e dati di rendering, mentre creare, distruggere o
+riparentare restituisce `InvalidArgument` (così non si visita mai uno slot riciclato).
+
+**Modelli.** `CreateModel(modello, trasformazione, padre)` crea una radice senza mesh che posiziona
+il modello e un figlio per parte (trasformazioni locali identità): spostare, disattivare o distruggere
+la radice sposta, nasconde o rimuove tutto il modello. Tutto o niente: se una parte non entra (limite
+di profondità o di entità) la radice e le parti già create vengono rimosse.
+
+**Ciclo per frame.** `Application::Run(update, prepare)` (principale, stesso thread di finestra e
+D3D11), in quest'ordine a ogni frame: (1) eventi e input; (2) `update(dt)` fa avanzare il gioco
+(scena, camera); (3) `prepare()` restituisce un `FrameView` con la lista da disegnare, le matrici e
+le luci — letto di nuovo a ogni frame, quindi la lista può essere ricostruita o riallocata tra un
+frame e l'altro; (4) il renderer disegna. L'overload precedente `Run(update, items, frame, lighting)`
+resta, ma prende in prestito uno span fisso e non è adatto a una lista che può riallocarsi. Il
+VSync e il pacing non sono cambiati.
+
+**Nel Game.** `HollowGame` possiede una `Scene`; il costruttore crea il piano, i due cubi e
+l'obelisco come entità (`CreateModel` per il modello) e `Update` sposta soltanto l'entità del cubo
+che ruota. Aggiungere un oggetto costa una riga:
+
+```cpp
+Spawn(scene_, cubeMesh, polishedCrate, {2.0f, 0.75f, 0.0f});   // mesh e materiale condivisi
+```
+
+**API.** `EntityId`, `kNullEntity`, `EntityDesc`; `Scene::Create`, `CreateModel`, `Destroy`,
+`IsAlive`, `Count`; `GetTransform`, `SetTransform`, `SetPosition`, `WorldMatrix`; `SetParent`,
+`Parent`; `SetActive`, `IsActive`, `IsActiveInHierarchy`; `SetRender`, `SetMaterial`,
+`BuildRenderItems`, `RenderListCapacity`, `SkippedItemCount`, `ForEachActive`; `Transform`,
+`NormalizeTransform`, `LocalMatrix`, `RotationAroundY`, `IsFinite`; `FrameView` e
+`Application::Run(update, prepare)`.
+
+**Limiti della 0.11.** Nessun componente generico (solo trasformazione, mesh + materiale,
+attivazione; i dati fisici della 0.12 vivranno fuori dalla scena); nessuna scala negativa né
+specchiatura; nessuna cache delle matrici (costo O(profondità) per richiesta, al più 33 prodotti);
+al massimo 32 livelli di gerarchia e 1 048 576 entità; ordine di rendering = ordine di slot (nessun
+ordinamento per trasparenza, nessun culling del frustum, nessun batching o instancing: un draw per
+item); nomi, tag, serializzazione, prefab e caricamento di scene da file non esistono; la scena è a
+thread singolo; `SetParent` non preserva la posizione nel mondo; gli id non sono legati alla scena
+che li ha emessi; la camera non è un'entità.
+
 ## Scena e controlli
 
+Dalla 0.11 la scena è costruita con le entità (vedi «Scena ed entità (0.11)»): ogni oggetto sotto
+è un'entità di `Scene`, e la lista di rendering viene generata dalla scena a ogni frame.
 La scena contiene un piano indexed 100×100 unità con la texture di pavimentazione
 `hollow_ground.png`, due cubi che condividono la stessa mesh e la texture della cassa
 (`hollow_crate.png`) — centrale a (0, 0.75, 0) e animato a (-3, 0.75, 3) — e, dalla 0.10, un
@@ -646,11 +760,11 @@ riconoscibile e la texture leggibile). I controlli sono:
 
 La tastiera è letta come stato persistente dopo il pump degli eventi, quindi il
 movimento è continuo e non dipende dal numero di eventi key-down ricevuti. Solo il cubo
-animato ruota; la trasformazione world è indipendente per ogni item e il piano resta
-statico. Se un file texture manca o è corrotto, l'oggetto appare a scacchi magenta/nero
+animato ruota (il Game cambia solo la rotazione della sua entità); ogni entità ha una
+trasformazione propria e il piano resta statico. Se un file texture manca o è corrotto, l'oggetto appare a scacchi magenta/nero
 e l'errore compare una volta nel log; se manca o è corrotto il file dell'obelisco, al suo posto
 appare un box a scacchi magenta/nero (sempre con l'errore nel log). Non sono ancora presenti
-scena a entità, fisica, NPC, veicoli, multiplayer, inventario, streaming o terreno procedurale.
+fisica, NPC, veicoli, multiplayer, inventario, streaming o terreno procedurale.
 
 Riferimenti ufficiali dell'integrazione:
 [handle nativo SDL](https://wiki.libsdl.org/SDL3/SDL_GetWindowProperties),
@@ -743,7 +857,7 @@ Per VS 2022 sostituisci `vs2026` con `vs2022`. Puoi anche usare Esplora file.
 
 Comportamento atteso:
 
-- Finestra ridimensionabile **Hollow Engine 0.10**, inizialmente 1280×720, con fondo
+- Finestra ridimensionabile **Hollow Engine 0.11**, inizialmente 1280×720, con fondo
   verde scuro, piano, due cubi texturizzati e un obelisco di pietra con la punta calda, tutti
   illuminati (facce rivolte al sole più chiare, facce in ombra più scure, un riflesso sul cubo
   centrale); la Camera si controlla con tastiera e mouse.
@@ -771,8 +885,8 @@ Con VS 2022 apri la soluzione generata in `build/vs2022`, normalmente
 ## Verifica
 
 I test richiedono un desktop Windows e una GPU compatibile (le suite solo CPU, `Hollow.AssetTests`,
-`Hollow.GeometryTests`, `Hollow.ImageContainerTests`, `Hollow.LightingMathTests` e `Hollow.MeshTests`,
-non ne hanno bisogno); creano brevemente vere finestre SDL e device DirectX 11:
+`Hollow.GeometryTests`, `Hollow.ImageContainerTests`, `Hollow.LightingMathTests`, `Hollow.MeshTests` e
+`Hollow.SceneTests`, non ne hanno bisogno); creano brevemente vere finestre SDL e device DirectX 11:
 
 ```powershell
 ctest --preset vs2026-debug
@@ -789,7 +903,10 @@ ctest --test-dir build/vs2026 -C Release --output-on-failure
 `Hollow.RuntimeSmoke` verifica ciclo di vita, eventi quit/chiusura/Escape, filtro
 di key repeat e finestre estranee, avanzamento del delta time e conservazione dei
 frame lenti, callback vuota, dimensioni non valide, video driver non disponibile e
-propagazione degli errori del Game.
+propagazione degli errori del Game; dalla 0.11 anche il contratto per frame di `Application::Run(update,
+prepare)`: `update` e `prepare` si alternano una volta per frame con `update` per primo, una lista il cui
+spazio viene liberato e riallocato a ogni frame viene riletta correttamente, l'overload a lista fissa
+continua a funzionare, le callback vuote sono rifiutate e le eccezioni di `prepare` si propagano.
 
 `Hollow.RendererSmoke` legge i pixel effettivi del render target GPU per verificare:
 
@@ -907,6 +1024,35 @@ Dalla 0.10 esistono altre due suite:
   asset non validi rifiutati, il modello di ripiego documentato, l'obelisco fornito (struttura,
   sagoma, texture e tinta, normali e illuminazione), `CreateMesh` che valida prima di toccare la GPU e
   `Model::Create` che rifiuta le parti non disegnabili.
+
+Dalla 0.11 esistono altre due suite:
+
+- `Hollow.SceneTests` (solo CPU, 44 test): `Transform` (matrice `S * R * T` verificata a mano, quaternione
+  normalizzato, ogni componente di posizione, scala e rotazione non valido rifiutato e i limiti
+  accettati, `IsFinite` su tutte le 16 voci); identificatori (id nullo, obsoleto, fuori tabella,
+  generazione errata, slot riciclato con id vecchio che resta morto, slot ritirato invece del
+  riavvolgimento della generazione con un accesso di test, limite di entità); world di radice, figlio,
+  tre livelli, rotazione del padre, scala non uniforme con shear; padre, cambio di padre, `SetParent`
+  che conserva il locale, autoparentela e cicli rifiutati con stato invariato, limite di profondità
+  anche per l'intero sottoalbero; distruzione del sottoalbero, dell'elemento centrale/di testa/di coda
+  di una lista di fratelli in tutti i 24 ordini, rilascio degli handle di mesh e materiale; attivazione
+  ereditata; `ForEachActive` in ordine di slot e blocco di creare/distruggere/riparentare durante la
+  visita (anche dopo un'eccezione del visitatore e con visite annidate); lista di rendering (una voce per
+  entità disegnabile, world composta, mesh condivise con materiali diversi, dati modificabili e
+  rimovibili, aggiornamento e rimozione, memoria riusata tra i frame con il puntatore dei dati, crescita
+  solo oltre il massimo, matrici non finite saltate e contate); `CreateModel` (radice più una parte per
+  figlio, tutto o niente, limiti); e un test **a modello di riferimento** che esegue 4000 operazioni
+  pseudo-casuali (creazione, distruzione di id vivi e obsoleti, cambio di padre, attivazione) accanto a
+  un modello ingenuo e ne confronta ogni risposta. Le entità usano handle finti (la scena non li
+  dereferenzia mai), quindi non serve nessuna GPU.
+- `Hollow.SceneRenderTests` (GPU reale, 5 test): la lista generata dalla scena viene disegnata e
+  confrontata pixel per pixel con una lista scritta a mano (matrici esplicite, nessuna scena) e con le
+  impronte calcolate sulla CPU: due radici che condividono una mesh con materiali diversi, due figli di
+  un nodo scalato, entità disattivate (anche ereditando dal padre), distrutte e spostate che
+  spariscono o si spostano di esattamente 100 e 200 pixel, 400 entità con una mesh e quattro materiali,
+  e un modello a due parti posizionato dalla scena che si disegna identico ai suoi `RenderItem`, con
+  illuminazione e prospettiva. I quadrati hanno colore pieno e nessuna texture, quindi nessun pixel sta
+  su un bordo di texel (la lezione della 0.10).
 
 Per salvare una cattura reale del render target del test, in formato PPM 800×600:
 
@@ -1196,6 +1342,53 @@ corretto (vedi sopra).
 perché nessun input è stato inviato alla finestra; la reazione del debug layer a un errore reale; il
 preset VS 2022; altre GPU (il comportamento sui bordi dei texel di AMD o Intel non è stato osservato).
 Dettagli in [PC_CHECK.md](PC_CHECK.md).
+
+## Verifica della 0.11
+
+Tutta la verifica della 0.11 è stata eseguita **su questo PC** (Windows 11, MSVC 19.51 di Visual Studio
+2026, CMake 4.4.4, SDK 10.0.26100.0, GTX 1080 Ti), non nel container: i dettagli e le catture stanno in
+[PC_CHECK.md](PC_CHECK.md). In sintesi, sul commit di lavoro `8db8f4c` e da una cartella di build
+cancellata e ricreata:
+
+| Passo | Risultato |
+|---|---|
+| Configurazione, build Debug, build Release | riuscite, nessuna riga di warning o errore nei log (shader compilati da FXC) |
+| `ctest` Debug / Release | 14/14 e 14/14 (le 12 suite della 0.10 più `Hollow.SceneTests` e `Hollow.SceneRenderTests`; `Hollow.RuntimeSmoke` ora prova anche il contratto per frame) |
+| `HollowGame.exe` Debug (debug layer) e Release | avviato su desktop, catturato, chiuso, exit code 0 |
+| Controllo interattivo (`Tools/interact-game.ps1`) | 29 controlli su 29 in Debug e 29 su 29 in Release |
+
+**Controllo per mutazione di `Scene` e `Transform`.** Dopo i primi test sono stati iniettati nel codice
+59 difetti, uno alla volta (limiti al contorno, ordine delle matrici, generazioni, ritiro degli slot,
+cicli, profondità, liste di fratelli, attivazione, lista di rendering, rollback dei modelli, limiti di
+entità, rilascio degli handle...), con la ricompilazione e l'esecuzione di `Hollow.SceneTests` a ogni
+difetto. Ne sono stati rilevati 55; i 4 sopravvissuti erano lacune reali dei test (un materiale
+trattenuto da un'entità senza mesh, in due punti; un contatore di elementi saltati che non distingueva
+1 da 2; la lista dei fratelli dopo la rimozione di un elemento centrale) e sono stati coperti con test nuovi
+(tutti gli ordini di rimozione di quattro fratelli, un modello a riferimento con genitori molto
+popolari). Rieseguiti i quattro, sono rilevati tutti: **59 su 59**. Scrivendo i mutanti è emerso anche che
+un controllo di `NormalizeTransform` (lunghezza al quadrato del quaternione non finita) non poteva mai
+scattare, perché è calcolata in `double` da componenti `float` già verificati finiti: è stato rimosso.
+
+**Controllo interattivo reale.** `Tools/interact-game.ps1` avvia il gioco e invia tastiera e mouse veri con
+`SendInput` (codici di scansione), controllando prima di ogni invio che la finestra del gioco sia in primo
+piano (altrimenti si ferma), cattura la finestra con `PrintWindow` dopo ogni azione e misura quanto
+l'immagine cambia. Tutti i controlli passano in Debug e in Release; i valori sotto sono quelli della
+Release (quelli della Debug differiscono di pochi decimi). W sposta la camera in avanti
+(48,7 % dei pixel cambia) e S la riporta dov'era (2,1 %, solo il cubo che gira); D e A, Space e Ctrl allo
+stesso modo (30,8 % / 3,3 % e 28,9 % / 3,3 %); il mouse a destra gira la camera (34,3 %) e a sinistra la
+riporta (3,2 %); il pitch si ferma al limite (ancora 1500 punti di mouse verso l'alto non cambiano nulla:
+0,0 % di pixel cambiati) e si può riabbassare; il ridimensionamento a 900×620, 1500×900 e di nuovo
+1296×759 continua a disegnare alla nuova dimensione; minimizzazione e ripristino lasciano il gioco vivo e
+di nuovo visibile; con W tenuto premuto un'altra finestra prende il focus e la camera si ferma (1,9 %), al
+ritorno del focus non si muove da sola né salta, e la tastiera torna a funzionare; Escape chiude il
+gioco da solo con exit code 0. Nessuna riga `[WARN]` o `[ERROR]` nel log e nessuna riga
+`OutputDebugString` dal processo.
+
+![Demo 0.11 sul desktop del PC (finestra reale, GTX 1080 Ti)](Docs/HollowEngine-0.11-pc.png)
+
+**Non verificato.** Sanitizer (nessuna toolchain Linux né ASan/UBSan in questa sessione; i test usano
+però la heap di debug di Windows in Debug); il preset VS 2022; altre GPU e driver; l'uso di `SetParent`
+con scene molto grandi (il limite di 1 048 576 entità è provato, le prestazioni a quella scala no).
 
 ## Limiti e risoluzione problemi
 

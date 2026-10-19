@@ -10,6 +10,7 @@
 #include <sstream>
 #include <stdexcept>
 #include <string>
+#include <vector>
 
 namespace {
 
@@ -146,6 +147,90 @@ void CheckFailures(hollow::Logger& logger) {
     Require(SDL_WasInit(0) == 0, "SDL leaked after game failure.");
 }
 
+
+// 0.11 per-frame contract: events, then update, then prepare (which supplies what is drawn), then
+// the draw - every frame, with the prepared data read fresh each time.
+void CheckFrameContract(hollow::Logger& logger) {
+    std::vector<std::string> calls;
+    int updates = 0;
+    {
+        hollow::Application application(logger, hollow::WindowConfig{});
+        const SDL_WindowID id = CurrentWindowId();
+        // A render list whose storage is released and replaced every frame, like a scene that grows
+        // and shrinks. If the application held on to the span of an earlier frame it would read
+        // freed memory here (the debug heap and sanitizers catch that).
+        std::vector<hollow::RenderItem> list;
+        hollow::FrameMatrices matrices;
+        hollow::FrameLighting lighting;
+        application.Run(
+            [&](double) {
+                ++updates;
+                calls.push_back("update");
+                std::vector<hollow::RenderItem>().swap(list);
+                list.reserve(static_cast<std::size_t>(updates) + 4);
+                if (updates == 3) {
+                    SDL_Event event{};
+                    event.type = SDL_EVENT_KEY_DOWN;
+                    event.key.windowID = id;
+                    event.key.key = SDLK_ESCAPE;
+                    event.key.repeat = false;
+                    Push(event);
+                }
+            },
+            [&]() {
+                calls.push_back("prepare");
+                return hollow::FrameView{list, &matrices, &lighting};
+            });
+    }
+    const std::vector<std::string> expected{"update", "prepare", "update", "prepare", "update", "prepare"};
+    Require(calls == expected, "update and prepare must alternate, update first, once per frame");
+    Require(SDL_WasInit(0) == 0, "SDL subsystems leaked after the frame-contract check.");
+
+    // The fixed-list overload keeps working.
+    updates = 0;
+    {
+        hollow::Application application(logger, hollow::WindowConfig{});
+        const SDL_WindowID id = CurrentWindowId();
+        const hollow::FrameMatrices matrices;
+        const hollow::FrameLighting lighting;
+        application.Run([&](double) {
+            if (++updates == 2) {
+                SDL_Event event{};
+                event.type = SDL_EVENT_WINDOW_CLOSE_REQUESTED;
+                event.window.windowID = id;
+                Push(event);
+            }
+        }, std::span<const hollow::RenderItem>{}, &matrices, &lighting);
+    }
+    Require(updates == 2, "The fixed-list overload did not run to the close request.");
+
+    // Invalid callbacks are rejected before the loop starts; failures in either callback propagate.
+    {
+        hollow::Application application(logger, hollow::WindowConfig{});
+        const auto expectInvalid = [&](const std::function<void(double)>& update,
+                                       const std::function<hollow::FrameView()>& prepare, const char* what) {
+            bool rejected = false;
+            try {
+                application.Run(update, prepare);
+            } catch (const std::invalid_argument&) {
+                rejected = true;
+            }
+            Require(rejected, what);
+        };
+        expectInvalid([](double) {}, {}, "An empty prepare callback was accepted.");
+        expectInvalid({}, [] { return hollow::FrameView{}; }, "An empty update callback was accepted.");
+
+        bool propagated = false;
+        try {
+            application.Run([](double) {}, []() -> hollow::FrameView { throw std::runtime_error("prepare failure"); });
+        } catch (const std::runtime_error& error) {
+            propagated = std::string(error.what()) == "prepare failure";
+        }
+        Require(propagated, "The prepare callback's exception was not propagated.");
+    }
+    Require(SDL_WasInit(0) == 0, "SDL leaked after a prepare failure.");
+}
+
 }
 
 int main(int, char*[]) {
@@ -157,7 +242,8 @@ int main(int, char*[]) {
         CheckExit(logger, SDL_EVENT_KEY_DOWN, false);
         CheckIgnoredKeys(logger);
         CheckFailures(logger);
-        std::cout << "PASS: application lifecycle, exit events, delta time and failure cleanup\n";
+        CheckFrameContract(logger);
+        std::cout << "PASS: application lifecycle, exit events, delta time, frame contract and failure cleanup\n";
         return EXIT_SUCCESS;
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << '\n' << log.str();

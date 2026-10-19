@@ -42,7 +42,22 @@ void Application::Run(const std::function<void(double)>& update,
     if (!update) {
         throw std::invalid_argument("The game update callback must be callable.");
     }
+    RunLoop(update, [items, frame, lighting] { return FrameView{items, frame, lighting}; });
+}
 
+void Application::Run(const std::function<void(double)>& update,
+                      const std::function<FrameView()>& prepare) {
+    if (!update) {
+        throw std::invalid_argument("The game update callback must be callable.");
+    }
+    if (!prepare) {
+        throw std::invalid_argument("The frame preparation callback must be callable.");
+    }
+    RunLoop(update, prepare);
+}
+
+void Application::RunLoop(const std::function<void(double)>& update,
+                          const std::function<FrameView()>& prepare) {
     const SDL_WindowID windowId = window_.Id();
     logger_.Info("Game loop started. Press Escape or close the window to exit.");
 
@@ -72,10 +87,11 @@ void Application::Run(const std::function<void(double)>& update,
 
         input_.Update();
         update(deltaTime);
+        const FrameView view = prepare();
 
         // Present supplies VSync pacing; skipped frames still yield the CPU.
-        if (!renderer_.RenderFrame(clearColor_, items, frame ? *frame : identityFrame,
-                lighting ? *lighting : unlit)) {
+        if (!renderer_.RenderFrame(clearColor_, view.items, view.frame ? *view.frame : identityFrame,
+                view.lighting ? *view.lighting : unlit)) {
             SDL_Delay(16);
         }
     }

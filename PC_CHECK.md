@@ -1,11 +1,11 @@
-# Controllo PC per Hollow Engine 0.10
+# Controllo PC per Hollow Engine 0.11
 
-Controllo toolchain e hardware della macchina locale. La 0.10 mantiene la
+Controllo toolchain e hardware della macchina locale. La 0.11 mantiene la
 configurazione Windows x64, MSVC, CMake 4.4.4, Windows SDK 10.0.26100.0, FXC,
 SDL3 3.4.18 e DirectX 11 della base approvata; dalla 0.08 usa le librerie di sistema
-`windowscodecs` e `ole32` del Windows SDK (decodifica WIC delle texture). La 0.09 e la 0.10 non
+`windowscodecs` e `ole32` del Windows SDK (decodifica WIC delle texture). La 0.09, la 0.10 e la 0.11 non
 aggiungono dipendenze: l'illuminazione è codice dell'engine e HLSL compilato da FXC, e l'importatore
-OBJ/MTL è codice scritto per il progetto (nessuna libreria di terze parti).
+OBJ/MTL e la scena a entità sono codice scritto per il progetto (nessuna libreria di terze parti).
 
 ## Hardware e toolchain
 
@@ -177,3 +177,63 @@ container, dove vive il ramo di lavoro `hollow-0.08-0.12`; nulla è stato inviat
 Le prove eseguite fuori da questo PC (MinGW-w64 e Wine nel container, controllo per mutazione,
 sanitizer su Linux) sono descritte in [README.md](README.md#verifica-della-010) e non sostituiscono
 quelle sopra.
+
+## Verifica reale della 0.11 su questo PC
+
+Eseguita il **19 ottobre 2026** (tra le 15:09 e le 15:21) con la toolchain della tabella sopra (MSVC
+19.51.36260.0 di Visual Studio 2026, CMake 4.4.4, Windows SDK 10.0.26100.0, FXC dello stesso SDK), nel
+**clone separato** del repository (`HollowEngine-verify`, in modo che il working tree principale non
+venisse toccato) e con una **build da zero**: `build/vs2026` cancellata e poi, con il preset `vs2026`, i
+comandi del README (configurazione, build e `ctest` Debug e Release). Il commit portato nel clone è il
+commit di lavoro `8db8f4c` (albero `de89ff7e9d83f12a1b2d4f2eb5e4df0035cd23ac`); dopo la verifica sono
+cambiati soltanto `README.md`, `PC_CHECK.md`, `Tools/interact-game.ps1` (lo script del controllo
+interattivo, eseguito dal working tree) e `Docs/HollowEngine-0.11-pc.png`, non il codice.
+
+| Passo | Risultato |
+|---|---|
+| Configurazione | riuscita (47,9 s), FXC dell'SDK 10.0.26100.0 trovato |
+| Build Debug | riuscita (136,4 s), nessuna riga di warning o errore nel log |
+| Build Release | riuscita (57,7 s), nessuna riga di warning o errore nel log |
+| `ctest` Debug | 14/14 (11,1 s) |
+| `ctest` Release | 14/14 (3,9 s) |
+| `HollowGame.exe` Debug e Release | avviato su desktop, exit code 0 |
+| Controllo interattivo, Debug e Release | 29 controlli su 29 in ciascuna configurazione |
+
+I quattordici test sono i dodici della 0.10 più `Hollow.SceneTests` (CPU) e `Hollow.SceneRenderTests`
+(lettura dei pixel dalla GPU reale, GTX 1080 Ti); `Hollow.RuntimeSmoke` prova anche il nuovo contratto
+per frame di `Application`. Le durate di build sono più lunghe di quelle della 0.10 perché la macchina
+stava compilando anche altro in parallelo.
+
+**Avvio su desktop.** Circa 7 secondi per configurazione, con lo stesso script della 0.10 (nessun input):
+finestra "Hollow Engine 0.11", 1280 x 720 di area client, VSync attivo, circa 240 aggiornamenti al
+secondo, catturata con `PrintWindow` e chiusa con una normale richiesta di chiusura; exit code 0. Il log
+mostra "Direct3D 11 hardware device: NVIDIA GeForce GTX 1080 Ti; feature level 11.1" con **debug layer
+attivo** in Debug e disattivato in Release, il caricamento delle tre texture e `Model loaded:
+Models/hollow_obelisk.obj (4 parts, 88 vertices, 42 triangles, 2 materials).`, nessuna riga `[WARN]` o
+`[ERROR]`; l'ascoltatore di `OutputDebugString` (verificato con una stringa di controllo) non ha ricevuto
+nessuna riga dal processo. La scena costruita con le entità appare identica a quella della 0.10.
+
+![Finestra di HollowGame 0.11 sul desktop di questo PC (PrintWindow, GTX 1080 Ti)](Docs/HollowEngine-0.11-pc.png)
+
+**Controllo interattivo (nuovo: è la prima volta che viene eseguito).** `Tools/interact-game.ps1`
+avvia il gioco, invia tastiera e mouse veri con `SendInput` (codici di scansione) controllando prima di
+ogni invio che la finestra del gioco sia quella in primo piano, cattura la finestra dopo ogni azione e
+misura la frazione di pixel cambiati. Tutti i 29 controlli passano in entrambe le configurazioni:
+W/S, D/A e Space/Ctrl muovono la camera e il tasto opposto la riporta dov'era; il mouse la gira e il
+pitch si ferma al limite; il ridimensionamento (900x620, 1500x900, ritorno a 1296x759) mantiene il
+rendering; minimizzare e ripristinare lascia il gioco vivo e visibile; la perdita del focus con W
+premuto ferma la camera, il ritorno del focus non la fa muovere né saltare e la tastiera riprende a
+funzionare; Escape chiude il gioco da solo con exit code 0. I numeri completi sono nel [README](README.md#verifica-della-011).
+
+**Non verificato su questo PC** (non va considerato eseguito):
+
+- la reazione del debug layer a un errore reale: l'assenza di messaggi sopra è un'osservazione, non
+  una dimostrazione che il canale li avrebbe mostrati, perché non è stato provocato un messaggio vero;
+- il preset VS 2022 e altre macchine o GPU;
+- ASan/UBSan: nessun sanitizer è stato eseguito in questa sessione;
+- una nuova build dei file di documentazione e dello script dell'ultimo commit: non fanno parte del
+  codice compilato.
+
+Il controllo per mutazione di `Scene` e `Transform` (59 difetti iniettati, tutti rilevati) è descritto nel
+[README](README.md#verifica-della-011). Il repository principale su questo PC è sul ramo di lavoro
+`hollow-0.08-0.12`; nulla è stato inviato al repository remoto.

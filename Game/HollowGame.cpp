@@ -9,7 +9,6 @@
 #include <SDL3/SDL_scancode.h>
 
 #include <cmath>
-#include <cstddef>
 #include <iomanip>
 #include <numbers>
 #include <sstream>
@@ -18,25 +17,27 @@
 namespace hollow::game {
 
 namespace {
-// Render list layout (see HollowGame::items_): ground, centre cube, spinning cube, then the
-// parts of the obelisk.
-constexpr std::size_t SpinningCubeItem = 2;
-constexpr std::size_t FirstObeliskItem = 3;
 
 constexpr const char* ObeliskPath = "Models/hollow_obelisk.obj";
 
-DirectX::XMFLOAT4X4 World(DirectX::FXMMATRIX scale, DirectX::FXMMATRIX rotation,
-                          DirectX::FXMMATRIX translation) {
-    DirectX::XMFLOAT4X4 result{};
-    DirectX::XMStoreFloat4x4(&result, scale * rotation * translation);
-    return result;
+// The spinning cube sits here and only turns around the vertical axis.
+constexpr DirectX::XMFLOAT3 SpinningCubePosition{-3.0f, 0.75f, 3.0f};
+
+// Adding an object to the world is this one call. The inputs below are constants of the demo, so a
+// failure is a programming error: Value() throws with the scene's description of the problem and
+// the constructor (and with it the start-up) fails loudly instead of running without an object.
+EntityId Spawn(Scene& scene, MeshHandle mesh, MaterialHandle material, DirectX::XMFLOAT3 position) {
+    EntityDesc description;
+    description.transform.position = position;
+    description.mesh = std::move(mesh);
+    description.material = std::move(material);
+    return scene.Create(description).Value();
 }
-}
+
+} // namespace
 
 HollowGame::HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input, AssetManager& assets)
-    : logger_(logger), renderer_(renderer), input_(input) {
-    using namespace DirectX;
-
+    : logger_(logger), renderer_(renderer), input_(input), scene_(16) {
     auto groundVertices = renderer_.CreateVertexBuffer(GroundVertices);
     auto groundIndices = renderer_.CreateIndexBuffer(GroundIndices);
     const MeshHandle groundMesh = renderer_.CreateMesh(std::move(groundVertices), std::move(groundIndices));
@@ -65,15 +66,16 @@ HollowGame::HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input, As
     const MaterialHandle dullCrate = renderer_.CreateMaterial({1.0f, 1.0f, 1.0f, 1.0f},
         crateTexture, TextureSampling{}, SpecularParams{0.12f, 8.0f});
 
-    items_.reserve(FirstObeliskItem + obelisk_->Parts().size());
-    items_.push_back(RenderItem{groundMesh, World(XMMatrixIdentity(), XMMatrixIdentity(), XMMatrixIdentity()),
-        groundMaterial});
-    items_.push_back(RenderItem{cubeMesh, World(XMMatrixIdentity(), XMMatrixIdentity(),
-        XMMatrixTranslation(0.0f, 0.75f, 0.0f)), polishedCrate});
-    items_.push_back(RenderItem{cubeMesh, SpinningCubeWorld(), dullCrate});
-    // The model's origin is the centre of its base, so it stands on the ground at y = 0.
-    obelisk_->AppendRenderItems(World(XMMatrixIdentity(), XMMatrixRotationY(-0.5f),
-        XMMatrixTranslation(3.0f, 0.0f, 5.0f)), items_);
+    // The world: the meshes and materials above are shared handles, every entity keeps its own
+    // transform. The model's origin is the centre of its base, so it stands on the ground at y = 0;
+    // CreateModel makes one entity per model part under a common root that places the whole model.
+    Spawn(scene_, groundMesh, groundMaterial, {0.0f, 0.0f, 0.0f});
+    Spawn(scene_, cubeMesh, polishedCrate, {0.0f, 0.75f, 0.0f});
+    spinningCube_ = Spawn(scene_, cubeMesh, dullCrate, SpinningCubePosition);
+    Transform obeliskPlacement;
+    obeliskPlacement.position = {3.0f, 0.0f, 5.0f};
+    obeliskPlacement.rotation = RotationAroundY(-0.5f);
+    static_cast<void>(scene_.CreateModel(*obelisk_, obeliskPlacement).Value());
 
     // Cool ambient sky light, a warm sun from the upper left behind the camera (it travels toward
     // +X, -Y and +Z) and a weak cool fill from the right.
@@ -85,10 +87,6 @@ HollowGame::HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input, As
     UpdateFrame();
 }
 
-std::span<const RenderItem> HollowGame::RenderItems() const noexcept {
-    return items_;
-}
-
 const FrameMatrices& HollowGame::Frame() const noexcept {
     return frame_;
 }
@@ -97,17 +95,23 @@ const FrameLighting& HollowGame::Lighting() const noexcept {
     return lighting_;
 }
 
-DirectX::XMFLOAT4X4 HollowGame::SpinningCubeWorld() const {
-    using namespace DirectX;
-    return World(XMMatrixIdentity(), XMMatrixRotationY(static_cast<float>(rotationRadians_)),
-        XMMatrixTranslation(-3.0f, 0.75f, 3.0f));
-}
-
 void HollowGame::UpdateFrame() {
     using namespace DirectX;
     XMStoreFloat4x4(&frame_.view, camera_.View());
     XMStoreFloat4x4(&frame_.projection, XMMatrixPerspectiveFovLH(
         XM_PI / 3.0f, renderer_.AspectRatio(), 0.1f, 100.0f));
+}
+
+void HollowGame::ReportSceneError(const Result<void>& result) {
+    // A rejected scene update leaves the previous state in place; say so once, not every frame.
+    if (!result && !sceneErrorReported_) {
+        sceneErrorReported_ = true;
+        logger_.Error("Scene update rejected: " + result.GetError().Describe());
+    }
+}
+
+FrameView HollowGame::PrepareFrame() {
+    return FrameView{scene_.BuildRenderItems(), &frame_, &lighting_};
 }
 
 void HollowGame::Update(double deltaSeconds) {
@@ -121,7 +125,11 @@ void HollowGame::Update(double deltaSeconds) {
     camera_.Move(forward, right, vertical, static_cast<float>(deltaSeconds));
     rotationRadians_ = std::remainder(rotationRadians_ + deltaSeconds * 0.7,
         2.0 * std::numbers::pi);
-    items_[SpinningCubeItem].world = SpinningCubeWorld();
+
+    Transform spin;
+    spin.position = SpinningCubePosition;
+    spin.rotation = RotationAroundY(static_cast<float>(rotationRadians_));
+    ReportSceneError(scene_.SetTransform(spinningCube_, spin));
     UpdateFrame();
 
     sampleSeconds_ += deltaSeconds;
