@@ -18,10 +18,20 @@
   by the game (relative mode) while it runs: do not touch the mouse or keyboard during the ~1 minute
   of the test.
 
-  The pass/fail thresholds are generous on purpose (the spinning cube alone changes a few percent of
-  the picture between any two captures); every measured value is printed so a reader can judge them.
+  With the camera looking at nothing but the ground the picture is exactly stable while idle (0.0 %
+  of the pixels change), so a real camera movement shows as at least 4 % of the pixels changed. A key
+  held "for 0.5 s" is timed by the operating system, so the opposite key lands within a few
+  centimetres of the start rather than exactly on it; an "undone" movement is therefore required to
+  leave the picture clearly closer to the starting one (under 75 % of the moved difference and under
+  15 %) rather than identical. Every measured value is printed so a reader can judge them.
 
 .PARAMETER Exe       Path of HollowGame.exe.
+
+  Since 0.12 the demo's falling bodies restart every 8 s, which would change the picture on its own
+  and confuse every "the picture is back where it was" comparison. The script therefore starts by
+  turning the camera around (a half turn of the mouse) so that the bodies are behind it, and does all
+  camera checks looking at the empty ground and the horizon, where nothing but the camera changes.
+  (The physics itself is checked by the automatic tests and by separate captures.)
 .PARAMETER OutPrefix Prefix of the files written (PNG captures and the stderr log).
 #>
 param(
@@ -212,31 +222,39 @@ try {
     function Fmt($d) { return ("{0:P1} of pixels changed, mean difference {1:F1}/255" -f $d[0], $d[1]) }
 
     Check 'game window is in the foreground at start' ([Win]::ForegroundPid() -eq $gamePid) "foreground pid $([Win]::ForegroundPid()), game pid $gamePid"
-    $base = Snap 'base'
+    $initial = Snap 'initial'
+    $initialColors = [Win]::DistinctColors($initial)
+    Check 'initial picture is rendered' ($initialColors -gt 40) "$initialColors distinct 12-bit colors"
+    # A half turn of the mouse (pi / 0.0025 rad per pixel = about 1257 px): the demo is now behind the camera.
+    Look 1257 0
+    $turnedAway = Snap 'turned-away'
+    $d = Compare-Frames $initial $turnedAway
+    Check 'a half turn of the mouse changes the picture completely' ($d[0] -gt 0.20) (Fmt $d)
+    $base = $turnedAway
     $baseColors = [Win]::DistinctColors($base)
-    Check 'initial picture is rendered' ($baseColors -gt 40) "$baseColors distinct 12-bit colors"
+    Check 'the empty ground and horizon are rendered' ($baseColors -gt 12) "$baseColors distinct 12-bit colors"
     $idle = Compare-Frames $base (Snap 'idle')
-    Check 'picture is stable while idle (only the spinning cube moves)' ($idle[0] -lt 0.05) (Fmt $idle)
+    Check 'looking away from the demo the picture is stable while idle' ($idle[0] -lt 0.02) (Fmt $idle)
 
     # --- keyboard -----------------------------------------------------------------------------
     Press $KeyW 0.5;   $forward = Snap 'forward'
-    $d = Compare-Frames $base $forward;     Check 'W moves the camera forward' ($d[0] -gt 0.10) (Fmt $d)
+    $dW = Compare-Frames $base $forward;     Check 'W moves the camera forward' ($dW[0] -gt 0.04) (Fmt $dW)
     Press $KeyS 0.5;   $back = Snap 'back'
-    $d = Compare-Frames $base $back;        Check 'S brings it back to where it was' ($d[0] -lt 0.06) (Fmt $d)
+    $d = Compare-Frames $base $back;        Check 'S brings it back to where it was' (($d[0] -lt ($dW[0] * 0.75)) -and ($d[0] -lt 0.15)) ('{0}; the moved picture was {1:P1}' -f (Fmt $d), $dW[0])
     Press $KeyD 0.5;   $right = Snap 'right'
-    $d = Compare-Frames $base $right;       Check 'D strafes right' ($d[0] -gt 0.10) (Fmt $d)
+    $dD = Compare-Frames $base $right;       Check 'D strafes right' ($dD[0] -gt 0.04) (Fmt $dD)
     Press $KeyA 0.5;   $left = Snap 'left'
-    $d = Compare-Frames $base $left;        Check 'A strafes back' ($d[0] -lt 0.06) (Fmt $d)
+    $d = Compare-Frames $base $left;        Check 'A strafes back' (($d[0] -lt ($dD[0] * 0.75)) -and ($d[0] -lt 0.15)) ('{0}; the moved picture was {1:P1}' -f (Fmt $d), $dD[0])
     Press $KeySpace 0.5; $up = Snap 'up'
-    $d = Compare-Frames $base $up;          Check 'Space rises' ($d[0] -gt 0.10) (Fmt $d)
+    $dUp = Compare-Frames $base $up;          Check 'Space rises' ($dUp[0] -gt 0.04) (Fmt $dUp)
     Press $KeyLCtrl 0.5; $down = Snap 'down'
-    $d = Compare-Frames $base $down;        Check 'Ctrl descends back' ($d[0] -lt 0.06) (Fmt $d)
+    $d = Compare-Frames $base $down;        Check 'Ctrl descends back' (($d[0] -lt ($dUp[0] * 0.75)) -and ($d[0] -lt 0.15)) ('{0}; the moved picture was {1:P1}' -f (Fmt $d), $dUp[0])
 
     # --- mouse --------------------------------------------------------------------------------
     Look 300 0;     $turned = Snap 'turned-right'
-    $d = Compare-Frames $base $turned;      Check 'mouse right turns the camera' ($d[0] -gt 0.20) (Fmt $d)
+    $dTurn = Compare-Frames $base $turned;      Check 'mouse right turns the camera' ($dTurn[0] -gt 0.06) (Fmt $dTurn)
     Look -300 0;    $turnedBack = Snap 'turned-back'
-    $d = Compare-Frames $base $turnedBack;  Check 'mouse left turns it back' ($d[0] -lt 0.06) (Fmt $d)
+    $d = Compare-Frames $base $turnedBack;  Check 'mouse left turns it back' (($d[0] -lt ($dTurn[0] * 0.75)) -and ($d[0] -lt 0.15)) ('{0}; the moved picture was {1:P1}' -f (Fmt $d), $dTurn[0])
     Look 0 -1500;   $pitch1 = Snap 'pitch-up-1'
     Look 0 -1500;   $pitch2 = Snap 'pitch-up-2'
     $d = Compare-Frames $pitch1 $pitch2;    Check 'pitch stops at its limit (more mouse movement changes nothing)' ($d[0] -lt 0.02) (Fmt $d)
@@ -253,7 +271,7 @@ try {
         $shot = Snap "resized-$($size[0])x$($size[1])"
         $client = New-Object Win+RECT; [void][Win]::GetClientRect($hwnd, [ref]$client)
         $colors = [Win]::DistinctColors($shot)
-        Check "resize to $($size[0])x$($size[1]) keeps rendering" ($shot.Width -eq $size[0] -and $shot.Height -eq $size[1] -and $colors -gt 40) "client $($client.Right)x$($client.Bottom), $colors distinct colors"
+        Check "resize to $($size[0])x$($size[1]) keeps rendering" ($shot.Width -eq $size[0] -and $shot.Height -eq $size[1] -and $colors -gt 12) "client $($client.Right)x$($client.Bottom), $colors distinct colors"
     }
     $process.Refresh()
     Check 'game still responding after resizing' $process.Responding ''
@@ -268,7 +286,7 @@ try {
     [void][Win]::SetForegroundWindow($hwnd)
     Start-Sleep -Milliseconds 1500
     $restored = Snap 'restored'
-    Check 'restored window renders again' (-not [Win]::IsIconic($hwnd) -and [Win]::DistinctColors($restored) -gt 40) "$([Win]::DistinctColors($restored)) distinct colors"
+    Check 'restored window renders again' (-not [Win]::IsIconic($hwnd) -and [Win]::DistinctColors($restored) -gt 12) "$([Win]::DistinctColors($restored)) distinct colors"
     Check 'game window is the foreground window again' ([Win]::ForegroundPid() -eq $gamePid) "foreground pid $([Win]::ForegroundPid())"
 
     # --- focus loss and regain ------------------------------------------------------------------
@@ -290,7 +308,7 @@ try {
     Start-Sleep -Milliseconds 600
     $lost2 = Snap 'unfocused-2'
     $d = Compare-Frames $lost1 $lost2
-    Check 'camera stopped moving while W is held but focus is lost' ($d[0] -lt 0.05) (Fmt $d)
+    Check 'camera stopped moving while W is held but focus is lost' ($d[0] -lt 0.02) (Fmt $d)
     if ([Win]::ForegroundPid() -eq $helperPid) { [Win]::Key([uint16]$KeyW, $false) } # release W (goes to the helper window)
     Start-Sleep -Milliseconds 200
     [void][Win]::SetForegroundWindow($hwnd)
@@ -300,12 +318,12 @@ try {
     Start-Sleep -Milliseconds 600
     $regained2 = Snap 'refocused-2'
     $d = Compare-Frames $regained1 $regained2
-    Check 'after regaining focus the camera does not move on its own' ($d[0] -lt 0.05) (Fmt $d)
+    Check 'after regaining focus the camera does not move on its own' ($d[0] -lt 0.02) (Fmt $d)
     $d = Compare-Frames $lost2 $regained1
-    Check 'and did not jump while focus changed' ($d[0] -lt 0.06) (Fmt $d)
+    Check 'and did not jump while focus changed' ($d[0] -lt 0.02) (Fmt $d)
     Press $KeyW 0.4; $afterRegain = Snap 'after-regain-forward'
     $d = Compare-Frames $regained2 $afterRegain
-    Check 'keyboard works again after regaining focus' ($d[0] -gt 0.08) (Fmt $d)
+    Check 'keyboard works again after regaining focus' ($d[0] -gt 0.03) (Fmt $d)
     $helper.Close(); $helper.Dispose(); $helper = $null
     Start-Sleep -Milliseconds 500
     if ([Win]::ForegroundPid() -ne $gamePid) { [void][Win]::SetForegroundWindow($hwnd); Start-Sleep -Milliseconds 500 }

@@ -1,6 +1,13 @@
-# Hollow Engine 0.11
+# Hollow Engine 0.12
 
-Engine minimale in C++20 per Windows x64, con Game separato. La **0.11** aggiunge la **scena a
+Engine minimale in C++20 per Windows x64, con Game separato. La **0.12** aggiunge le fondamenta della
+**collisione e della fisica**: collider box allineati agli assi (AABB) con sovrapposizione stretta e box
+mondiale di un collider trasformato, corpi rigidi con massa, velocità e gravità configurabile, un solver
+deterministico asse per asse con sweep (nessun attraversamento dei collider statici, depenetrazione,
+`grounded` affidabile), un passo fisso con accumulatore, limite di passi e scarto dichiarato dell'eccesso, e
+l'integrazione con le entità (il sistema fisico possiede la posizione dei corpi dinamici). La demo mostra
+corpi che cadono su terreno, cassa e piattaforma, uno che scivola contro un ostacolo e una piattaforma
+«fantasma» senza collider. La **0.11** aggiunge la **scena a
 entità**: `Scene` con identificatori stabili (indice + generazione, quindi un id obsoleto non può
 mai agire su un'altra entità), trasformazioni posizione/rotazione/scala, gerarchia padre/figli
 completa (cicli rifiutati, distruzione del sottoalbero, attivazione ereditata), generazione della
@@ -116,7 +123,9 @@ HollowEngine/
 │   ├── HollowEngine-0.09-pc.png
 │   ├── HollowEngine-0.10-wine.png
 │   ├── HollowEngine-0.10-pc.png
-│   └── HollowEngine-0.11-pc.png
+│   ├── HollowEngine-0.11-pc.png
+│   ├── HollowEngine-0.12-pc-falling.png
+│   └── HollowEngine-0.12-pc-settled.png
 ├── Milestones/
 │   ├── HollowEngine-0.01-source.zip
 │   ├── HollowEngine-0.02-source.zip
@@ -173,6 +182,10 @@ HollowEngine/
 │   │   ├── Scene.h / Scene.cpp                    (entità, gerarchia, lista di rendering: solo CPU)
 │   │   └── Transform.h / Transform.cpp            (posizione, rotazione, scala: solo CPU)
 │   ├── Physics/
+│   │   ├── Aabb.h / Aabb.cpp                      (box, sovrapposizione stretta, box mondiale: solo CPU)
+│   │   ├── BodySolver.h / BodySolver.cpp          (un corpo contro box immobili: solo CPU)
+│   │   ├── FixedStep.h / FixedStep.cpp            (accumulatore del passo fisso: solo CPU)
+│   │   └── PhysicsWorld.h / PhysicsWorld.cpp      (componenti per EntityId sopra la scena: solo CPU)
 │   └── Audio/
 ├── Editor/
 ├── Game/
@@ -180,6 +193,7 @@ HollowEngine/
 │   ├── Main.cpp
 │   ├── CubeGeometry.h
 │   ├── SceneGeometry.h
+│   ├── DemoWorld.h           (la tabella della demo di fisica, condivisa con i test)
 │   ├── HollowGame.h
 │   └── HollowGame.cpp
 ├── Assets/
@@ -212,6 +226,7 @@ HollowEngine/
     ├── ModelRenderTests.cpp
     ├── SceneTests.cpp          (scena, id, trasformazioni, gerarchia: solo CPU)
     ├── SceneRenderTests.cpp    (la lista della scena contro una lista scritta a mano, pixel per pixel)
+    ├── PhysicsTests.cpp        (box, solver, passo fisso, PhysicsWorld e mondo della demo: solo CPU)
     └── Fixtures/Models/       (18 file OBJ/MTL di prova, validi e non validi)
 ```
 
@@ -220,7 +235,8 @@ sono locali e ignorati da Git.
 
 Il motore è diviso in due librerie statiche. **`HollowCore`** (`Hollow::Core`) non
 usa SDL, Direct3D né API di Windows: `Result`, versione, logger, `FrameClock`,
-`Camera`, scena a entità (`Scene`, `Transform`), percorsi/risolutore/cache degli asset, validazione delle immagini, mip
+`Camera`, scena a entità (`Scene`, `Transform`), collisione e fisica (`Aabb`, `BodySolver`,
+`FixedStepAccumulator`, `PhysicsWorld`), percorsi/risolutore/cache degli asset, validazione delle immagini, mip
 chain, la matematica dell'illuminazione (`Lighting.h`, `LightingMath`, layout dei constant
 buffer in `ShaderConstants.h`), i tipi di dati del renderer (`ColoredVertex`,
 `RenderItem`, handle, `Model`) e tutta l'importazione dei modelli sul lato CPU (`MeshData`,
@@ -232,7 +248,8 @@ input, renderer e `AssetManager`, gestisce eventi e loop, e invoca
 `HollowGame::Update(double)`.
 Il Game possiede il `ModelHandle` dell'obelisco, una `Scene` (il piano, i due cubi e le parti
 dell'obelisco sono entità: a ogni frame `Update` sposta solo l'entità del cubo animato e la scena
-genera la lista dei `RenderItem`), la Camera, le `FrameMatrices` e la `FrameLighting`. Il renderer
+genera la lista dei `RenderItem`), un `PhysicsWorld` (collisione e corpi rigidi, dalla 0.12), la Camera, le
+`FrameMatrices` e la `FrameLighting`. Il renderer
 crea e possiede le risorse D3D11 immutabili nelle mesh; a ogni frame `Application::Run(update,
 prepare)` chiama `update`, poi `prepare` (che restituisce un `FrameView` con lista, matrici e luci)
 e disegna: la lista viene riletta ogni volta e non deve restare valida oltre il frame. Il
@@ -736,10 +753,156 @@ item); nomi, tag, serializzazione, prefab e caricamento di scene da file non esi
 thread singolo; `SetParent` non preserva la posizione nel mondo; gli id non sono legati alla scena
 che li ha emessi; la camera non è un'entità.
 
+## Collisione e fisica (0.12)
+
+**Che cos'è, e che cosa no.** Un sistema minimo e deterministico di collisione e corpi rigidi, scritto
+da zero in `HollowCore` (`Engine/Physics/`, nessuna GPU, nessuna finestra, nessuna libreria esterna):
+box allineati agli assi (AABB), corpi dinamici che cadono e scivolano contro collider **statici**, passo
+fisso con accumulatore. **Non è un motore fisico generale**: niente collisione dinamico-contro-dinamico,
+niente attrito né rimbalzo, niente rotazione dei corpi né scatole orientate (OBB), niente giunti né
+collisione continua generale (c'è solo lo sweep per asse descritto sotto), niente collider diversi dal
+box. Tutti i limiti sono elencati in fondo alla sezione.
+
+**Box (`Aabb.h`).** `Aabb` = centro + semiestensioni, nello spazio dell'entità (collider scritto) o del
+mondo (derivato). Valido se tutto è finito, |centro| ≤ 10⁷ e ogni semiestensione in [10⁻⁴, 10⁶]: uno
+spessore **nullo o negativo è rifiutato** (un box senza volume non ha una risposta alla collisione
+definibile; per un foglio si usa un box sottile). `Overlaps` è **stretto**: due box che si toccano per una
+faccia, uno spigolo o un angolo *non* si sovrappongono (serve una penetrazione positiva su tutti e tre gli
+assi). `WorldAabb(locale, world)` porta il box nello spazio mondo attraverso la matrice world
+dell'entità (traslazione, scala, rotazione e shear, esatto: semiestensione_k = Σᵢ |Mᵢₖ| · semiestensioneᵢ):
+**un collider ruotato si ingrandisce** (un quadrato ruotato di 45° diventa circa il 41 % più largo in x e
+z) perché non esiste un box orientato; il box del mondo è il più piccolo box allineato agli assi che
+contiene quello ruotato, e un test lo verifica su 300 matrici casuali (ogni spigolo dentro, e il box è
+aderente).
+
+**Componenti (`PhysicsWorld`).** I dati fisici stanno nel `PhysicsWorld`, indicizzati per `EntityId`:
+la scena non ne sa nulla, e il sistema fisico guarda una sola `Scene` (che deve vivergli più a lungo).
+Un'entità può avere (a) un **collider statico**: un box su un'entità qualsiasi della gerarchia, portato
+dalla sua matrice world (se il Game sposta l'entità, il collider la segue; non spinge però i corpi: un
+corpo in cui il collider si infila viene semplicemente spinto fuori al passo dopo), oppure (b) un **corpo
+dinamico**: un'entità **radice** (senza padre) con un box, una massa, una velocità e una scala della
+gravità. Non entrambi. I componenti delle entità distrutte nella scena vengono rimossi in
+automatico (al successivo `Advance`, `Add*` o `Prune`), e un id obsoleto non corrisponde mai a un
+componente, nemmeno quando lo slot è stato riusato da un'altra entità. Un collider o un corpo partecipa
+solo se sono attivi sia il suo flag sia la sua entità (con tutti i suoi antenati).
+
+**Chi possiede la trasformazione.** Per un corpo dinamico **la posizione è del sistema fisico**: tiene la
+posizione autorevole e la scrive nella scena dopo ogni passo simulato. Il Game non deve spostare
+quell'entità con `Scene::SetPosition`/`SetTransform`: la posizione verrebbe sovrascritta al passo
+successivo (un test lo verifica). Per posizionare un corpo si usa `Teleport` (valida la posizione e la
+scrive subito nella scena; la velocità resta), per muoverlo `SetVelocity` o `ApplyImpulse`
+(velocità += impulso / massa: la massa ha **solo** questo effetto, perché i corpi collidono soltanto
+con collider immobili). Rotazione e scala restano del Game: si leggono dalla scena a ogni passo e
+dimensionano il box. Un corpo reparentato dopo la registrazione non può più possedere la sua posizione
+nel mondo: viene spento e contato in `Stats().disabledBodies`, così come un corpo che esce dall'intervallo
+di posizioni accettato dalla scena (caduta per ore nel vuoto). Valori accettati: massa finita in
+(0, 10⁹], velocità finita con ogni componente ≤ 10⁴ m/s, scala della gravità finita in ±100, gravità del
+mondo in ±1000 per componente.
+
+**Il solver (`BodySolver.h`).** Una funzione pura (nessuno stato globale, nessun caso: la stessa
+sequenza di ingressi dà gli stessi bit) che fa avanzare un box contro un insieme di box immobili. Per
+ogni passo, in quest'ordine:
+
+1. *Depenetrazione.* Ogni ostacolo che il corpo penetra di più di `kContactSkin` su tutti e tre gli assi
+   lo spinge fuori lungo l'asse di **penetrazione minima**, verso il lato in cui sta il centro del corpo
+   (a centri uguali verso +); a parità fra assi vince nell'ordine y, x, z (un corpo ugualmente
+   affondato nel pavimento e in un muro esce dal pavimento). La componente di velocità diretta
+   nell'ostacolo viene annullata. Fino a 4 passate su tutti gli ostacoli; se resta penetrazione
+   (corpo incastrato fra ostacoli in disaccordo) `unresolved` è vero e il corpo resta dov'è
+   (contato in `Stats().unresolvedPenetrations`).
+2. *Eulero semi-implicito:* `v += a · dt`, poi `x += v · dt`.
+3. *Movimento un asse alla volta, nell'ordine x, z, y*, ognuno come **sweep**: il corpo avanza finché
+   tocca l'ostacolo più vicino davanti a sé (uno la cui proiezione si sovrappone a quella del corpo di più
+   di `kContactSkin` sugli altri due assi) e si ferma lì. La velocità dell'asse bloccato diventa zero
+   (urto anelastico: niente rimbalzo né attrito), e un corpo bloccato mentre scende su y è `grounded`.
+   Con più ostacoli sulla traiettoria vince il più vicino su quell'asse, **qualunque sia l'ordine** in
+   lista.
+
+Poiché ogni movimento per asse è uno sweep contro tutti gli ostacoli, **un corpo non attraversa mai un
+box statico, qualunque sia la sua velocità** (provato con 600 m/s contro un muro di 10 cm e a
+10 000 m/s verso il pavimento). `grounded` significa «è stato bloccato mentre scendeva nell'ultimo passo»:
+un corpo fermo su una superficie **senza gravità** non è grounded perché niente lo preme, e uno che urta il
+soffitto non lo è. Il movimento in diagonale non è un'unica ricerca continua: i tre assi si muovono in
+sequenza, quindi contro un angolo il corpo scivola lungo la faccia colpita per ultima (e uno che sfiora
+uno spigolo convesso può finire da una parte o dall'altra a seconda dell'ordine fisso degli assi: x
+prima di z prima di y, fissato da un test).
+
+**Tolleranza di contatto.** `kContactSkin` = 10⁻⁴ unità. Due box più vicini di così, o sovrapposti di
+meno, sono «a contatto»: evita il tremolio dovuto al rumore degli `float` su un corpo in quiete. Un
+corpo fermo su una superficie sta quindi alla quota della superficie più la sua semiestensione **entro
+10⁻⁴**. Il test sul mondo della demo lo prova: dopo l'atterraggio ogni corpo resta immobile per 8
+secondi senza variare di più di 10⁻⁵ in nessun asse, senza oscillare né affondare.
+
+**Passo fisso (`FixedStepAccumulator`).** `PhysicsWorld::Advance(tempo del frame)` somma il tempo reale
+**così com'è** (mai ridotto né falsificato), concede un passo di `fixedStepSeconds` (1/60 s di
+default) finché l'accumulatore ne contiene uno, **al massimo `maxStepsPerFrame` per frame** (5 di
+default) e porta il resto frazionario al frame dopo. **Politica per l'eccesso:** i passi interi che non
+ci stanno vengono **scartati** (la simulazione resta indietro rispetto al tempo reale invece di
+inseguirlo in un frame sempre più lungo), la durata scartata è restituita in `AdvanceReport` e
+accumulata in `Stats()`, e il Game la scrive nel log come avviso. Nessun ciclo dipende dal tempo
+trascorso: al massimo `maxStepsPerFrame` iterazioni, qualunque sia l'ingresso (provato con 10⁹ s).
+Tempi negativi, non finiti o assurdi sono rifiutati senza cambiare nulla. Il numero di passi di una
+sequenza di frame non dipende da come il tempo è suddiviso (test con frazioni binarie esatte: uno, 64 e
+256 frame danno lo stesso stato bit per bit). Il rendering legge l'ultimo stato e non interpola tra i
+passi.
+
+**Ordine di un frame nel Game.** Eventi e input → logica (camera, rotazione del cubo) → `Advance` della
+fisica (0..N passi fissi, ognuno scrive le posizioni dei corpi nella scena) → matrici della camera →
+`BuildRenderItems` → disegno. Tutto sul thread principale.
+
+**La demo** (`Game/DemoWorld.h`: la tabella `kParts`, condivisa tra Game e test, così i test provano il
+mondo che vede il giocatore). Cinque corpi e quattro oggetti fissi; ogni 8 secondi i corpi tornano alla
+posizione iniziale e ricadono:
+
+| Parte | Collider | Dove parte | Dove si ferma (centro) |
+|---|---|---|---|
+| terreno | statico, faccia superiore a y = 0 (la superficie del piano visibile) | – | – |
+| cassa centrale | statico, 1,5 m di lato, faccia superiore a y = 1,5 | – | – |
+| piattaforma solida | statico, 1,8 × 0,3 × 1,8 m, a (−2,2; 0,15; 1,0) | – | – |
+| piattaforma fantasma | **nessuno** (stessa forma e dimensione, tinta rossastra) | – | – |
+| corpo sulla cassa | dinamico, cubo da 0,6 m | (0,2; 6; 0,1) | y = **1,8** (sopra la cassa) |
+| corpo sulla piattaforma solida | dinamico | (−2,2; 5; 1,0) | y = **0,6** (sopra la piattaforma) |
+| corpo sopra la piattaforma fantasma | dinamico | (2,2; 5; 1,0) | y = **0,3** (a terra, *dentro* la piattaforma) |
+| corpo a terra | dinamico | (0; 7; −2) | y = **0,3** |
+| corpo che scivola | dinamico, velocità (0; 0; 2) m/s | (−1,6; 0,3; −2,0) | z = **−0,2** (fermo contro la faccia vicina della piattaforma solida, che sta a z = 0,1) |
+
+Le quote sono quelle all'equilibrio, tutte entro la tolleranza di contatto (10⁻⁴); a 60 passi al
+secondo l'ultimo corpo arriva a riposo in meno di 2 secondi. **La piattaforma fantasma è la
+dimostrazione della differenza fra collisione e compenetrazione grafica:** è disegnata come quella solida,
+ma il corpo che le cade sopra la attraversa e finisce a terra, con 0,3 m del suo cubo dentro (e fuori) la
+piattaforma; il test `DemoShowsCollisionAgainstGraphicInterpenetration` lo misura con i box del mondo. Il
+cubo che gira e l'obelisco sono solo grafici (un cubo che ruota richiederebbe un box orientato). La camera
+non collide e WASD, mouse, Space e Ctrl funzionano come prima.
+
+**API.** `Aabb`, `ValidateAabb`, `Penetration`, `Overlaps`, `WorldAabb`; `BodyMotion`, `Depenetrate`,
+`StepBody`, `kContactSkin`; `FixedStepAccumulator`; `PhysicsSettings`, `DynamicBodyDesc`, `BodyState`,
+`AdvanceReport`, `PhysicsStats`; `PhysicsWorld::AddStaticCollider`, `AddDynamicBody`, `Remove`,
+`Contains`, `GetBody`, `SetVelocity`, `ApplyImpulse`, `Teleport`, `SetActive`, `Advance`, `Prune`,
+`StaticColliderCount`, `DynamicBodyCount`, `Stats`, `Settings`; per la demo `demo::kParts`, `SpawnPart`,
+`AttachPhysics`, `RestartBody`.
+
+**Limiti della 0.12.** Solo collider AABB (nessuna sfera, capsula o mesh); nessuna rotazione del collider
+(un collider ruotato si ingrandisce, vedi sopra); **i corpi dinamici non collidono fra loro** (si
+attraversano; un test lo documenta); i collider statici non spingono i corpi e non sono continui (uno che
+si sposta in un corpo lo penetra per un passo, poi il corpo viene spinto fuori); nessun attrito, rimbalzo,
+rotazione, forza continua (solo impulsi), trigger, filtro per livello o raycast; la collisione è continua
+solo come sweep per asse contro i box statici, non per un movimento diagonale generale, e le collisioni
+simultanee si risolvono asse per asse (il più vicino vince, ma contro un angolo l'esito dipende
+dall'ordine fisso x, z, y); un corpo che parte incastrato fra ostacoli in disaccordo (più di 4 passate) resta
+dov'è ed è contato come irrisolto; un corpo senza gravità fermo su una superficie non è `grounded`; il
+rendering non interpola tra i passi fissi (con VSync e schermi che non sono multipli di 60 Hz il moto può
+mostrare un lieve scatto); i corpi sono radici (nessuna gerarchia di corpi); nessun thread (tutto sul
+thread principale); `float` a precisione singola: lontano dall'origine (migliaia di unità) la tolleranza di
+contatto fisso 10⁻⁴ si avvicina alla risoluzione dei numeri.
+
 ## Scena e controlli
 
 Dalla 0.11 la scena è costruita con le entità (vedi «Scena ed entità (0.11)»): ogni oggetto sotto
-è un'entità di `Scene`, e la lista di rendering viene generata dalla scena a ogni frame.
+è un'entità di `Scene`, e la lista di rendering viene generata dalla scena a ogni frame. Dalla 0.12 la
+cassa centrale, il terreno e una piattaforma sono anche **collider statici**, cinque cubi azzurri sono
+**corpi dinamici** che cadono e scivolano ogni 8 secondi (vedi «Collisione e fisica (0.12)») e una
+seconda piattaforma, rossastra, è graficamente identica alla prima ma **senza collider**; il cubo che gira
+e l'obelisco restano solo grafici.
 La scena contiene un piano indexed 100×100 unità con la texture di pavimentazione
 `hollow_ground.png`, due cubi che condividono la stessa mesh e la texture della cassa
 (`hollow_crate.png`) — centrale a (0, 0.75, 0) e animato a (-3, 0.75, 3) — e, dalla 0.10, un
@@ -764,7 +927,7 @@ animato ruota (il Game cambia solo la rotazione della sua entità); ogni entità
 trasformazione propria e il piano resta statico. Se un file texture manca o è corrotto, l'oggetto appare a scacchi magenta/nero
 e l'errore compare una volta nel log; se manca o è corrotto il file dell'obelisco, al suo posto
 appare un box a scacchi magenta/nero (sempre con l'errore nel log). Non sono ancora presenti
-fisica, NPC, veicoli, multiplayer, inventario, streaming o terreno procedurale.
+NPC, veicoli, multiplayer, inventario, streaming o terreno procedurale, e la camera non collide.
 
 Riferimenti ufficiali dell'integrazione:
 [handle nativo SDL](https://wiki.libsdl.org/SDL3/SDL_GetWindowProperties),
@@ -857,7 +1020,7 @@ Per VS 2022 sostituisci `vs2026` con `vs2022`. Puoi anche usare Esplora file.
 
 Comportamento atteso:
 
-- Finestra ridimensionabile **Hollow Engine 0.11**, inizialmente 1280×720, con fondo
+- Finestra ridimensionabile **Hollow Engine 0.12**, inizialmente 1280×720, con fondo
   verde scuro, piano, due cubi texturizzati e un obelisco di pietra con la punta calda, tutti
   illuminati (facce rivolte al sole più chiare, facce in ombra più scure, un riflesso sul cubo
   centrale); la Camera si controlla con tastiera e mouse.
@@ -885,8 +1048,8 @@ Con VS 2022 apri la soluzione generata in `build/vs2022`, normalmente
 ## Verifica
 
 I test richiedono un desktop Windows e una GPU compatibile (le suite solo CPU, `Hollow.AssetTests`,
-`Hollow.GeometryTests`, `Hollow.ImageContainerTests`, `Hollow.LightingMathTests`, `Hollow.MeshTests` e
-`Hollow.SceneTests`, non ne hanno bisogno); creano brevemente vere finestre SDL e device DirectX 11:
+`Hollow.GeometryTests`, `Hollow.ImageContainerTests`, `Hollow.LightingMathTests`, `Hollow.MeshTests`,
+`Hollow.SceneTests` e `Hollow.PhysicsTests`, non ne hanno bisogno); creano brevemente vere finestre SDL e device DirectX 11:
 
 ```powershell
 ctest --preset vs2026-debug
@@ -1053,6 +1216,32 @@ Dalla 0.11 esistono altre due suite:
   e un modello a due parti posizionato dalla scena che si disegna identico ai suoi `RenderItem`, con
   illuminazione e prospettiva. I quadrati hanno colore pieno e nessuna texture, quindi nessun pixel sta
   su un bordo di texel (la lezione della 0.10).
+
+Dalla 0.12 esiste un'altra suite:
+
+- `Hollow.PhysicsTests` (solo CPU, 63 test): `Aabb` (validazione di ogni asse e dei limiti inclusi, sovrapposizione
+  stretta con tutti i contatti su faccia, spigolo e angolo che *non* si sovrappongono, `WorldAabb` con
+  traslazione, scala, quarti di giro e un test su 300 matrici casuali che ogni spigolo trasformato sta dentro
+  il box e che il box è aderente, l'ingrandimento di un collider ruotato); il solver (caduta libera contro
+  la formula di Eulero semi-implicito, atterraggio e quiete per 1000 passi senza tremolio, appoggio su un
+  ostacolo, muro che ferma solo l'asse bloccato, uscita da un bordo, **nessun attraversamento** di un muro
+  di 10 cm a 600 m/s e del pavimento a 10 000 m/s, angolo interno, l'ostacolo più vicino vince in qualsiasi ordine
+  della lista, contatto a filo che non blocca lo scivolamento, depenetrazione lungo l'asse minimo con
+  spareggio y, x, z, velocità verso l'ostacolo rimossa e quella opposta conservata, una seconda passata
+  necessaria con l'ordine sfavorevole, corpo incastrato segnalato, `grounded` solo se bloccato scendendo,
+  ordine x, z, y, gravità su ogni asse, determinismo bit per bit); `FixedStepAccumulator` (passi interi e
+  resto frazionario, ingressi non validi senza modificare lo stato, scarto dell'eccesso con conservazione
+  del tempo, nessun ciclo più lungo del limite, risultato indipendente da come il tempo è suddiviso);
+  `PhysicsWorld` (registrazione e validazione di ogni componente su ogni asse e ai limiti, un componente per
+  entità, corpo che cade e si ferma con la scena che mostra esattamente la sua posizione, su un ostacolo,
+  contro un muro, impulsi e scala della gravità, gravità configurabile, posizione posseduta dalla fisica
+  mentre rotazione e scala restano della scena, collider che seguono le entità e la loro scala, flag di
+  attivazione propri e della scena, distruzione di entità con componenti fisici e slot riusati subito
+  dopo, rimozione di un solo componente, tempo del frame con limite di passi e scarto riportato, due
+  esecuzioni identiche bit per bit, simulazione indipendente dalla suddivisione dei frame, corpi spenti se
+  reparentati o fuori intervallo, corpi incastrati contati); e il mondo della demo (forma, quote di
+  riposo documentate nel README entro la tolleranza di contatto e stabili per 8 secondi, differenza fra
+  collisione e compenetrazione grafica misurata sui box, riavvio che ripete la stessa caduta).
 
 Per salvare una cattura reale del render target del test, in formato PPM 800×600:
 
@@ -1389,6 +1578,98 @@ gioco da solo con exit code 0. Nessuna riga `[WARN]` o `[ERROR]` nel log e nessu
 **Non verificato.** Sanitizer (nessuna toolchain Linux né ASan/UBSan in questa sessione; i test usano
 però la heap di debug di Windows in Debug); il preset VS 2022; altre GPU e driver; l'uso di `SetParent`
 con scene molto grandi (il limite di 1 048 576 entità è provato, le prestazioni a quella scala no).
+
+## Verifica della 0.12
+
+Tutta la verifica della 0.12 è stata eseguita **su questo PC** (Windows 11, MSVC 19.51 di Visual Studio
+2026, CMake 4.4.4, SDK 10.0.26100.0, GTX 1080 Ti); i dettagli e le catture stanno in
+[PC_CHECK.md](PC_CHECK.md). Sul commit di lavoro `d6ef7a8` (albero `e5abca82e9c605cce9d88adec4121311761f9e98`),
+da una cartella di build cancellata e ricreata:
+
+| Passo | Risultato |
+|---|---|
+| Configurazione, build Debug, build Release | riuscite, nessuna riga di warning o errore nei log (shader compilati da FXC) |
+| `ctest` Debug / Release | 15/15 e 15/15 (le 14 suite della 0.11 più `Hollow.PhysicsTests`) |
+| `HollowGame.exe` Debug (debug layer) e Release | avviato su desktop, catturato, chiuso, exit code 0, nessuna riga `[WARN]`/`[ERROR]` |
+| Controllo interattivo (`Tools/interact-game.ps1`) | 31 controlli su 31 in Debug e 31 su 31 in Release |
+| AddressSanitizer (`/fsanitize=address`), 7 suite solo CPU, Debug | tutte pulite, exit code 0 |
+| Demo di fisica sulla finestra reale | riavvio dei corpi e ricaduta osservati fotogramma per fotogramma, in Debug e in Release |
+
+**Controllo per mutazione della fisica.** Nei quattro sorgenti di `Engine/Physics` sono stati iniettati
+**112 difetti**, uno alla volta (limiti al contorno di ogni validazione, assi scambiati, ordine di
+risoluzione e di movimento, soglia di contatto, segno degli spostamenti, formula dello spazio libero, passate di
+depenetrazione, `grounded`, accumulatore e scarto dell'eccesso, ogni componente di gravità, impulso e
+velocità, registro dei componenti, riuso degli slot, flag di attivazione, scrittura della posizione nella
+scena...), con la ricompilazione e l'esecuzione di `Hollow.PhysicsTests` a ogni difetto. Il primo giro ne ha
+rilevati 102 e ha lasciato **10 sopravvissuti**: 8 erano lacune reali dei test (il flag `grounded` che non
+veniva azzerato a ogni passo; uno spazio libero negativo entro la tolleranza che sposterebbe il corpo; un
+arrivo esattamente a filo che bloccherebbe il corpo un passo prima; un urto contro il soffitto che
+conterebbe come terreno; lo scarto dell'eccesso che includeva la frazione di passo o la perdeva; la scala
+della gravità ignorata sugli assi x e z) e sono stati coperti con test nuovi (e quello sul soffitto reso più
+severo); 1 era un controllo ridondante in `AddDynamicBody` (la finitezza della massa è già implicita nei
+due confronti successivi) ed è stato **rimosso**; 1 è un'**equivalenza** (`if (displacement == 0.0f) continue;`
+in `StepBody` è solo una scorciatoia: un movimento nullo non può essere bloccato, quindi saltarlo o no dà gli
+stessi risultati; ora lo dice un commento). Rieseguiti solo i nove sopravvissuti ancora applicabili (il decimo, il controllo
+ridondante, non esiste più; i test nuovi si sono solo aggiunti), gli otto non equivalenti sono rilevati: **tutti i difetti non equivalenti
+sono stati rilevati**.
+
+**Controllo interattivo reale.** Come per la 0.11, `Tools/interact-game.ps1` invia tastiera e mouse veri
+con `SendInput` (controllando prima di ogni invio che la finestra del gioco sia in primo piano), cattura
+la finestra con `PrintWindow` e misura la frazione di pixel cambiati. Dalla 0.12 lo script comincia
+**voltando le spalle alla demo** con mezzo giro del mouse, perché i corpi che ricadono ogni 8 secondi
+cambierebbero l'immagine da soli e falserebbero i confronti: tutti i controlli successivi guardano il
+terreno e l'orizzonte, dove con la camera ferma l'immagine è **identica** (0,0 % di pixel cambiati).
+Esito identico in Debug e in Release (valori della Release): W sposta la camera (9,1 % dei pixel cambia) e S la
+riporta vicino al punto di partenza (0,5 %), D e A (8,7 % / 0,5 %), Space e Ctrl (15,8 % / 0,5 %), il mouse
+a destra e a sinistra (14,3 % / 0,5 %); il pitch si ferma al limite (0,0 % di variazione con altri 1500 punti di
+mouse) e si può riabbassare; il ridimensionamento a 900×620, 1500×900 e a 1296×759 continua a disegnare;
+minimizzazione e ripristino lasciano il gioco vivo e visibile; con W tenuto premuto un'altra finestra
+prende il focus e la camera si ferma (0,0 %), al ritorno del focus non si muove né salta (0,0 %) e la
+tastiera riprende; Escape chiude il gioco da solo con exit code 0. Nessuna riga `[WARN]` o `[ERROR]` nel log e
+nessuna riga `OutputDebugString` dal processo. **Nota onesta:** la prima esecuzione dello script sulla
+0.12 dava 3 controlli falliti per configurazione, tutti dovuti allo script stesso (confrontava immagini
+che includevano i corpi in caduta) e non al gioco; lo script è stato corretto come descritto sopra e poi
+rieseguito per intero. Le soglie dei controlli «tornato al punto di partenza» sono relative (meno del
+75 % della differenza dell'immagine spostata e meno del 15 %), perché un tasto tenuto «per 0,5 s» è
+temporizzato dal sistema operativo e il tasto opposto atterra a pochi centimetri dalla partenza, non
+esattamente sopra. I controlli della 0.11 (29 su 29) furono ottenuti con la versione precedente dello
+script, che sta nel commit della 0.11.
+
+**La demo di fisica sulla finestra reale.** Una sequenza di catture della finestra con `PrintWindow`
+ogni 0,2 s attorno al riavvio (a circa 8,7 s dall'avvio) mostra, in percentuale di pixel cambiati rispetto
+al fotogramma precedente: 0,4–0,5 % (solo il cubo che gira), **7,3 %** (i corpi tornano in alto), quattro
+fotogrammi da circa il 4 % (i corpi cadono), poi di nuovo 0,3–0,6 % (a riposo); sia in Debug sia in
+Release. I fotogrammi mostrano i corpi in aria e poi fermi: sulla cassa, sulla piattaforma solida, a terra,
+quello che è scivolato fino alla faccia della piattaforma e, **dentro la piattaforma fantasma**, quello che
+l'ha attraversata.
+
+![Demo 0.12: i corpi ricadono dopo il riavvio (finestra reale, GTX 1080 Ti)](Docs/HollowEngine-0.12-pc-falling.png)
+
+![Demo 0.12: i corpi a riposo (finestra reale, GTX 1080 Ti)](Docs/HollowEngine-0.12-pc-settled.png)
+
+**AddressSanitizer sulle suite solo CPU.** Le sette suite che non hanno bisogno di GPU (`Hollow.AssetTests`,
+`GeometryTests`, `ImageContainerTests`, `LightingMathTests`, `MeshTests`, `SceneTests` e `PhysicsTests`) sono state compilate
+con l'AddressSanitizer di MSVC (`/fsanitize=address`, configurazione Debug, in una cartella di build separata
+con `CMAKE_CXX_FLAGS_DEBUG` senza `/RTC1`, che è incompatibile) e sono passate tutte con exit code 0, senza
+nessuna segnalazione (26, 5, 16, 23, 64, 44 e 63 test). Che il sanitizer fosse davvero attivo lo prova il fatto
+che gli eseguibili dipendono da `clang_rt.asan_dynamic-x86_64.dll` e senza quella libreria nel `PATH`
+non partono. Non è stato eseguito UBSan (MSVC non ne ha uno), né ASan sulle suite con GPU e finestra o sul gioco.
+
+**Debug layer: una prova vera.** Le righe `OutputDebugString` nulle dei log di gioco sono un'osservazione,
+quindi è stato provato che il canale mostrerebbe un errore reale: un programma di prova usa e getta
+(non nel repository) ha creato un device Direct3D 11 con il debug layer e ha fatto **una sola chiamata
+non valida** (`CreateBuffer` con `ByteWidth = 0`); lo stesso ascoltatore dei controlli ha ricevuto
+`D3D11 ERROR: ID3D11Device::CreateBuffer: The Dimensions are invalid. ByteWidth cannot be 0. [ STATE_CREATION
+ERROR #66: CREATEBUFFER_INVALIDDIMENSIONS]` e un secondo errore (#69). Il silenzio durante le esecuzioni di
+HollowGame in Debug significa quindi che il debug layer non ha trovato nulla da segnalare.
+
+**Ricostruzione da zero a hash esatto delle milestone precedenti.** Per chiudere il punto lasciato aperto dalla nota di passaggio (la 0.08, la 0.09 e la 0.10 erano state provate su un commit di lavoro diverso da quello finale), **i commit finali delle quattro milestone precedenti sono stati ricostruiti da zero e provati allo stesso modo sul loro hash esatto**, uno dopo l'altro nel clone di verifica (configurazione, build Debug e Release, `ctest` Debug e Release): tutti e quattro riusciti, senza una riga di warning o errore. Gli hash e i tempi sono in [PC_CHECK.md](PC_CHECK.md#verifica-reale-della-012-su-questo-pc). Il commit finale della 0.12 non può contenere l'esito della propria ricostruzione: il suo codice è quello di `d6ef7a8` e cambiano soltanto i documenti, lo script, le catture e un commento in `PhysicsWorld.h`.
+
+**Non verificato.** UBSan, e ASan sulle suite che usano GPU e finestra e sul gioco (nessuna toolchain Linux in questa
+sessione); il preset VS 2022; altre GPU, driver e macchine; il percorso di scarto dell'eccesso e il limite
+di passi **nel gioco in esecuzione** (sono provati dai test automatici, ma nessun frame lungo è stato
+provocato sul desktop); esecuzioni molto lunghe (ore); il comportamento a frequenze di aggiornamento
+molto diverse da quella di questo schermo (circa 240 aggiornamenti al secondo).
 
 ## Limiti e risoluzione problemi
 

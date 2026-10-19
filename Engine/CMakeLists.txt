@@ -69,7 +69,8 @@ set_target_properties(HollowShaders PROPERTIES FOLDER Engine)
 
 # HollowCore: everything that needs neither Direct3D, SDL nor any other Windows API - result types,
 # asset paths/cache/mip generation, the OBJ/MTL parsers and model loader, lighting math and
-# constant-buffer layouts, render-facing data types, the camera and the scene/entity system. It is built (and its tests run) without a
+# constant-buffer layouts, render-facing data types, the camera, the scene/entity system and the collision/physics
+# solver. It is built (and its tests run) without a
 # GPU or a window.
 add_library(HollowCore STATIC
     Assets/AssetCache.h
@@ -100,6 +101,14 @@ add_library(HollowCore STATIC
     Core/Result.cpp
     Core/Result.h
     Core/Version.h
+    Physics/Aabb.cpp
+    Physics/Aabb.h
+    Physics/BodySolver.cpp
+    Physics/BodySolver.h
+    Physics/FixedStep.cpp
+    Physics/FixedStep.h
+    Physics/PhysicsWorld.cpp
+    Physics/PhysicsWorld.h
     Renderer/ColoredVertex.h
     Renderer/FrameMatrices.h
     Renderer/Lighting.h

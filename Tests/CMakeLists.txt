@@ -122,3 +122,8 @@ hollow_add_test(HollowSceneRenderTests
     NAME Hollow.SceneRenderTests TIMEOUT 120 SERIAL
     SOURCES SceneRenderTests.cpp GpuTestSupport.h RendererTestAccess.h TestSupport.h
     LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowPhysicsTests
+    NAME Hollow.PhysicsTests TIMEOUT 120
+    SOURCES PhysicsTests.cpp TestSupport.h
+    LIBRARIES Hollow::Core)

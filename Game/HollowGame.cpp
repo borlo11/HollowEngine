@@ -37,7 +37,7 @@ EntityId Spawn(Scene& scene, MeshHandle mesh, MaterialHandle material, DirectX::
 } // namespace
 
 HollowGame::HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input, AssetManager& assets)
-    : logger_(logger), renderer_(renderer), input_(input), scene_(16) {
+    : logger_(logger), renderer_(renderer), input_(input), scene_(32), physics_(scene_) {
     auto groundVertices = renderer_.CreateVertexBuffer(GroundVertices);
     auto groundIndices = renderer_.CreateIndexBuffer(GroundIndices);
     const MeshHandle groundMesh = renderer_.CreateMesh(std::move(groundVertices), std::move(groundIndices));
@@ -65,12 +65,33 @@ HollowGame::HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input, As
         crateTexture, TextureSampling{}, SpecularParams{0.7f, 64.0f});
     const MaterialHandle dullCrate = renderer_.CreateMaterial({1.0f, 1.0f, 1.0f, 1.0f},
         crateTexture, TextureSampling{}, SpecularParams{0.12f, 8.0f});
+    // The ghost platform has the same shape as the solid one but a reddish tint, and the falling
+    // bodies are bluish, so that the three kinds of object can be told apart on screen.
+    const MaterialHandle ghostCrate = renderer_.CreateMaterial({1.0f, 0.62f, 0.62f, 1.0f},
+        crateTexture, TextureSampling{}, SpecularParams{0.12f, 8.0f});
+    const MaterialHandle bodyCrate = renderer_.CreateMaterial({0.65f, 0.82f, 1.0f, 1.0f},
+        crateTexture, TextureSampling{}, SpecularParams{0.45f, 40.0f});
 
     // The world: the meshes and materials above are shared handles, every entity keeps its own
-    // transform. The model's origin is the centre of its base, so it stands on the ground at y = 0;
+    // transform. The layout of everything that takes part in physics (ground, crate, platforms,
+    // falling and sliding bodies) is the table demo::kParts, which the physics tests also use; each
+    // entry becomes one entity with the collider or body it asks for. The ghost platform has none.
+    // The model's origin is the centre of its base, so it stands on the ground at y = 0;
     // CreateModel makes one entity per model part under a common root that places the whole model.
-    Spawn(scene_, groundMesh, groundMaterial, {0.0f, 0.0f, 0.0f});
-    Spawn(scene_, cubeMesh, polishedCrate, {0.0f, 0.75f, 0.0f});
+    // The spinning cube and the obelisk are visual only (no collider).
+    for (std::size_t i = 0; i < demo::kParts.size(); ++i) {
+        const demo::Part& part = demo::kParts[i];
+        MeshHandle mesh = cubeMesh;
+        MaterialHandle material;
+        switch (part.visual) {
+        case demo::Visual::Ground: mesh = groundMesh; material = groundMaterial; break;
+        case demo::Visual::Crate: material = polishedCrate; break;
+        case demo::Visual::SolidPlatform: material = dullCrate; break;
+        case demo::Visual::GhostPlatform: material = ghostCrate; break;
+        case demo::Visual::Body: material = bodyCrate; break;
+        }
+        demoEntities_[i] = demo::SpawnPart(scene_, physics_, part, std::move(mesh), std::move(material)).Value();
+    }
     spinningCube_ = Spawn(scene_, cubeMesh, dullCrate, SpinningCubePosition);
     Transform obeliskPlacement;
     obeliskPlacement.position = {3.0f, 0.0f, 5.0f};
@@ -110,6 +131,38 @@ void HollowGame::ReportSceneError(const Result<void>& result) {
     }
 }
 
+void HollowGame::RestartDemoBodies() {
+    for (std::size_t i = 0; i < demo::kParts.size(); ++i) {
+        if (demo::kParts[i].role == demo::Role::Dynamic) {
+            const auto restarted = demo::RestartBody(physics_, demoEntities_[i], demo::kParts[i]);
+            if (!restarted && !physicsErrorReported_) {
+                physicsErrorReported_ = true;
+                logger_.Error("Could not restart a demo body: " + restarted.GetError().Describe());
+            }
+        }
+    }
+}
+
+void HollowGame::AdvancePhysics(double deltaSeconds) {
+    // The real frame time goes in unchanged: the physics system turns it into whole fixed steps and
+    // reports the time it had to drop after a stall (it never loops longer than its step limit).
+    const auto advanced = physics_.Advance(deltaSeconds);
+    if (!advanced) {
+        if (!physicsErrorReported_) {
+            physicsErrorReported_ = true;
+            logger_.Error("Physics update rejected: " + advanced.GetError().Describe());
+        }
+        return;
+    }
+    discardedSinceLog_ += advanced.Value().discardedSeconds;
+
+    restartTimer_ += deltaSeconds;
+    if (restartTimer_ >= demo::kRestartSeconds) {
+        restartTimer_ = std::fmod(restartTimer_, demo::kRestartSeconds);
+        RestartDemoBodies();
+    }
+}
+
 FrameView HollowGame::PrepareFrame() {
     return FrameView{scene_.BuildRenderItems(), &frame_, &lighting_};
 }
@@ -130,6 +183,10 @@ void HollowGame::Update(double deltaSeconds) {
     spin.position = SpinningCubePosition;
     spin.rotation = RotationAroundY(static_cast<float>(rotationRadians_));
     ReportSceneError(scene_.SetTransform(spinningCube_, spin));
+    // Order of a frame: input and game logic above, then physics (0..N fixed steps that write the
+    // positions of the dynamic bodies into the scene), then the camera matrices; PrepareFrame builds the
+    // render list from the scene afterwards.
+    AdvancePhysics(deltaSeconds);
     UpdateFrame();
 
     sampleSeconds_ += deltaSeconds;
@@ -140,6 +197,13 @@ void HollowGame::Update(double deltaSeconds) {
                 << "Game update: " << static_cast<double>(sampleFrames_) / sampleSeconds_
                 << " updates/s, delta time " << deltaSeconds * 1000.0 << " ms";
         logger_.Info(message.str());
+        if (discardedSinceLog_ > 0.0) {
+            std::ostringstream dropped;
+            dropped << std::fixed << std::setprecision(3) << "Physics could not keep up: " << discardedSinceLog_
+                    << " s of simulated time were dropped in the last second (steps are capped per frame).";
+            logger_.Warning(dropped.str());
+            discardedSinceLog_ = 0.0;
+        }
         sampleSeconds_ = 0.0;
         sampleFrames_ = 0;
     }
