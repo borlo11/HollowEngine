@@ -1,6 +1,146 @@
-# Hollow Engine 0.12
+# Hollow Engine & Ash Valley
 
-Engine minimale in C++20 per Windows x64, con Game separato. La **0.12** aggiunge le fondamenta della
+**Ash Valley** è un prototipo giocabile ambientato in una cittadina contemporanea della West
+Virginia, realizzato con **Hollow Engine**, C++20, SDL3 e Direct3D 11.
+
+Versioni correnti: **Ash Valley 1.02-dev / Hollow Engine 1.01**. La verifica tecnica del
+23 ottobre 2026 supera **49/49 suite Debug e Release**, con avvii reali, profilazione GPU
+corretta e cinque OBJ ripuliti. Il ciclo candidato 1.04 **non promuove le versioni**.
+[Report e misure](Docs/GPU_VISUAL_QA_1.04/REPORT.md),
+[confronti GPU 1080p](Docs/GPU_VISUAL_QA_1.04/comparisons/index.html). [Versione](VERSIONE.md),
+[stato reale](STATO_PROGETTO.md), [changelog](CHANGELOG.md), [milestone 1.02](Docs/VISUAL_MILESTONE_1.02.md).
+
+## Avvio e controlli
+
+Aprire `Gioca-Ash-Valley.cmd` nella cartella superiore, oppure
+`build/vs2026/bin/Release/AshValley.exe`. WASD/mouse per muoversi e guardare, Space per saltare,
+E per interagire, F5/F9 per salvare/caricare, F6 per luce diurna/golden hour, F7 per qualità.
+Il [manuale](ASH_VALLEY_1.0_MANUAL.md) descrive progressione e salvataggi versione 1.
+`HollowGame.exe` conserva la demo tecnica separata.
+
+## Ambiente e rendering già disponibili
+
+L'area giocabile resta **120×156 metri**, con 27 edifici del piano urbano, cinque strade,
+Riverbend/Cedar Lane e tre ponti complessivi. Terreno a patch, rive e boschi distanti estendono
+il paesaggio visivo senza ampliare la fisica. Le case e le attività hanno profili architettonici,
+portici, finestre profonde e dettagli modulari; gli interni restano da arredare.
+
+Il renderer include normal mapping, alpha-cutout a due facce con ombre, luce emisferica,
+cielo/foschia, acqua animata con riflesso del cielo approssimato, frustum culling e instancing.
+Gli alberi hanno cinque specie e tre LOD. Low/Medium/High configurano distanze, densità e ombre;
+FXAA è attivo nel gioco. **La golden hour già approvata rimane invariata nel ciclo 1.02.**
+
+I materiali usano albedo sRGB e normal map lineari; non è un PBR completo. API estesa compatibile:
+
+```cpp
+renderer.CreateMaterial(baseColor, albedo, sampling, specular, normalMap, 0.5f, surfaceSettings);
+```
+
+`SurfaceSettings` configura cutout, due facce, velocità UV e riflesso del cielo per l'acqua.
+Layout CPU/HLSL correnti: `MaterialConstants` b1 **64 byte**, `FrameConstants` b2 **416 byte**,
+post-process b0 **32 byte**. I percorsi opt-in conservano i materiali preesistenti.
+Sorgenti Blender, modelli reali e generatori originali: [Assets/README.md](Assets/README.md).
+
+## Intervento 1.02 integrato
+
+Cinque corpi laterali delle case con clapboard e tre coperture, otto segnali, cinque recinzioni,
+sei riparazioni stradali e sette piazzole in ghiaia articolano gli spazi esistenti. Tre vetrine
+originali e 35 ciuffi d'erba ai piedi delle recinzioni completano il passaggio. La mappa su Main
+Street deriva dal piano reale: E dal fronte entro 2,8 m fornisce indicazioni per 12 secondi.
+I volumi laterali sono chiusi e collidono; le 27 sedi e i percorsi originali restano quelli del piano.
+
+I nuovi sistemi sono `NeighborhoodGeometry`, `StreetDetailGeometry`, `TownDetailPlan` e
+`TownDetailScenery`. Tre suite CPU, cinque casi ciascuna, portano a **46 suite registrate**.
+Passano nelle due configurazioni, insieme a una nuova regressione delle tavole e al caso runtime
+per la mappa. Golden hour, terreno e chiome/LOD approvati restano invariati.
+
+## Verifica e prestazioni
+
+<!-- RELEASE_102_VALIDATED_2026_10_22 -->
+**Build Debug/Release senza warning; 46/46 suite CTest in entrambe**, **60,42 / 13,39 s**.
+Ash Valley Debug/Release e HollowGame Release completano 120 frame ciascuno, codice 0.
+Tredici catture GPU 1080p sono state ispezionate e corrette. L'audit Debug registra zero
+warning/errori D3D11 in 14 controlli con layer disponibile; il benchmark Release ha layer indisponibile.
+
+Benchmark finale a 1920×1080 High su GTX 1080 Ti / Ryzen 7 9800X3D, media CPU/GPU in ms:
+Main Street **1,659 / 1,578**, sopraelevata **1,696 / 1,653**, fiume **1,534 / 1,436**.
+Rispetto alla baseline, massimo aumento medio High **+0,273 CPU / +0,237 GPU ms** nella vista elevata;
+il p95 GPU di quella vista cresce di 0,934 ms. Le nove combinazioni vista/qualità misurate restano
+sotto 16,67 ms al p95, senza garantire l'intero mondo. Dettagli, contatori e limiti:
+[report finale](Docs/VISUAL_MILESTONE_1.02.md).
+
+Prove conservate in [Docs/VisualMilestone1.02/](Docs/VisualMilestone1.02/), incluse
+[Main Street](Docs/VisualMilestone1.02/main-street-golden.png),
+[case](Docs/VisualMilestone1.02/residential-side-wing-golden.png),
+[fiume](Docs/VisualMilestone1.02/river-road-golden.png), [mappa](Docs/VisualMilestone1.02/town-map-golden.png).
+Le catture e i risultati 36/43 suite restano registri precedenti, non prove della 1.02.
+
+Mancano ancora interni arredati, NPC, traffico, HUD interno, audio e puzzle narrativi. Il terreno
+fisico resta a box. Gli interventi della 1.02 e il confronto finale sono distinti dalle
+funzionalità pianificate nel [milestone 1.02](Docs/VISUAL_MILESTONE_1.02.md).
+
+## Documentazione storica
+
+Le note seguenti descrivono revisioni precedenti; marker di versione, layout e funzioni mancanti
+vanno letti nel loro contesto storico. Il riepilogo sopra e `STATO_PROGETTO.md` prevalgono.
+
+## Registro storico: primo passaggio visivo del 22 ottobre 2026
+
+Il successivo passaggio visivo segue la West Virginia contemporanea: terreno, bosco con foglie,
+materiali originali, edifici rurali, cielo e nebbia. Un pannello creato in Blender è importato nel
+runtime. Vedi [direzione artistica e limiti attuali](ART_DIRECTION.md). Le note del primo prototipo
+qui sotto descrivono la base funzionale, prima di questo passaggio di ambiente.
+
+**Verifica di quel passaggio: 32/32 suite passate sia in Debug sia in Release, build senza warning.**
+I test del runtime controllano anche gli ingressi degli edifici, i salvataggi nel ruscello e la
+presenza delle mesh Blender nella lista realmente disegnata.
+
+![Ambiente aggiornato nel renderer D3D11](Docs/AshValley-west-virginia-outpost.png)
+
+### Registro storico: prima base giocabile
+
+**Ash Valley è un prototipo giocabile con geometrie provvisorie**, con runtime distinto dalla demo
+`HollowGame`. Ora si può percorrere la valle in prima persona, camminare con collisioni, saltare,
+completare in ordine cinque interazioni e salvare/caricare davvero con F5/F9. Le cinque località
+sono rappresentazioni schematiche: edifici, segnalatori e progressione non costituiscono ancora
+ambienti finiti o puzzle narrativi. Audio, interfaccia inventario, dialoghi e contenuti definitivi
+restano da sviluppare.
+
+Il marker storico `1.00` del motore è conservato: non certifica il completamento della v1 del gioco
+né di ogni milestone elencata nel vecchio changelog. Per lo stato reale fanno riferimento
+[STATO_PROGETTO.md](STATO_PROGETTO.md) e il [manuale aggiornato](ASH_VALLEY_1.0_MANUAL.md).
+
+Avvio rapido: `build/vs2026/bin/Release/AshValley.exe`, oppure `Gioca-Ash-Valley.cmd` nella cartella
+superiore. WASD muove, mouse orienta, Space salta, E interagisce con i segnalatori color ambra;
+la barra del titolo mostra tappa, distanza, progressione e risultato di salvataggio/caricamento.
+
+Verifica finale di questo incremento: compilazioni Debug e Release riuscite senza warning;
+**27/27 suite CTest passano in entrambe**. Il test runtime percorre tutte le tappe senza teleport,
+completa la progressione, ripristina corpo/camera/inventario da disco e renderizza la scena D3D11.
+
+![Prototipo giocabile, fotogramma del renderer D3D11](Docs/AshValley-playable-blockout.png)
+
+## Registro storico delle implementazioni
+
+Engine minimale in C++20 per Windows x64, con Game separato. Le versioni 0.18–0.50 consolidano caching/query di scena, submission renderer, filtri e sensori fisici, dati CPU di animazione, eventi contatto, controller cinematico, profiling leggero, parsing validato della configurazione runtime e l'integrazione finale documentata. Le API restano deterministiche e basate su Result.
+
+## Changelog 0.18–1.00
+
+- 0.18: caching delle trasformazioni gerarchiche e invalidazione propagata.
+- 0.19: query scena per layer, nome, tag e attività.
+- 0.20–0.25: render queue CPU, ordinamento stabile e statistiche di batching.
+- 0.26–0.28: skeleton, clip, validazione e valutazione CPU delle pose.
+- 0.29–0.33: estensioni renderer e strumenti di submission compatibili con il percorso D3D11 esistente.
+- 0.34–0.40: filtri collisione, sensori, eventi contatto e controller cinematico.
+- 0.41–0.47: configurazione runtime versionabile e profiling leggero.
+- 0.48–0.49: integrazione e documentazione dell'esempio end-to-end.
+- 0.50: fissazione della baseline runtime, post-processing reale e campagna Debug iniziale.
+- 0.51–0.58: pipeline asset OBJ/MTL, texture RGBA8, fallback, cache, diagnostica e fondamenta hot-reload.
+- 0.59–0.66: rendering stilizzato, ombre, post-process configurabile, instancing e sistemi mondo estendibili.
+- 0.67–0.84: runtime di gioco separato, scena Ash Valley, fisica, obiettivi e strumenti di esplorazione.
+- 0.85–0.92: configurazione runtime, profiling, manifest, strumenti di sviluppo e salvataggi CPU.
+- 0.93–1.00: stabilizzazione, allineamento architetturale, versione pubblica 1.00 e verifica finale.
+- 0.51+: RenderQueue mesh/material batching e percorso D3D11 instanced reale con dynamic instance buffer, instanced input layout/shader e DrawIndexedInstanced; fallback mantenuto per batch unitari e geometrie non indicizzate. La **0.12** aggiunge le fondamenta della
 **collisione e della fisica**: collider box allineati agli assi (AABB) con sovrapposizione stretta e box
 mondiale di un collider trasformato, corpi rigidi con massa, velocità e gravità configurabile, un solver
 deterministico asse per asse con sweep (nessun attraversamento dei collider statici, depenetrazione,
@@ -82,17 +222,19 @@ ridistribuiti). Nessuna libreria di immagini di terze parti (stb, libpng, …) �
 **DirectXMath**, disponibile come header nel Windows SDK, calcola le matrici nel
 Game. Non aggiunge DLL o librerie scaricate.
 
-**FXC**, incluso nel Windows SDK, compila i due shader HLSL (vertex e pixel, con
-illuminazione) durante la build. Il
+**FXC**, incluso nel Windows SDK, compila gli shader HLSL di colore, instancing, ombre,
+cielo e post-process durante la build. Il
 bytecode è incorporato nella libreria Engine; l'eseguibile non compila shader a
 runtime e non richiede file shader esterni né `d3dcompiler` come dipendenza runtime.
 
 Dear ImGui, Jolt, loader glTF/GLB, audio, terrain, veicoli, NPC e networking non sono
 integrati. Le cartelle ancora vuote non contengono classi fittizie.
 
-Texture e modello in `Assets/Textures` e `Assets/Models` sono **originali**: generati da
-`Tools/generate_assets.py` (Python con Pillow e NumPy, solo per sviluppatori; il motore non usa
-Python) senza alcun materiale di terze parti. L'importatore OBJ/MTL è codice del progetto: non
+Texture e modelli in `Assets/Textures` e `Assets/Models` sono **originali**: gli asset storici sono
+generati da `Tools/generate_assets.py`; il paesaggio e la cittadina dai generatori dedicati in
+`Tools/`, e i modelli Blender dagli script in `Tools/Blender/`. Python, Pillow, NumPy e Blender
+servono solo agli strumenti di produzione; il motore non usa Python. Le reference dell'autore
+non sono texture del gioco. L'importatore OBJ/MTL è codice del progetto: non
 include tinyobjloader, Assimp né altre librerie di modelli. Dettagli e licenza in
 [Assets/README.md](Assets/README.md).
 
@@ -297,8 +439,10 @@ eventi e rendering rimangono sul thread principale.
   `CreateMesh(const MeshData&)`, che valida i dati prima di toccare la GPU.
 - Tre constant buffer: `b0` per oggetto (vertex shader, 192 byte: world-view-projection,
   world e matrice delle normali), `b1` per materiale (pixel shader, 32 byte: colore base,
-  intensità speculare, shininess) e `b2` per frame (pixel shader, 160 byte: posizione della
-  camera, ambiente e quattro luci direzionali). `b0` e `b1` sono aggiornati per item prima
+  intensità speculare, shininess, abilitazione/forza della normal map) e `b2` per frame (pixel
+  shader, 384 byte: posizione camera, ambiente, quattro luci direzionali, ombre, nebbia e cielo;
+  i 160 byte originari appartengono alla pipeline storica senza queste estensioni).
+  `b0` e `b1` sono aggiornati per item prima
   di ogni draw, `b2` una volta per frame (texture e sampler del materiale vengono
   ricollegati a ogni draw, quindi nessun binding resta "appeso" da un item al successivo).
   `FrameMatrices` fornisce view/projection comuni e il renderer compone
@@ -411,6 +555,12 @@ valori enum fuori range o colori non finiti sono rifiutati con `std::invalid_arg
 Tutti i campionatori (4 filtri × 2 modalità di indirizzamento) sono creati una volta
 all'avvio; nessuna risorsa GPU viene creata durante i frame.
 
+Il materiale corrente accetta anche `normalMap` e `normalStrength` opzionali dopo `specular`.
+La mappa condivide UV e sampler dell'albedo ma deve contenere dati lineari; +X segue U crescente,
++Y segue V crescente e +Z indica la normale della superficie. Forza zero o mappa assente mantengono
+il percorso precedente. Le normali di dettaglio sono lette da `t2`, lasciando `t1` alle ombre;
+UV degeneri conservano la normale della superficie. Vedi la firma estesa nella sezione iniziale.
+
 **Condivisione e cache** (`AssetManager`). `LoadTexture(percorso, opzioni)` restituisce un
 `Result<TextureHandle>`. La chiave è `percorso normalizzato | spazio colore | mip`:
 la stessa texture richiesta due volte, anche con grafie diverse del percorso, è decodificata
@@ -451,11 +601,12 @@ lit = albedo · (ambient + Σ colore_i · max(N·L_i, 0))
 albedo = colore vertice · colore base · texture      H_i = normalize(L_i + V)
 ```
 
-`N` è la normale interpolata e rinormalizzata, `L_i` il vettore verso la luce, `V` quello verso
+`N` è la normale interpolata e rinormalizzata, eventualmente modificata dalla normal map opzionale;
+`L_i` è il vettore verso la luce, `V` quello verso
 la camera. La componente speculare (Blinn-Phong) è bianca: prende il colore della luce e non
 quello della superficie. Il risultato è ricodificato in sRGB per il back buffer. Non esistono
-tone mapping (il risultato è saturato a 1), ombre, attenuazione, luci puntiformi o spot, normal
-map, HDR né PBR. Le luci direzionali sono al massimo **quattro** (`kMaxDirectionalLights`): lo
+HDR o relativo tone mapping (il risultato è saturato a 1), attenuazione, luci puntiformi o spot
+né PBR completo; le ombre della prima luce direzionale sono opzionali (sezione «Ombre direzionali»). Le luci direzionali sono al massimo **quattro** (`kMaxDirectionalLights`): lo
 shader le calcola sempre tutte e quattro e quelle non usate hanno colore zero.
 
 **Strutture** (`Engine/Renderer/Lighting.h`):
@@ -463,7 +614,8 @@ shader le calcola sempre tutte e quattro e quelle non usate hanno colore zero.
 - `DirectionalLight { direction, color, intensity }`. La `direction` è il verso in cui la luce
   *viaggia* (verso il basso = `{0, -1, 0}`), non occorre che sia normalizzata ma deve essere
   finita e non nulla; la CPU la normalizza e la inverte (`L = −direction`).
-- `FrameLighting { ambientColor, ambientIntensity, directionalLights[4], directionalLightCount }`.
+- `FrameLighting { ambientColor, ambientIntensity, directionalLights[4], directionalLightCount, shadow }`
+  (`shadow` è un `ShadowSettings`, vedi «Ombre direzionali»).
   Il valore di default è "senza luce": ambiente bianco con intensità 1 e nessuna luce, che
   riproduce esattamente i colori della 0.08 (verificato dai test pixel per pixel). Si passa a
   `D3D11Renderer::RenderFrame(clear, items, frame, lighting)` e ad `Application::Run`.
@@ -498,7 +650,8 @@ invertibile, colori negativi, intensità fuori range, direzione nulla, più di q
 `CreateMaterial` rifiuta parametri speculari non validi. Un frame rifiutato non cambia nulla.
 
 **Costanti.** `b0` (`ObjectConstants`, vertex shader, 192 byte), `b1` (`MaterialConstants`,
-pixel shader, 32 byte) e `b2` (`FrameConstants`, pixel shader, 160 byte) sono definiti in
+pixel shader, 32 byte) e `b2` (`FrameConstants`, pixel shader, 384 byte correnti;
+240 byte nella precedente versione con sole ombre direzionali) sono definiti in
 `Engine/Renderer/ShaderConstants.h` con `static_assert` su dimensioni e offset e allineati a 16
 byte; `HollowLightingMathTests` confronta le dichiarazioni dei `cbuffer` in HLSL con queste
 struct. Il Game non conosce né i registri né i layout.
@@ -508,9 +661,103 @@ direzione (0,45; −0,80; 0,40) e intensità 1, luce di riempimento fredda (0,55
 con direzione (−0,60; −0,30; −0,70) e intensità 0,30. Il cubo centrale ha materiale lucido
 (speculare 0,7, shininess 64).
 
-**Limiti della 0.09.** Nessuna ombra, attenuazione, luce puntiforme/spot, normal map, tone
+**Limiti della 0.09.** Nessuna attenuazione, luce puntiforme/spot, normal map, tone
 mapping, HDR, riflessioni, PBR, blending o trasparenza; massimo quattro luci direzionali; la
 matrice delle normali presuppone una world affine; i colori non sono gestiti da profili ICC.
+(Le ombre direzionali, assenti nella 0.09, sono descritte nella sezione seguente.)
+
+## Ombre direzionali (shadow mapping)
+
+**Che cosa fa.** La **prima luce direzionale** (`directionalLights[0]`) proietta ombre quando
+`FrameLighting::shadow.enabled` è vero (di default è falso: un frame che non le chiede è identico
+a prima, pixel per pixel). Ogni frame con ombre esegue in `D3D11Renderer::DrawFrame` (chiamato da
+`RenderFrame`, quindi dal normale ciclo di `Application`), prima del passo colore, un **depth pass
+reale** che disegna tutti i `RenderItem` in una shadow map **2048 × 2048**; poi il pixel shader lit
+confronta ogni punto con la mappa. Della luce 0 viene oscurato solo il contributo diretto (diffuso
+**e** speculare): l'ambiente e le altre luci non sono mai oscurati. Il Game (`HollowGame`) le attiva
+con `maxDistance` 40.
+
+**La matrice** (`BuildDirectionalShadowMatrix(direzione, frame, maxDistance, risoluzione)` in
+`LightingMath`, solo CPU): proiezione ortografica lungo la luce, adattata alla camera reale di quel
+frame (posizione e direzione di vista dalla matrice view; campo visivo, aspetto, near e far dalla
+proiezione prospettica `XMMatrixPerspectiveFovLH`). Racchiude la fetta del frustum fra near e
+`min(far, maxDistance)` in una **sfera** (quindi la mappa non cambia dimensione quando la camera
+ruota) e ne **aggancia il centro ai texel** nello spazio luce (le ombre non "tremano" quando la
+camera si muove); il raggio è aumentato di `2/risoluzione` perché l'aggancio non spinga fuori nulla.
+Stesse convenzioni di ogni altra matrice: vettori riga, mondo left-handed, `posizione · matrice`;
+x e y in [−1, 1] (y verso l'alto), z in [0, 1] con 0 = più vicino alla luce; l'intervallo di
+profondità è tre raggi (la sfera più un raggio verso la luce). La direzione della luce è normalizzata
+in doppia precisione come per l'illuminazione: ogni direzione finita e non nulla che la luce accetta
+ha anche la sua ombra.
+
+**Quando non ci sono ombre.** Senza errori, il frame viene disegnato **senza ombre** (fallback
+deterministico) se le ombre non sono attive, se non c'è nessuna luce direzionale, se la proiezione
+non è prospettica left-handed (ortografica, identità, decentrata), se `maxDistance` non supera il near,
+se la camera è così lontana dall'origine (o la fetta così piccola) che il volume della luce non è
+rappresentabile in `float`, o se il renderer non ha potuto creare le risorse delle ombre. Matrici non
+finite, una view non invertibile o luci non valide restano invece errori dell'intero frame, come
+sempre: `std::invalid_argument` prima di qualunque disegno.
+
+**Costanti.** `FrameConstants` (`b2`, 384 byte correnti; 240 nella prima versione delle ombre)
+contiene `shadowViewProjection` (offset 160) e
+`shadowParams` (offset 224): `x` = 1 se lo shader deve campionare la mappa, `y` = bias costante in
+unità di profondità della mappa (il bias in unità del mondo diviso per l'intervallo di profondità),
+`z` = lato di un texel in unità del mondo, `w` = 1/risoluzione. Fuori da un frame con ombre tutto è
+zero. La matrice della luce arriva ai vertex shader del depth pass in `b3`.
+
+**Il depth pass** (`RenderShadowPass`): scollega lo SRV della mappa (`t1`), imposta come unico
+target il DSV della mappa (`D24_UNORM_S8_UINT` sulla stessa texture `R24G8_TYPELESS`), viewport
+2048 × 2048, `Clear` della profondità, stato depth normale, rasterizer con culling dei retri,
+`DepthBias` 1000, `SlopeScaledDepthBias` 1,5 e **depth clamp** (`DepthClipEnable` falso: un caster
+più vicino alla luce del piano near del volume, per esempio una torre lontana dalla parte del sole,
+viene scritto con profondità 0 e continua a fare ombra invece di essere tagliato), nessun pixel shader.
+I gruppi di item consecutivi con stessa mesh, stesso materiale e mesh indicizzata (≥ 2 item) sono
+disegnati con **un solo `DrawIndexedInstanced`**: il vertex shader `ShadowInstancedVertex.hlsl` legge
+la world di ogni istanza dallo stesso buffer di istanze del passo colore (`INSTANCE_WORLD`), caricato
+**una volta sola** per frame (un solo `Map`, un intervallo per gruppo) e riusato da entrambi i passi.
+Gli altri item (singoli, mesh non indicizzate anche se adiacenti e uguali) usano `ShadowVertex.hlsl`
+con la world in `b0` e `DrawIndexed` o `Draw`. Non esiste un flag "non proietta ombra": tutti gli item
+del frame sono casters (compreso il piano del terreno, che ha una sola faccia). Il motore non ha frustum
+culling: le regole di visibilità sono quelle di `Scene::BuildRenderItems` (entità attive).
+
+**Il passo colore** reimposta esplicitamente tutto ciò da cui dipende: render target e depth buffer
+ordinari (questo scollega il DSV della mappa *prima* di legarla come input), viewport della finestra,
+stati depth e rasterizer, shader, input layout, buffer costanti e, in `t1`/`s1`, la mappa e il
+sampler di confronto (con `t1` vuoto se il frame non ha ombre). Il renderer non usa blend state
+(quello di default resta per tutti i passi). Una guardia RAII svuota `t1` alla fine di `DrawFrame`
+anche se un'eccezione lo attraversa, così il frame successivo può scrivere la mappa senza conflitti
+DSV/SRV. Tutto ciò che può fallire (raggruppamento, upload delle istanze) viene prima del primo
+cambio di stato; un buffer di istanze che non si riesce a ingrandire lascia intatto quello precedente.
+
+**Il pixel shader** (`ColoredPixel.hlsl`, `ShadowVisibility`): sposta il punto da cercare lungo la
+normale (fino a 1,5 texel ai bordi radenti), sottrae il bias costante dalla profondità e fa un
+**filtro PCF 3 × 3** con il sampler di confronto (`COMPARISON_MIN_MAG_LINEAR`, bordo = illuminato,
+quindi la penombra è una rampa di circa tre texel). Fuori dalla mappa o dall'intervallo di profondità
+il punto è illuminato.
+
+**Impostazioni** (`FrameLighting::shadow`, `ShadowSettings`): `enabled`, `maxDistance` (0 escluso …
+1000; default 50; il Game usa 40) e `depthBias` (0 … 10 unità del mondo; default 0,05), validati
+come le altre luci (`std::invalid_argument` prima di toccare la GPU, solo se `enabled`).
+`maxDistance` è la fine della fetta di frustum adattata: fino a lì tutto è nella mappa, e le ombre
+continuano oltre fin dove arriva la sfera (circa il doppio con 60° e 16:9), non di più. Un
+`depthBias` troppo grande stacca le ombre dai casters (peter-panning: con un foglio 0,5 sopra il terreno
+il test vede l'ombra con 0,3 e non più con 0,9).
+
+**Risorse e ciclo di vita.** La mappa, i suoi view, il rasterizer, il buffer `b3`, gli shader e gli
+input layout del depth pass sono creati nel costruttore e non dipendono dalla finestra: un
+ridimensionamento non li tocca (il viewport viene reimpostato a ogni frame). Se la creazione fallisce
+il renderer scrive un avviso, rilascia ciò che aveva creato e continua **senza ombre**. Il sampler di
+confronto fa parte della pipeline colore (lo shader lit lo dichiara sempre), quindi resta valido anche
+senza le risorse delle ombre e il debug layer non segnala nulla.
+
+**Limiti.** Una sola luce proietta ombre e una sola mappa (nessuna cascata, quindi la nitidezza
+dipende da `maxDistance`: a 40 unità un texel è circa 4,6 cm con 60° e 16:9, 3,8 cm con 4:3);
+nessuna ombra morbida oltre il PCF; casters sempre opachi (nessun alpha test) e senza opt-out per item;
+il depth pass taglia i retri, quindi le mesh a faccia singola proiettano solo se la faccia guarda la
+luce; la risoluzione è fissa (2048); nessuna ombra fuori dalla sfera; il far plane viene ricavato da un
+elemento `float` della matrice di proiezione (un far plane lontanissimo viene trattato come "infinito"
+e lascia decidere `maxDistance`). Alcuni controlli dei test GPU (nessun messaggio del debug layer)
+valgono solo dove il debug layer di Direct3D è presente (build Debug con gli SDK layers).
 
 ## Mesh statiche e OBJ (0.10)
 

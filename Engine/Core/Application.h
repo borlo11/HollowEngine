@@ -2,6 +2,7 @@
 
 #include "Engine/Assets/AssetManager.h"
 #include "Engine/Core/SdlContext.h"
+#include "Engine/Core/RuntimeConfig.h"
 #include "Engine/Core/Input.h"
 #include "Engine/Core/Window.h"
 #include "Engine/Renderer/D3D11Renderer.h"
@@ -9,6 +10,7 @@
 #include <array>
 #include <functional>
 #include <span>
+#include <cstdint>
 
 namespace hollow {
 
@@ -27,7 +29,8 @@ struct FrameView {
 class Application {
 public:
     Application(Logger& logger, const WindowConfig& windowConfig,
-                std::array<float, 4> clearColor = {0.10f, 0.18f, 0.16f, 1.0f});
+                 std::array<float, 4> clearColor = {0.10f, 0.18f, 0.16f, 1.0f});
+    Application(Logger& logger, const RuntimeConfig& config);
 
     // Fixed list: items, frame matrices and lighting are borrowed for the duration of Run and read
     // again every frame, after `update` returned. The items span must therefore never dangle - a
@@ -49,6 +52,10 @@ public:
     [[nodiscard]] D3D11Renderer& Renderer() noexcept;
     [[nodiscard]] Input& InputState() noexcept;
     [[nodiscard]] AssetManager& Assets() noexcept;
+    void SetWindowTitle(const std::string& title);
+    [[nodiscard]] std::uint64_t FrameCount() const noexcept { return frameCount_; }
+    void RequestQuit() noexcept { quitRequested_ = true; }
+    [[nodiscard]] bool QuitRequested() const noexcept { return quitRequested_; }
 
 private:
     // Prepare is never empty here.
@@ -62,6 +69,8 @@ private:
     D3D11Renderer renderer_;
     AssetManager assets_;
     std::array<float, 4> clearColor_;
+    bool quitRequested_ = false;
+    std::uint64_t frameCount_ = 0;
 };
 
 } // namespace hollow

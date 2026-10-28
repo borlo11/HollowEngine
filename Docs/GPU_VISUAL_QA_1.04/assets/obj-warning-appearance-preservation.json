@@ -1,0 +1,45 @@
+{
+  "backup": "D:\\Andrea\\Lavoro\\Ash Valley\\Backups\\HollowEngine-before-gpu-qa-20261023-174447.zip",
+  "verification": [
+    {
+      "asset": "ranger_noticeboard.obj",
+      "valid_triangles_compared": 3428,
+      "positions_normals_winding_material_assignment_identical": true,
+      "existing_uv_corners_compared_identical": 10224,
+      "previously_missing_uv_corners_added": 60,
+      "original_mtl_byte_identical": true
+    },
+    {
+      "asset": "town_props/pickup_truck.obj",
+      "valid_triangles_compared": 11468,
+      "positions_normals_winding_material_assignment_identical": true,
+      "existing_uv_corners_compared_identical": 33744,
+      "previously_missing_uv_corners_added": 660,
+      "original_mtl_byte_identical": true
+    },
+    {
+      "asset": "town_props/fuel_pump.obj",
+      "valid_triangles_compared": 3332,
+      "positions_normals_winding_material_assignment_identical": true,
+      "existing_uv_corners_compared_identical": 9996,
+      "previously_missing_uv_corners_added": 0,
+      "original_mtl_byte_identical": true
+    },
+    {
+      "asset": "town_props/diner_sign.obj",
+      "valid_triangles_compared": 3392,
+      "positions_normals_winding_material_assignment_identical": true,
+      "existing_uv_corners_compared_identical": 10176,
+      "previously_missing_uv_corners_added": 0,
+      "original_mtl_byte_identical": true
+    },
+    {
+      "asset": "architecture_props/postal_mailbox.obj",
+      "valid_triangles_compared": 3188,
+      "positions_normals_winding_material_assignment_identical": true,
+      "existing_uv_corners_compared_identical": 9564,
+      "previously_missing_uv_corners_added": 0,
+      "original_mtl_byte_identical": true
+    }
+  ]
+}

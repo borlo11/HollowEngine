@@ -11,6 +11,8 @@
 #include <cstddef>
 #include <cstdint>
 #include <span>
+#include <string>
+#include <string_view>
 #include <vector>
 
 namespace hollow {
@@ -36,6 +38,9 @@ inline constexpr EntityId kNullEntity{};
 // origin with nothing to draw.
 struct EntityDesc {
     Transform transform{};
+    std::uint32_t layer = 0;
+    std::string tag;
+    std::string name;
     // Optional render data. Meshes and materials are shared handles: many entities may use the same
     // mesh, and the same mesh may carry different materials. An entity without a mesh is not drawn
     // (a pure transform node, a parent, a collider-only object), and a material given without a
@@ -70,9 +75,9 @@ struct EntityDesc {
 // are at most kMaxHierarchyDepth levels below a root; destroying an entity destroys its whole
 // subtree; an entity is drawn and visited only if it and all its ancestors are active.
 //
-// Cost model: nothing is cached. A world matrix is composed on request by walking up the parent
-// chain (at most kMaxHierarchyDepth + 1 matrix products), so there is no stale-matrix state to get
-// wrong and the render list is rebuilt from the current transforms every time.
+// Cost model: world matrices are cached per entity and invalidated recursively when a local transform
+// or hierarchy link changes. A query composes at most kMaxHierarchyDepth + 1 matrices on a dirty chain;
+// repeated queries of unchanged subtrees reuse the cached result.
 class Scene final {
 public:
     static constexpr std::size_t kMaxEntities = 1u << 20;
@@ -104,6 +109,16 @@ public:
     [[nodiscard]] Result<void> Destroy(EntityId id);
 
     [[nodiscard]] bool IsAlive(EntityId id) const noexcept;
+    [[nodiscard]] Result<std::string> Name(EntityId id) const;
+    [[nodiscard]] Result<std::string> Tag(EntityId id) const;
+    [[nodiscard]] Result<std::uint32_t> Layer(EntityId id) const;
+    struct Query {
+        std::uint32_t layerMask = 0xFFFFFFFFu;
+        std::string_view tag;
+        std::string_view name;
+        bool activeOnly = false;
+    };
+    [[nodiscard]] std::vector<EntityId> QueryEntities(const Query& query = {}) const;
     // Number of live entities.
     [[nodiscard]] std::size_t Count() const noexcept { return liveCount_; }
 
@@ -148,6 +163,9 @@ public:
     // left out and counted in SkippedItemCount. The span is valid until the scene is modified
     // or BuildRenderItems is called again.
     [[nodiscard]] std::span<const RenderItem> BuildRenderItems();
+    // Legacy overload: conservatively builds all items. Scene keeps opaque mesh handles; the
+    // renderer performs opt-in bounds-aware culling independently for color and shadow passes.
+    [[nodiscard]] std::span<const RenderItem> BuildRenderItems(const DirectX::XMMATRIX& viewProjection);
     [[nodiscard]] std::size_t RenderListCapacity() const noexcept { return renderItems_.capacity(); }
     // Items left out by the most recent BuildRenderItems because their world matrix was not finite.
     [[nodiscard]] std::size_t SkippedItemCount() const noexcept { return skippedItems_; }
@@ -156,6 +174,14 @@ public:
     // The visitor may read and change transforms, activation and render data; creating, destroying
     // or re-parenting entities while iterating fails with InvalidArgument (their calls return an
     // error), so the iteration can never visit a recycled slot.
+    template <typename Visitor>
+    void ForEachAll(Visitor&& visitor) const {
+        for (std::uint32_t index = 0; index < slots_.size(); ++index) {
+            const Slot& slot = slots_[index];
+            if (slot.alive) visitor(EntityId{index, slot.generation});
+        }
+    }
+
     template <typename Visitor>
     void ForEachActive(Visitor&& visitor) {
         const IterationGuard guard(*this);
@@ -176,6 +202,9 @@ private:
         std::uint32_t generation = 1;
         bool alive = false;
         bool active = true;
+        std::uint32_t layer = 0;
+        std::string tag;
+        std::string name;
         Transform transform{};
         MeshHandle mesh;
         MaterialHandle material;
@@ -185,6 +214,12 @@ private:
         std::uint32_t prevSibling = kNone;
         std::uint32_t nextSibling = kNone;
         std::uint32_t nextFree = kNone;
+        mutable DirectX::XMFLOAT4X4 worldMatrix{
+            1.0f, 0.0f, 0.0f, 0.0f,
+            0.0f, 1.0f, 0.0f, 0.0f,
+            0.0f, 0.0f, 1.0f, 0.0f,
+            0.0f, 0.0f, 0.0f, 1.0f};
+        mutable bool worldDirty = true;
     };
 
     class IterationGuard {
@@ -205,6 +240,7 @@ private:
     [[nodiscard]] Result<void> RequireStructureChangeAllowed() const;
     [[nodiscard]] bool ActiveInHierarchy(std::uint32_t index) const noexcept;
     [[nodiscard]] DirectX::XMFLOAT4X4 ComposeWorld(std::uint32_t index) const noexcept;
+    void MarkWorldDirty(std::uint32_t index) noexcept;
     [[nodiscard]] std::size_t DepthOf(std::uint32_t index) const noexcept;
     // Number of levels below `index` (0 for a leaf).
     [[nodiscard]] std::size_t HeightOf(std::uint32_t index) const;

@@ -1,0 +1,261 @@
+{
+  "schema": "hollow-engine.asset-provenance.v1",
+  "asset_family": "forest_pilot_v3",
+  "status": "BLOCKED/UNVERIFIED",
+  "scope": "Assets/Models/AshValley/forest_pilot and Assets/Textures/AshValley/ForestPilot",
+  "external_package_inventory": {
+    "package_root": "D:\\Andrea\\Pacchetto Modelli",
+    "package_modified": false,
+    "inspection_policy": "Inventory and SHA-256 collection only. No asset was copied, converted, imported or integrated.",
+    "status": "BLOCKED/UNVERIFIED",
+    "items": [
+      {
+        "path": "D:\\Andrea\\Pacchetto Modelli\\pine_tree_01_4k.blend",
+        "sha256": "d99635eabbbe7b21a1860bbb4b3d1c0952a0b91f46e8e02c0733a1b012f0c9ef",
+        "source_record": "Poly Haven Pine Tree 01",
+        "license_record": "CC0",
+        "inspection_status": "BLOCKED/UNVERIFIED",
+        "local_correspondence": "UNVERIFIED",
+        "notes": "Blend present locally; not inspected or matched to the official source record."
+      },
+      {
+        "path": "D:\\Andrea\\Pacchetto Modelli\\fern_02_4k.blend",
+        "sha256": "83cbef9e7bc4e8470e4a316d5827b63352257ede129f3340d6821e233d5e5ec3",
+        "source_record": "Poly Haven Fern 02",
+        "license_record": "CC0",
+        "inspection_status": "BLOCKED/UNVERIFIED",
+        "local_correspondence": "UNVERIFIED",
+        "notes": "Blend present locally; not inspected or matched to the official source record."
+      },
+      {
+        "path": "D:\\Andrea\\Pacchetto Modelli\\rock_moss_set_01_4k.blend",
+        "sha256": "31c965c17b512fdba5d164b80f30457ee4a08583485de523167b4b3040320a6a",
+        "source_record": "Poly Haven Rock Moss Set 01",
+        "license_record": "CC0",
+        "inspection_status": "BLOCKED/UNVERIFIED",
+        "local_correspondence": "UNVERIFIED",
+        "notes": "Blend present locally; not inspected or matched to the official source record."
+      },
+      {
+        "path": "D:\\Andrea\\Pacchetto Modelli\\leaves_forest_ground_4k.blend",
+        "sha256": "2cd4ef767e4720157494ff34550432e6ef2e371c3512700f64ae7767e9886439",
+        "source_record": "Poly Haven Leaves Forest Ground",
+        "license_record": "CC0",
+        "inspection_status": "BLOCKED/UNVERIFIED",
+        "local_correspondence": "UNVERIFIED",
+        "notes": "Blend present locally; not inspected or matched to the official source record."
+      },
+      {
+        "path": "D:\\Andrea\\Pacchetto Modelli\\maple_trees_pack_lowpoly_game_ready_lods.glb",
+        "sha256": "ee656863ca2a74d408e2737d4a8e425155aa2f63514172e89eda30851bcca474",
+        "source_record": "Sketchfab Maple",
+        "license_record": "USER-PROVIDED URL/LICENSE",
+        "inspection_status": "BLOCKED/UNVERIFIED",
+        "local_correspondence": "UNVERIFIED",
+        "notes": "GLB present locally; user-provided URL/license and correspondence were not independently verified."
+      },
+      {
+        "path": "D:\\Andrea\\Pacchetto Modelli\\source\\oaks.blend",
+        "sha256": "9fa58cd79a852f4f31cfb70d3ec373325db0b5954577c2c54b8f49507a2b23ea",
+        "source_record": "Sketchfab Mighty Oak",
+        "license_record": "USER-PROVIDED URL/LICENSE",
+        "inspection_status": "BLOCKED/UNVERIFIED",
+        "local_correspondence": "UNVERIFIED",
+        "notes": "Blend present locally; user-provided URL/license and correspondence were not independently verified."
+      },
+      {
+        "path": "D:\\Andrea\\Pacchetto Modelli\\SingleLaneRoadCracks01_4K_AO.png",
+        "sha256": "a7f7b0cea7a25108b45990569ae9f5f9691301ff05c2a6f8af49f4888c49293b",
+        "source_record": "CGBookcase Single Lane Road Cracks 01",
+        "license_record": "CC0",
+        "inspection_status": "LOCAL_FILE_HASHED; SOURCE_RECORD_VERIFIED",
+        "local_correspondence": "UNVERIFIED",
+        "notes": "Local file hashed only; no claim that it is the verified source asset."
+      },
+      {
+        "path": "D:\\Andrea\\Pacchetto Modelli\\SingleLaneRoadCracks01_4K_BaseColor.png",
+        "sha256": "07c7dba83988b8077f55e1ef74c2e57dc895720ba768c47dd1ae991dc8758b28",
+        "source_record": "CGBookcase Single Lane Road Cracks 01",
+        "license_record": "CC0",
+        "inspection_status": "LOCAL_FILE_HASHED; SOURCE_RECORD_VERIFIED",
+        "local_correspondence": "UNVERIFIED",
+        "notes": "Local file hashed only; no claim that it is the verified source asset."
+      },
+      {
+        "path": "D:\\Andrea\\Pacchetto Modelli\\SingleLaneRoadCracks01_4K_Height.png",
+        "sha256": "17d24f7b10d5b5213ce5e1dd78390d0a4efb5f5c4859888c1891d8e16501326e",
+        "source_record": "CGBookcase Single Lane Road Cracks 01",
+        "license_record": "CC0",
+        "inspection_status": "LOCAL_FILE_HASHED; SOURCE_RECORD_VERIFIED",
+        "local_correspondence": "UNVERIFIED",
+        "notes": "Local file hashed only; no claim that it is the verified source asset."
+      },
+      {
+        "path": "D:\\Andrea\\Pacchetto Modelli\\SingleLaneRoadCracks01_4K_Normal.png",
+        "sha256": "798e76503b48ccd06f21076fb917ebd270f9bc184445bd53f725b036e01a0035",
+        "source_record": "CGBookcase Single Lane Road Cracks 01",
+        "license_record": "CC0",
+        "inspection_status": "LOCAL_FILE_HASHED; SOURCE_RECORD_VERIFIED",
+        "local_correspondence": "UNVERIFIED",
+        "notes": "Local file hashed only; no claim that it is the verified source asset."
+      },
+      {
+        "path": "D:\\Andrea\\Pacchetto Modelli\\SingleLaneRoadCracks01_4K_Roughness.png",
+        "sha256": "020bece464aa6d8390424e8a57ee7ad6248fc925f847cb2546122e44efeac6d0",
+        "source_record": "CGBookcase Single Lane Road Cracks 01",
+        "license_record": "CC0",
+        "inspection_status": "LOCAL_FILE_HASHED; SOURCE_RECORD_VERIFIED",
+        "local_correspondence": "UNVERIFIED",
+        "notes": "Local file hashed only; no claim that it is the verified source asset."
+      }
+    ]
+  },
+  "provenance_summary": {
+    "in_repo_source": [
+      {"path": "ArtSource/AshValley/forest_pilot_v3.blend", "sha256": "cf58213f037349bc276c610ea2599295a859052366d0291a52496723a5a6204c"},
+      {"path": "ArtSource/AshValley/forest_pilot_v3.blend1", "sha256": "18385e22a2d78445cace5b8fc7fb6354e4603dd30b407525ae60763b2dbaee70"},
+      {"path": "ArtSource/AshValley/forest_pilot_v3_first_capture.blend", "sha256": "e087221c8a29bfe620cb1c0baf91ed2fd046186e9b1f6a1c1c9734fd91e78e0d"}
+    ],
+    "in_repo_generators": [
+      {"path": "Tools/Blender/forest_pilot_v3.py", "sha256": "b70a974e6aa09a98fa5b0a9d818e19a7c73ca2389f7316f416f6f911baea726f"},
+      {"path": "Tools/Blender/v3_authoring_common.py", "sha256": "0141e3edacc3ec97fa59c1016f9292c0d00c4085d433c9fc4da7fbc7ef2a54ec"},
+      {"path": "Tools/Blender/finalize_v3_exports.py", "sha256": "c89beaf930102098c2b0f07bf105fc3232e893e9f9b49ecb538affb60a9e94ef"}
+    ],
+    "method": "The forest pilot source and runtime exports were inspected in this repository. The Blender authoring script creates the leaf atlases, bark textures, normal maps, tree geometry and impostor images; finalize_v3_exports.py validates/serializes the actual OBJ/MTL exports. Hashes are SHA-256 of files currently present. The external package inventory records SHA-256 only for files hashed in place; no package file was copied, converted, imported or integrated."
+  },
+  "external_provenance": {
+    "status": "BLOCKED/UNVERIFIED",
+    "license_claim_for_local_files": false,
+    "statement": "The following are official or user-provided source records only. No correspondence to the local forest pilot runtime files has been verified, so the local asset family remains BLOCKED/UNVERIFIED. Do not treat these records as proof that any local OBJ/MTL/PNG was derived from the corresponding source.",
+    "format_note": "Source assets delivered as GLB, Blend or EXR require conversion for the current runtime pipeline. Until the converted artifact is inspected and matched, the license and provenance remain source-level records only.",
+    "sources": [
+      {
+        "provider": "Poly Haven",
+        "asset": "Pine Tree 01",
+        "source_url": "https://polyhaven.com/a/pine_tree_01",
+        "license": "CC0",
+        "authors": ["Rico Cilliers", "Rob Tuytel"],
+        "api_files_hash": "98997b7406016d998742bd962473c5d63e14da21",
+        "verification": "Verified against the official Poly Haven API and license page.",
+        "local_correspondence": "UNVERIFIED"
+      },
+      {
+        "provider": "Poly Haven",
+        "asset": "Fern 02",
+        "source_url": "https://polyhaven.com/a/fern_02",
+        "license": "CC0",
+        "authors": ["Rob Tuytel", "Rico Cilliers"],
+        "api_files_hash": "36e2a53d7f23f422640ad368c1f27745de2fef82",
+        "verification": "Verified against the official Poly Haven API and license page.",
+        "local_correspondence": "UNVERIFIED"
+      },
+      {
+        "provider": "Poly Haven",
+        "asset": "Rock Moss Set 01",
+        "source_url": "https://polyhaven.com/a/rock_moss_set_01",
+        "license": "CC0",
+        "authors": ["Kless Gyzen"],
+        "api_files_hash": "3d61828e10ef81512a639c8064c9a51a75165b5a",
+        "verification": "Verified against the official Poly Haven API and license page.",
+        "local_correspondence": "UNVERIFIED"
+      },
+      {
+        "provider": "Poly Haven",
+        "asset": "Leaves Forest Ground",
+        "source_url": "https://polyhaven.com/a/leaves_forest_ground",
+        "license": "CC0",
+        "authors": ["Dario Barresi", "Dimitrios Savva"],
+        "api_files_hash": "97ad42596a73dd3dcf0f7dc6fdf9070a382a1f9c",
+        "verification": "Verified against the official Poly Haven API and license page.",
+        "local_correspondence": "UNVERIFIED"
+      },
+      {
+        "provider": "CGBookcase",
+        "asset": "Single Lane Road Cracks 01",
+        "source_url": "https://www.cgbookcase.com/textures/single-lane-road-cracks-01",
+        "license": "CC0",
+        "verification": "Recorded from the user-provided source and checked against the official asset page; no hash recorded.",
+        "api_files_hash": null,
+        "local_correspondence": "UNVERIFIED"
+      },
+      {
+        "provider": "Sketchfab",
+        "asset": "Maple",
+        "source_url": null,
+        "source_url_status": "USER-PROVIDED URL NOT AVAILABLE IN THIS MANIFEST CONTEXT",
+        "license": "USER-PROVIDED ATTRIBUTION; VERIFY ON THE REFERENCED SKETCHFAB PAGE",
+        "verification": "User-provided source record; actual URL, license page and downloaded asset match require inspection.",
+        "local_correspondence": "UNVERIFIED"
+      },
+      {
+        "provider": "Sketchfab",
+        "asset": "Mighty Oak",
+        "source_url": null,
+        "source_url_status": "USER-PROVIDED URL NOT AVAILABLE IN THIS MANIFEST CONTEXT",
+        "license": "USER-PROVIDED ATTRIBUTION; VERIFY ON THE REFERENCED SKETCHFAB PAGE",
+        "verification": "User-provided source record; actual URL, license page and downloaded asset match require inspection.",
+        "local_correspondence": "UNVERIFIED"
+      }
+    ]
+  },
+  "runtime_files": [
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_a_lod0.mtl", "sha256": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc"},
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_a_lod0.obj", "sha256": "e429ad1c4982bf8a9782e5b8e58a33ce5e7261db4f4226695616afa011aaeefd"},
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_a_lod1.mtl", "sha256": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc"},
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_a_lod1.obj", "sha256": "724a959b6f9e0c83a8443dc39592905a4f0061a6ce22562ff53506fc548d99e0"},
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_a_lod2.mtl", "sha256": "c6df7b5effd32250ea44cfee033f41381f0dce342250f007b958863ecb165840"},
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_a_lod2.obj", "sha256": "c0eca129334e2b1b10f41ba8fbb13b217be2ef1d5846ffaa22d4f9cccfbae33c"},
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_b_lod0.mtl", "sha256": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc"},
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_b_lod0.obj", "sha256": "5327129a2a59ff6afb3c2b6a80490fe7dcfd34ac32bdbfbfe0d5e1af7403539e"},
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_b_lod1.mtl", "sha256": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc"},
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_b_lod1.obj", "sha256": "13cf64436ae116efb5d3ae1d74b804f9ec00877dbde5fb763fb88dcccc42f687"},
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_b_lod2.mtl", "sha256": "161f791c668c7fa4408bb4782a11f350e2b6cd67136e04f2075dfddd85117889"},
+    {"path": "Assets/Models/AshValley/forest_pilot/beech_b_lod2.obj", "sha256": "6c9e0fc36ee5cb0d5be6950e5ff5041ae8521ed5d44cabaa95c1173e5cdf5fa2"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_a_lod0.mtl", "sha256": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_a_lod0.obj", "sha256": "851d05d096ac86f9be24f11037ecaea0ab46b984eadd17c7a1ae9f27bb7fb20d"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_a_lod1.mtl", "sha256": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_a_lod1.obj", "sha256": "327ce119b00db1f1c0ffc6dfc26a641b3002095334f710bb3bfa22d4c98ca3a3"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_a_lod2.mtl", "sha256": "98f2a701e1f741b588363c7806ab69c8bf2b95782294ecb5575e7f3b76335e3c"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_a_lod2.obj", "sha256": "cb34bb2d5e868be72ab267289e8f3dbe4bd930d5b0f3c614d7edff694884672c"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_b_lod0.mtl", "sha256": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_b_lod0.obj", "sha256": "b68f6c00e8b1796e3f79056d798720c1ceec459e891a58e48cc39b2904b417a6"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_b_lod1.mtl", "sha256": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_b_lod1.obj", "sha256": "8477a22987c8190b8c0d8478d13bb30e412cac8414a6a0532f1234d0d67e2759"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_b_lod2.mtl", "sha256": "e57538fba2f5398667a84aa32b8756f05de5b4cd4675d921835844dd91bd9401"},
+    {"path": "Assets/Models/AshValley/forest_pilot/maple_b_lod2.obj", "sha256": "0943276b76893facf141265704ffd07d55cb8677ecd9b8438af466765ec1aeaf"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_a_lod0.mtl", "sha256": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_a_lod0.obj", "sha256": "7b67f7b42eec739d95ee566c29de35a1503526bee9773cef89651c887b360a7d"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_a_lod1.mtl", "sha256": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_a_lod1.obj", "sha256": "c042bbb50a26a7de32f8220a16ff655b31225929b64309221b5ac7ea39fdcb91"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_a_lod2.mtl", "sha256": "2ac7ed87548e5b7904f5cc8ef4e6999a8fc0d01000f17092c85a075909f53854"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_a_lod2.obj", "sha256": "3b38e60e0a0dcc70d402b700e9e80d9ebe101b1de6ff60822a1e037442ecdf5d"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_b_lod0.mtl", "sha256": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_b_lod0.obj", "sha256": "59fd463122ce03da76a155d4dd9147cb659e9f510f0f66821ecbae06b325f3af"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_b_lod1.mtl", "sha256": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_b_lod1.obj", "sha256": "1c43b2e895a63f69dd56df2d5e54752047e13337fe0c62af7f9e4d5f8fceae12"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_b_lod2.mtl", "sha256": "87557492b6ac2f29ef390dab0f42a92afa0266228a6ed36174f95eeb8999eb18"},
+    {"path": "Assets/Models/AshValley/forest_pilot/oak_b_lod2.obj", "sha256": "f6bedc839af8b5274df8d51b5c99683dbb79b8a03b678ce5c44f62495097a4fc"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/beech_a_impostor.png", "sha256": "4a75084d2620d5b2b2e28507dace78d408f42c627c719d541b3b17472c9d6517"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/beech_b_impostor.png", "sha256": "11a32f10206d1b2fe19bfce9c19002c2ef032983495b68939b67d6c57ce32112"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/beech_bark.png", "sha256": "763789e9827fb891882194fa01035106967435fd41a42e4c4ae5bc7a79eb29d5"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/beech_bark_normal.png", "sha256": "fe7a722ff2d04ae6343d22d35daeb2a021569ca27c1b995778136dc7ab0dfeb8"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/beech_leaves.png", "sha256": "7ef10a2933f455426e046b7132bdc32391775f78d1eed52305c618d513e532e4"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/maple_a_impostor.png", "sha256": "bcae35cf202c49f25b4d8b09ff25f9271892dde7c60436ead8ee1f7f04192d44"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/maple_b_impostor.png", "sha256": "3ccd2d7a1a96c0fad74145567f260d112475bfd1d88a344aa874a2cda997e249"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/maple_bark.png", "sha256": "8a3a4b885ae24f9400fa699ea2c7cbf68d7ec46126da76fd2c9acc7ed43183a3"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/maple_bark_normal.png", "sha256": "53ed75606bfbd673586a648f1f987df24a3d848c5ded61b50497e5ac42760871"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/maple_leaves.png", "sha256": "8a84b8d6e027935854647aa9a4211dcd3ccb86d3a0427e7e370ead7ce106cdad"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/oak_a_impostor.png", "sha256": "18a881896e2b667c3655f641a90306e11170c245906cdc2e05efb0d20323c6ce"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/oak_b_impostor.png", "sha256": "945ea20c3561297eecda46c1c0cf659b87597b104a7297c3ea1db2d38366e4c6"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/oak_bark.png", "sha256": "ba13b10043be70fcf9cb240d2e76af3226a5a4b9c829d18c767088a9840b0f7b"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/oak_bark_normal.png", "sha256": "e5b7e30d675147f32bc202c2a5e1da89ee9c5dcfc392053ff511d0bb08ac0680"},
+    {"path": "Assets/Textures/AshValley/ForestPilot/oak_leaves.png", "sha256": "f833d35cc95354ae6cd315f60faaaba63e82ba2d744ebd3d7e79be06f1b53937"}
+  ],
+  "verification": {
+    "hash_algorithm": "SHA-256",
+    "recorded_on": "2026-10-24",
+    "reentrancy_test": "NOT ADDED: a test seam for LoadForestPilotLibrary/forestPilot reason was not present in the focused unit test target; the existing code already clears reason at load entry and assigns the accumulated result at exit.",
+    "external_license_claim": false,
+    "external_package_inventory": "Recorded only; no local package file is promoted to a verified runtime asset. GLB/Blend correspondence and the user-provided Sketchfab Maple/Mighty Oak URL/license records remain BLOCKED/UNVERIFIED."
+  }
+}

@@ -43,20 +43,35 @@ message(STATUS "Hollow shader compiler: ${HOLLOW_FXC}")
 
 set(hollow_shader_directory "${CMAKE_CURRENT_BINARY_DIR}/generated/$<CONFIG>")
 set(hollow_shader_headers)
-foreach(shader_stage Vertex Pixel)
-    if(shader_stage STREQUAL "Vertex")
+foreach(shader_stage Vertex InstancedVertex ShadowVertex ShadowInstancedVertex ShadowPixel Pixel PostProcessVertex PostProcessPixel SkyPixel)
+    if(shader_stage MATCHES "Vertex")
         set(shader_profile vs_5_0)
     else()
         set(shader_profile ps_5_0)
     endif()
-    set(shader_source "${CMAKE_CURRENT_SOURCE_DIR}/Renderer/Shaders/Colored${shader_stage}.hlsl")
-    set(shader_header "${hollow_shader_directory}/Colored${shader_stage}Shader.h")
+    if(shader_stage STREQUAL "InstancedVertex")
+        set(shader_source "${CMAKE_CURRENT_SOURCE_DIR}/Renderer/Shaders/InstancedVertex.hlsl")
+        set(shader_header "${hollow_shader_directory}/InstancedVertexShader.h")
+        set(shader_variable HollowInstancedVertexShader)
+    elseif(shader_stage STREQUAL "PostProcessVertex" OR shader_stage STREQUAL "PostProcessPixel" OR shader_stage STREQUAL "SkyPixel")
+        set(shader_source "${CMAKE_CURRENT_SOURCE_DIR}/Renderer/Shaders/${shader_stage}.hlsl")
+        set(shader_header "${hollow_shader_directory}/${shader_stage}Shader.h")
+        set(shader_variable Hollow${shader_stage}Shader)
+    elseif(shader_stage STREQUAL "ShadowVertex" OR shader_stage STREQUAL "ShadowInstancedVertex" OR shader_stage STREQUAL "ShadowPixel")
+        set(shader_source "${CMAKE_CURRENT_SOURCE_DIR}/Renderer/Shaders/${shader_stage}.hlsl")
+        set(shader_header "${hollow_shader_directory}/${shader_stage}Shader.h")
+        set(shader_variable Hollow${shader_stage}Shader)
+    else()
+        set(shader_source "${CMAKE_CURRENT_SOURCE_DIR}/Renderer/Shaders/Colored${shader_stage}.hlsl")
+        set(shader_header "${hollow_shader_directory}/Colored${shader_stage}Shader.h")
+        set(shader_variable HollowColored${shader_stage}Shader)
+    endif()
     add_custom_command(
         OUTPUT "${shader_header}"
         COMMAND "${CMAKE_COMMAND}" -E make_directory "${hollow_shader_directory}"
         COMMAND "${HOLLOW_FXC}" /nologo /Ges /WX /T ${shader_profile} /E main
             "$<IF:$<CONFIG:Debug>,/Od;/Zi,/O3>"
-            /Fh "${shader_header}" /Vn HollowColored${shader_stage}Shader "${shader_source}"
+            /Fh "${shader_header}" /Vn ${shader_variable} "${shader_source}"
         DEPENDS "${shader_source}" "${HOLLOW_FXC}"
         COMMENT "Compiling Hollow ${shader_stage} shader"
         COMMAND_EXPAND_LISTS
@@ -73,7 +88,21 @@ set_target_properties(HollowShaders PROPERTIES FOLDER Engine)
 # solver. It is built (and its tests run) without a
 # GPU or a window.
 add_library(HollowCore STATIC
-    Assets/AssetCache.h
+     Renderer/Visibility.cpp
+     Renderer/Visibility.h
+     Core/RuntimeConfig.cpp
+     Core/RuntimeConfig.h
+     Core/FrameProfiler.h
+     Core/RuntimeEventBus.h
+     Core/InputActions.h
+     Animation/AnimationEvaluator.cpp
+     Animation/AnimationEvaluator.h
+     Animation/Skeleton.cpp
+     Animation/Skeleton.h
+     Assets/AssetCache.h
+     Assets/AssetManifest.cpp
+     Assets/AssetManifest.h
+
     Assets/AssetPath.cpp
     Assets/AssetPath.h
     Assets/AssetResolver.cpp
@@ -84,6 +113,8 @@ add_library(HollowCore STATIC
     Assets/ImageData.h
     Assets/MeshData.cpp
     Assets/MeshData.h
+    Assets/MeshOptimizer.cpp
+    Assets/MeshOptimizer.h
     Assets/MipChain.cpp
     Assets/MipChain.h
     Assets/ModelLoader.cpp
@@ -101,12 +132,26 @@ add_library(HollowCore STATIC
     Core/Result.cpp
     Core/Result.h
     Core/Version.h
-    Physics/Aabb.cpp
-    Physics/Aabb.h
+     Physics/Aabb.cpp
+     Physics/Aabb.h
+     Physics/CollisionFilter.h
     Physics/BodySolver.cpp
     Physics/BodySolver.h
+    Physics/BroadPhase.cpp
+    Physics/BroadPhase.h
+    Physics/Contact.cpp
+    Physics/Contact.h
+    Physics/ContactSolver.cpp
+    Physics/ContactSolver.h
     Physics/FixedStep.cpp
     Physics/FixedStep.h
+     Physics/PhysicsMaterial.cpp
+     Physics/PhysicsMaterial.h
+     Physics/PhysicsQueries.h
+     Physics/ContactEvents.cpp
+     Physics/ContactEvents.h
+     Physics/CharacterController.cpp
+     Physics/CharacterController.h
     Physics/PhysicsWorld.cpp
     Physics/PhysicsWorld.h
     Renderer/ColoredVertex.h
@@ -116,19 +161,24 @@ add_library(HollowCore STATIC
     Renderer/LightingMath.h
     Renderer/Model.cpp
     Renderer/Model.h
-    Renderer/RenderHandles.h
-    Renderer/RenderItem.h
+     Renderer/RenderHandles.h
+     Renderer/RenderItem.h
+     Renderer/RenderQueue.cpp
+     Renderer/RenderQueue.h
     Renderer/ShaderConstants.h
     Renderer/TextureTypes.h
     World/Camera.cpp
     World/Camera.h
-    World/Scene.cpp
-    World/Scene.h
+     World/Scene.cpp
+     World/Scene.h
+     World/SceneSnapshot.cpp
+     World/SceneSnapshot.h
     World/Transform.cpp
     World/Transform.h
 )
 add_library(Hollow::Core ALIAS HollowCore)
 target_include_directories(HollowCore PUBLIC "${PROJECT_SOURCE_DIR}")
+target_link_libraries(HollowCore PRIVATE meshoptimizer)
 target_compile_features(HollowCore PUBLIC cxx_std_20)
 if(MSVC)
     target_compile_options(HollowCore PRIVATE /W4 /permissive- /utf-8)
@@ -154,21 +204,35 @@ add_library(HollowEngine STATIC
     Core/Window.h
     Renderer/D3D11Renderer.cpp
     Renderer/D3D11Renderer.h
+    Renderer/GpuProfiler.cpp
+    Renderer/GpuProfiler.h
     Renderer/IndexBuffer.h
     Renderer/Material.h
     Renderer/Mesh.h
     Renderer/Texture.h
     Renderer/VertexBuffer.h
-    Renderer/Shaders/ColoredVertex.hlsl
-    Renderer/Shaders/ColoredPixel.hlsl
-    ${hollow_shader_headers}
+     Renderer/Shaders/ColoredVertex.hlsl
+     Renderer/Shaders/InstancedVertex.hlsl
+     Renderer/Shaders/ShadowVertex.hlsl
+     Renderer/Shaders/ShadowInstancedVertex.hlsl
+     Renderer/Shaders/ShadowPixel.hlsl
+     Renderer/Shaders/PostProcessVertex.hlsl
+     Renderer/Shaders/PostProcessPixel.hlsl
+     Renderer/Shaders/ColoredPixel.hlsl
+     ${hollow_shader_headers}
 )
 add_library(Hollow::Engine ALIAS HollowEngine)
 add_dependencies(HollowEngine HollowShaders)
 set_source_files_properties(
-    Renderer/Shaders/ColoredVertex.hlsl
-    Renderer/Shaders/ColoredPixel.hlsl
-    PROPERTIES HEADER_FILE_ONLY TRUE
+     Renderer/Shaders/InstancedVertex.hlsl
+     Renderer/Shaders/ShadowVertex.hlsl
+     Renderer/Shaders/ShadowInstancedVertex.hlsl
+     Renderer/Shaders/ShadowPixel.hlsl
+     Renderer/Shaders/PostProcessVertex.hlsl
+     Renderer/Shaders/PostProcessPixel.hlsl
+     Renderer/Shaders/ColoredVertex.hlsl
+     Renderer/Shaders/ColoredPixel.hlsl
+     PROPERTIES HEADER_FILE_ONLY TRUE
 )
 
 target_include_directories(HollowEngine PRIVATE "${hollow_shader_directory}")
@@ -188,6 +252,8 @@ set_target_properties(HollowEngine PROPERTIES FOLDER Engine)
 add_custom_target(HollowAssets ALL
     COMMAND "${CMAKE_COMMAND}" -E copy_directory
         "${PROJECT_SOURCE_DIR}/Assets" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/Assets"
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+        "${PROJECT_SOURCE_DIR}/THIRD_PARTY_NOTICES.md" "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/THIRD_PARTY_NOTICES.md"
     COMMENT "Copying Assets to the runtime directory"
     VERBATIM
 )

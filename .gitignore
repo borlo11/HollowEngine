@@ -2,4 +2,37 @@
 /.tools/
 /.vs/
 /CMakeUserPresets.json
+
+# Local IDE, cache, temporary and credential files.
+.vscode/
+.idea/
+# Local OpenCode runtime/config; must not be published.
+.opencode/
+*.user
+*.suo
+*.vcxproj.user
+*.tmp
+*.temp
+*.bak
+*.cache
+*.pdb
+*.ipch
+*.obj.d
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.secret
+*.secrets
+
+# Generated QA captures, logs and disposable packages. Keep authored Docs evidence unless
+# it matches one of these explicitly generated forms.
 *.log
+**/captures/
+Docs/*-evidence.zip
+Docs/*-review.zip
+
+# Blender recovery files are local authoring state, not source assets.
+*.blend1
+Tools/__pycache__/

@@ -1,0 +1,5 @@
+# Blender-authored V3 export; Hollow Engine supported MTL subset.
+newmtl fp_maple_bark
+Kd 0.800000 0.800000 0.800000
+newmtl fp_maple_leaves
+Kd 0.800000 0.800000 0.800000

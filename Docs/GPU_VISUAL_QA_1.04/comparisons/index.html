@@ -1,0 +1,2178 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ash Valley — 1.04 investigation visual review</title><style>
+:root{color-scheme:dark}body{font:16px/1.55 system-ui,sans-serif;background:#111713;color:#e9e8df;margin:0 auto;padding:32px;max-width:1900px}h1,h2,h3{line-height:1.2}a{color:#b8dcb4}header{max-width:1050px}nav{display:flex;gap:24px;flex-wrap:wrap}article{margin:28px 0 55px;border-top:1px solid #455044;padding-top:20px}.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}figure{margin:0;min-width:0}img{display:block;width:100%;height:auto}figcaption{font-weight:650;margin-bottom:8px}details{margin-top:18px}pre{white-space:pre-wrap;font-size:12px}.note{background:#283128;padding:20px}section{margin-top:64px}@media(max-width:900px){body{padding:16px}.pair{grid-template-columns:1fr}}
+</style><header><h1>Ash Valley — GPU and visual QA investigation</h1>
+<p>1920 × 1080 original GPU captures. Candidate 1.04 review only; source version is not promoted. Open any image for the full resolution original pixels.</p>
+<p class="note">The historical comparison shows cumulative visual changes. Camera coordinates, named lighting preset and quality are recorded; missing historical time, projection and lighting-parameter hashes are explicitly unknown. It cannot isolate individual rendering changes. The investigation comparison checks visual preservation while profiler and asset warnings are corrected. This package is evidence for external review, not artistic approval.</p>
+<nav><a href="#historical-correction">Historical visual changes</a><a href="#investigation-preservation">Investigation preservation</a><a href="manifest.json">Hashes and provenance</a><a href="comparisons.csv">Comparison CSV</a><a href="README.md">Method and limitations</a><a href="visual-inspection.md">Actual image inspection</a></nav></header><section id="historical-correction"><h2>Historical archive → completed visual correction</h2><article><h3>Storefront details — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 52.80980% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/commercial-storefront-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/commercial-storefront-golden.png" alt="Storefront details — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/commercial-storefront-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/commercial-storefront-golden.png" alt="Storefront details — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;commercial-storefront-golden.ppm&quot;,
+    &quot;view&quot;: &quot;commercial-storefront&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-44&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-11.4&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0.13&quot;,
+    &quot;submitted&quot;: &quot;6172&quot;,
+    &quot;visible&quot;: &quot;2311&quot;,
+    &quot;culled&quot;: &quot;3861&quot;,
+    &quot;shadow_items&quot;: &quot;3983&quot;,
+    &quot;triangles&quot;: &quot;589522&quot;,
+    &quot;lod0&quot;: &quot;207&quot;,
+    &quot;lod1&quot;: &quot;818&quot;,
+    &quot;lod2&quot;: &quot;2461&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;commercial-storefront-golden.ppm&quot;,
+    &quot;view&quot;: &quot;commercial-storefront&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-44&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-11.4&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0.13&quot;,
+    &quot;submitted&quot;: &quot;5449&quot;,
+    &quot;visible&quot;: &quot;2060&quot;,
+    &quot;culled&quot;: &quot;3389&quot;,
+    &quot;shadow_items&quot;: &quot;3697&quot;,
+    &quot;triangles&quot;: &quot;537484&quot;,
+    &quot;lod0&quot;: &quot;137&quot;,
+    &quot;lod1&quot;: &quot;663&quot;,
+    &quot;lod2&quot;: &quot;1961&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Community Hall — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 37.73539% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/community-hall-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/community-hall-golden.png" alt="Community Hall — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/community-hall-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/community-hall-golden.png" alt="Community Hall — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;community-hall-golden.ppm&quot;,
+    &quot;view&quot;: &quot;community-hall&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;0&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;91.8&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;6331&quot;,
+    &quot;visible&quot;: &quot;945&quot;,
+    &quot;culled&quot;: &quot;5386&quot;,
+    &quot;shadow_items&quot;: &quot;2012&quot;,
+    &quot;triangles&quot;: &quot;351240&quot;,
+    &quot;lod0&quot;: &quot;262&quot;,
+    &quot;lod1&quot;: &quot;935&quot;,
+    &quot;lod2&quot;: &quot;2448&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;community-hall-golden.ppm&quot;,
+    &quot;view&quot;: &quot;community-hall&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;0&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;91.8&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5591&quot;,
+    &quot;visible&quot;: &quot;819&quot;,
+    &quot;culled&quot;: &quot;4772&quot;,
+    &quot;shadow_items&quot;: &quot;1703&quot;,
+    &quot;triangles&quot;: &quot;313120&quot;,
+    &quot;lod0&quot;: &quot;189&quot;,
+    &quot;lod1&quot;: &quot;711&quot;,
+    &quot;lod2&quot;: &quot;2003&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Town overview — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 25.94792% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/elevated-survey-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/elevated-survey-golden.png" alt="Town overview — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/elevated-survey-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/elevated-survey-golden.png" alt="Town overview — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;elevated-survey-golden.ppm&quot;,
+    &quot;view&quot;: &quot;elevated-survey&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-5&quot;,
+    &quot;eye_y&quot;: &quot;22.65&quot;,
+    &quot;eye_z&quot;: &quot;-33&quot;,
+    &quot;yaw&quot;: &quot;0.12&quot;,
+    &quot;pitch&quot;: &quot;-0.575&quot;,
+    &quot;submitted&quot;: &quot;6123&quot;,
+    &quot;visible&quot;: &quot;2401&quot;,
+    &quot;culled&quot;: &quot;3722&quot;,
+    &quot;shadow_items&quot;: &quot;3793&quot;,
+    &quot;triangles&quot;: &quot;379254&quot;,
+    &quot;lod0&quot;: &quot;66&quot;,
+    &quot;lod1&quot;: &quot;895&quot;,
+    &quot;lod2&quot;: &quot;2476&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;elevated-survey-golden.ppm&quot;,
+    &quot;view&quot;: &quot;elevated-survey&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-5&quot;,
+    &quot;eye_y&quot;: &quot;22.65&quot;,
+    &quot;eye_z&quot;: &quot;-33&quot;,
+    &quot;yaw&quot;: &quot;0.12&quot;,
+    &quot;pitch&quot;: &quot;-0.575&quot;,
+    &quot;submitted&quot;: &quot;5422&quot;,
+    &quot;visible&quot;: &quot;2302&quot;,
+    &quot;culled&quot;: &quot;3120&quot;,
+    &quot;shadow_items&quot;: &quot;3537&quot;,
+    &quot;triangles&quot;: &quot;369318&quot;,
+    &quot;lod0&quot;: &quot;41&quot;,
+    &quot;lod1&quot;: &quot;711&quot;,
+    &quot;lod2&quot;: &quot;1982&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Main Street — Daylight</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 10.00926% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/main-street-daylight.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/main-street-daylight.png" alt="Main Street — Daylight: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/main-street-daylight.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/main-street-daylight.png" alt="Main Street — Daylight: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;main-street-daylight.ppm&quot;,
+    &quot;view&quot;: &quot;main-street&quot;,
+    &quot;lighting&quot;: &quot;Daylight&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-51&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-14&quot;,
+    &quot;yaw&quot;: &quot;1.5708&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;6127&quot;,
+    &quot;visible&quot;: &quot;3047&quot;,
+    &quot;culled&quot;: &quot;3080&quot;,
+    &quot;shadow_items&quot;: &quot;2914&quot;,
+    &quot;triangles&quot;: &quot;625352&quot;,
+    &quot;lod0&quot;: &quot;174&quot;,
+    &quot;lod1&quot;: &quot;806&quot;,
+    &quot;lod2&quot;: &quot;2461&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;main-street-daylight.ppm&quot;,
+    &quot;view&quot;: &quot;main-street&quot;,
+    &quot;lighting&quot;: &quot;Daylight&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-51&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-14&quot;,
+    &quot;yaw&quot;: &quot;1.5708&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5411&quot;,
+    &quot;visible&quot;: &quot;2738&quot;,
+    &quot;culled&quot;: &quot;2673&quot;,
+    &quot;shadow_items&quot;: &quot;2728&quot;,
+    &quot;triangles&quot;: &quot;560870&quot;,
+    &quot;lod0&quot;: &quot;134&quot;,
+    &quot;lod1&quot;: &quot;620&quot;,
+    &quot;lod2&quot;: &quot;1969&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Main Street — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 9.33271% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/main-street-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/main-street-golden.png" alt="Main Street — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/main-street-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/main-street-golden.png" alt="Main Street — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;main-street-golden.ppm&quot;,
+    &quot;view&quot;: &quot;main-street&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-51&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-14&quot;,
+    &quot;yaw&quot;: &quot;1.5708&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;6127&quot;,
+    &quot;visible&quot;: &quot;3047&quot;,
+    &quot;culled&quot;: &quot;3080&quot;,
+    &quot;shadow_items&quot;: &quot;3793&quot;,
+    &quot;triangles&quot;: &quot;625352&quot;,
+    &quot;lod0&quot;: &quot;174&quot;,
+    &quot;lod1&quot;: &quot;806&quot;,
+    &quot;lod2&quot;: &quot;2461&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;main-street-golden.ppm&quot;,
+    &quot;view&quot;: &quot;main-street&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-51&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-14&quot;,
+    &quot;yaw&quot;: &quot;1.5708&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5411&quot;,
+    &quot;visible&quot;: &quot;2738&quot;,
+    &quot;culled&quot;: &quot;2673&quot;,
+    &quot;shadow_items&quot;: &quot;3519&quot;,
+    &quot;triangles&quot;: &quot;560870&quot;,
+    &quot;lod0&quot;: &quot;134&quot;,
+    &quot;lod1&quot;: &quot;620&quot;,
+    &quot;lod2&quot;: &quot;1969&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Neighborhood signage — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 9.82866% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/neighborhood-signage-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/neighborhood-signage-golden.png" alt="Neighborhood signage — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/neighborhood-signage-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/neighborhood-signage-golden.png" alt="Neighborhood signage — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;neighborhood-signage-golden.ppm&quot;,
+    &quot;view&quot;: &quot;neighborhood-signage&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-34&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-4&quot;,
+    &quot;yaw&quot;: &quot;-2.538&quot;,
+    &quot;pitch&quot;: &quot;0.12&quot;,
+    &quot;submitted&quot;: &quot;6245&quot;,
+    &quot;visible&quot;: &quot;1034&quot;,
+    &quot;culled&quot;: &quot;5211&quot;,
+    &quot;shadow_items&quot;: &quot;1953&quot;,
+    &quot;triangles&quot;: &quot;386580&quot;,
+    &quot;lod0&quot;: &quot;228&quot;,
+    &quot;lod1&quot;: &quot;880&quot;,
+    &quot;lod2&quot;: &quot;2451&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;neighborhood-signage-golden.ppm&quot;,
+    &quot;view&quot;: &quot;neighborhood-signage&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-34&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-4&quot;,
+    &quot;yaw&quot;: &quot;-2.538&quot;,
+    &quot;pitch&quot;: &quot;0.12&quot;,
+    &quot;submitted&quot;: &quot;5489&quot;,
+    &quot;visible&quot;: &quot;905&quot;,
+    &quot;culled&quot;: &quot;4584&quot;,
+    &quot;shadow_items&quot;: &quot;1726&quot;,
+    &quot;triangles&quot;: &quot;341180&quot;,
+    &quot;lod0&quot;: &quot;148&quot;,
+    &quot;lod1&quot;: &quot;696&quot;,
+    &quot;lod2&quot;: &quot;1957&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Covered bridge — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 49.16768% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/old-covered-bridge-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/old-covered-bridge-golden.png" alt="Covered bridge — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/old-covered-bridge-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/old-covered-bridge-golden.png" alt="Covered bridge — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;old-covered-bridge-golden.ppm&quot;,
+    &quot;view&quot;: &quot;old-covered-bridge&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;0&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;9.5&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;6392&quot;,
+    &quot;visible&quot;: &quot;2198&quot;,
+    &quot;culled&quot;: &quot;4194&quot;,
+    &quot;shadow_items&quot;: &quot;3479&quot;,
+    &quot;triangles&quot;: &quot;537534&quot;,
+    &quot;lod0&quot;: &quot;273&quot;,
+    &quot;lod1&quot;: &quot;954&quot;,
+    &quot;lod2&quot;: &quot;2479&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;old-covered-bridge-golden.ppm&quot;,
+    &quot;view&quot;: &quot;old-covered-bridge&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;0&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;9.5&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5611&quot;,
+    &quot;visible&quot;: &quot;1948&quot;,
+    &quot;culled&quot;: &quot;3663&quot;,
+    &quot;shadow_items&quot;: &quot;3152&quot;,
+    &quot;triangles&quot;: &quot;493228&quot;,
+    &quot;lod0&quot;: &quot;185&quot;,
+    &quot;lod1&quot;: &quot;740&quot;,
+    &quot;lod2&quot;: &quot;1998&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Riverbend residential street — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 19.73978% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/residential-riverbend-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/residential-riverbend-golden.png" alt="Riverbend residential street — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/residential-riverbend-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/residential-riverbend-golden.png" alt="Riverbend residential street — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;residential-riverbend-golden.ppm&quot;,
+    &quot;view&quot;: &quot;residential-riverbend&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-36&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;35&quot;,
+    &quot;yaw&quot;: &quot;-1.5708&quot;,
+    &quot;pitch&quot;: &quot;0.1&quot;,
+    &quot;submitted&quot;: &quot;6361&quot;,
+    &quot;visible&quot;: &quot;741&quot;,
+    &quot;culled&quot;: &quot;5620&quot;,
+    &quot;shadow_items&quot;: &quot;3685&quot;,
+    &quot;triangles&quot;: &quot;371222&quot;,
+    &quot;lod0&quot;: &quot;271&quot;,
+    &quot;lod1&quot;: &quot;952&quot;,
+    &quot;lod2&quot;: &quot;2452&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;residential-riverbend-golden.ppm&quot;,
+    &quot;view&quot;: &quot;residential-riverbend&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-36&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;35&quot;,
+    &quot;yaw&quot;: &quot;-1.5708&quot;,
+    &quot;pitch&quot;: &quot;0.1&quot;,
+    &quot;submitted&quot;: &quot;5592&quot;,
+    &quot;visible&quot;: &quot;631&quot;,
+    &quot;culled&quot;: &quot;4961&quot;,
+    &quot;shadow_items&quot;: &quot;3388&quot;,
+    &quot;triangles&quot;: &quot;330974&quot;,
+    &quot;lod0&quot;: &quot;204&quot;,
+    &quot;lod1&quot;: &quot;702&quot;,
+    &quot;lod2&quot;: &quot;1998&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Residential side wing — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 16.49306% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/residential-side-wing-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/residential-side-wing-golden.png" alt="Residential side wing — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/residential-side-wing-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/residential-side-wing-golden.png" alt="Residential side wing — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;residential-side-wing-golden.ppm&quot;,
+    &quot;view&quot;: &quot;residential-side-wing&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-38&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;40&quot;,
+    &quot;yaw&quot;: &quot;-1.968&quot;,
+    &quot;pitch&quot;: &quot;0.05&quot;,
+    &quot;submitted&quot;: &quot;6336&quot;,
+    &quot;visible&quot;: &quot;804&quot;,
+    &quot;culled&quot;: &quot;5532&quot;,
+    &quot;shadow_items&quot;: &quot;3247&quot;,
+    &quot;triangles&quot;: &quot;390164&quot;,
+    &quot;lod0&quot;: &quot;260&quot;,
+    &quot;lod1&quot;: &quot;939&quot;,
+    &quot;lod2&quot;: &quot;2451&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;residential-side-wing-golden.ppm&quot;,
+    &quot;view&quot;: &quot;residential-side-wing&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-38&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;40&quot;,
+    &quot;yaw&quot;: &quot;-1.968&quot;,
+    &quot;pitch&quot;: &quot;0.05&quot;,
+    &quot;submitted&quot;: &quot;5575&quot;,
+    &quot;visible&quot;: &quot;672&quot;,
+    &quot;culled&quot;: &quot;4903&quot;,
+    &quot;shadow_items&quot;: &quot;2975&quot;,
+    &quot;triangles&quot;: &quot;345306&quot;,
+    &quot;lod0&quot;: &quot;203&quot;,
+    &quot;lod1&quot;: &quot;704&quot;,
+    &quot;lod2&quot;: &quot;1980&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Hollow Creek — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 56.03525% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/river-road-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/river-road-golden.png" alt="Hollow Creek — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/river-road-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/river-road-golden.png" alt="Hollow Creek — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;river-road-golden.ppm&quot;,
+    &quot;view&quot;: &quot;river-road&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;31&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;16&quot;,
+    &quot;yaw&quot;: &quot;-1.1&quot;,
+    &quot;pitch&quot;: &quot;-0.12&quot;,
+    &quot;submitted&quot;: &quot;6299&quot;,
+    &quot;visible&quot;: &quot;1989&quot;,
+    &quot;culled&quot;: &quot;4310&quot;,
+    &quot;shadow_items&quot;: &quot;4099&quot;,
+    &quot;triangles&quot;: &quot;526324&quot;,
+    &quot;lod0&quot;: &quot;262&quot;,
+    &quot;lod1&quot;: &quot;816&quot;,
+    &quot;lod2&quot;: &quot;2535&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;river-road-golden.ppm&quot;,
+    &quot;view&quot;: &quot;river-road&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;31&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;16&quot;,
+    &quot;yaw&quot;: &quot;-1.1&quot;,
+    &quot;pitch&quot;: &quot;-0.12&quot;,
+    &quot;submitted&quot;: &quot;5537&quot;,
+    &quot;visible&quot;: &quot;1799&quot;,
+    &quot;culled&quot;: &quot;3738&quot;,
+    &quot;shadow_items&quot;: &quot;3765&quot;,
+    &quot;triangles&quot;: &quot;481186&quot;,
+    &quot;lod0&quot;: &quot;185&quot;,
+    &quot;lod1&quot;: &quot;640&quot;,
+    &quot;lod2&quot;: &quot;2024&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Vegetation — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 62.80599% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/riverbank-vegetation-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/riverbank-vegetation-golden.png" alt="Vegetation — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/riverbank-vegetation-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/riverbank-vegetation-golden.png" alt="Vegetation — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;riverbank-vegetation-golden.ppm&quot;,
+    &quot;view&quot;: &quot;riverbank-vegetation&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-12&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;9&quot;,
+    &quot;yaw&quot;: &quot;-0.5&quot;,
+    &quot;pitch&quot;: &quot;-0.03&quot;,
+    &quot;submitted&quot;: &quot;6361&quot;,
+    &quot;visible&quot;: &quot;1798&quot;,
+    &quot;culled&quot;: &quot;4563&quot;,
+    &quot;shadow_items&quot;: &quot;4158&quot;,
+    &quot;triangles&quot;: &quot;486020&quot;,
+    &quot;lod0&quot;: &quot;314&quot;,
+    &quot;lod1&quot;: &quot;910&quot;,
+    &quot;lod2&quot;: &quot;2451&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;riverbank-vegetation-golden.ppm&quot;,
+    &quot;view&quot;: &quot;riverbank-vegetation&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-12&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;9&quot;,
+    &quot;yaw&quot;: &quot;-0.5&quot;,
+    &quot;pitch&quot;: &quot;-0.03&quot;,
+    &quot;submitted&quot;: &quot;5584&quot;,
+    &quot;visible&quot;: &quot;1642&quot;,
+    &quot;culled&quot;: &quot;3942&quot;,
+    &quot;shadow_items&quot;: &quot;3834&quot;,
+    &quot;triangles&quot;: &quot;445192&quot;,
+    &quot;lod0&quot;: &quot;218&quot;,
+    &quot;lod1&quot;: &quot;706&quot;,
+    &quot;lod2&quot;: &quot;1972&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Town map — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 4.30107% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/town-map-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/town-map-golden.png" alt="Town map — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/town-map-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/town-map-golden.png" alt="Town map — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;town-map-golden.ppm&quot;,
+    &quot;view&quot;: &quot;town-map&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-5.2&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-12.1&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0.03&quot;,
+    &quot;submitted&quot;: &quot;6307&quot;,
+    &quot;visible&quot;: &quot;2698&quot;,
+    &quot;culled&quot;: &quot;3609&quot;,
+    &quot;shadow_items&quot;: &quot;4065&quot;,
+    &quot;triangles&quot;: &quot;618096&quot;,
+    &quot;lod0&quot;: &quot;225&quot;,
+    &quot;lod1&quot;: &quot;934&quot;,
+    &quot;lod2&quot;: &quot;2462&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;town-map-golden.ppm&quot;,
+    &quot;view&quot;: &quot;town-map&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-5.2&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-12.1&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0.03&quot;,
+    &quot;submitted&quot;: &quot;5539&quot;,
+    &quot;visible&quot;: &quot;2405&quot;,
+    &quot;culled&quot;: &quot;3134&quot;,
+    &quot;shadow_items&quot;: &quot;3763&quot;,
+    &quot;triangles&quot;: &quot;574292&quot;,
+    &quot;lod0&quot;: &quot;162&quot;,
+    &quot;lod1&quot;: &quot;711&quot;,
+    &quot;lod2&quot;: &quot;1978&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Valley panorama — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. Not recorded in one or both source CSVs: time_seconds, fov_radians, aspect_ratio, near_plane, far_plane, visual_parameters_sha256. <strong>Pixel differences present; 53.63378% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Historical pre-correction archive</figcaption><a href="images/historical-before/valley-panorama-golden.png"><img loading="lazy" width="1920" height="1080" src="images/historical-before/valley-panorama-golden.png" alt="Valley panorama — Golden hour: Historical pre-correction archive"></a></figure><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/valley-panorama-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/valley-panorama-golden.png" alt="Valley panorama — Golden hour: Corrected scene before investigation"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;valley-panorama-golden.ppm&quot;,
+    &quot;view&quot;: &quot;valley-panorama&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-57&quot;,
+    &quot;eye_y&quot;: &quot;28&quot;,
+    &quot;eye_z&quot;: &quot;-34&quot;,
+    &quot;yaw&quot;: &quot;0.25&quot;,
+    &quot;pitch&quot;: &quot;-0.25&quot;,
+    &quot;submitted&quot;: &quot;6032&quot;,
+    &quot;visible&quot;: &quot;2973&quot;,
+    &quot;culled&quot;: &quot;3059&quot;,
+    &quot;shadow_items&quot;: &quot;3810&quot;,
+    &quot;triangles&quot;: &quot;637836&quot;,
+    &quot;lod0&quot;: &quot;77&quot;,
+    &quot;lod1&quot;: &quot;778&quot;,
+    &quot;lod2&quot;: &quot;2491&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;valley-panorama-golden.ppm&quot;,
+    &quot;view&quot;: &quot;valley-panorama&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-57&quot;,
+    &quot;eye_y&quot;: &quot;28&quot;,
+    &quot;eye_z&quot;: &quot;-34&quot;,
+    &quot;yaw&quot;: &quot;0.25&quot;,
+    &quot;pitch&quot;: &quot;-0.25&quot;,
+    &quot;submitted&quot;: &quot;5358&quot;,
+    &quot;visible&quot;: &quot;2675&quot;,
+    &quot;culled&quot;: &quot;2683&quot;,
+    &quot;shadow_items&quot;: &quot;3579&quot;,
+    &quot;triangles&quot;: &quot;590674&quot;,
+    &quot;lod0&quot;: &quot;59&quot;,
+    &quot;lod1&quot;: &quot;620&quot;,
+    &quot;lod2&quot;: &quot;1991&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 5,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.0471975511965976,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1.7777777777777777,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 0.1,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: 1100,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: null,
+      &quot;before_provenance&quot;: &quot;unknown; not recorded or corroborated&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article></section><section id="investigation-preservation"><h2>Corrected scene → final profiler / asset QA</h2><article><h3>Storefront details — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.00203% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/commercial-storefront-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/commercial-storefront-golden.png" alt="Storefront details — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/commercial-storefront-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/commercial-storefront-golden.png" alt="Storefront details — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;commercial-storefront-golden.ppm&quot;,
+    &quot;view&quot;: &quot;commercial-storefront&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-44&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-11.4&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0.13&quot;,
+    &quot;submitted&quot;: &quot;5449&quot;,
+    &quot;visible&quot;: &quot;2060&quot;,
+    &quot;culled&quot;: &quot;3389&quot;,
+    &quot;shadow_items&quot;: &quot;3697&quot;,
+    &quot;triangles&quot;: &quot;537484&quot;,
+    &quot;lod0&quot;: &quot;137&quot;,
+    &quot;lod1&quot;: &quot;663&quot;,
+    &quot;lod2&quot;: &quot;1961&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;commercial-storefront-golden.ppm&quot;,
+    &quot;view&quot;: &quot;commercial-storefront&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-44&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-11.4&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0.13&quot;,
+    &quot;submitted&quot;: &quot;5449&quot;,
+    &quot;visible&quot;: &quot;2060&quot;,
+    &quot;culled&quot;: &quot;3389&quot;,
+    &quot;shadow_items&quot;: &quot;3697&quot;,
+    &quot;triangles&quot;: &quot;537484&quot;,
+    &quot;lod0&quot;: &quot;137&quot;,
+    &quot;lod1&quot;: &quot;663&quot;,
+    &quot;lod2&quot;: &quot;1961&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Community Hall — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixels identical; 0.00000% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/community-hall-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/community-hall-golden.png" alt="Community Hall — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/community-hall-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/community-hall-golden.png" alt="Community Hall — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;community-hall-golden.ppm&quot;,
+    &quot;view&quot;: &quot;community-hall&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;0&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;91.8&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5591&quot;,
+    &quot;visible&quot;: &quot;819&quot;,
+    &quot;culled&quot;: &quot;4772&quot;,
+    &quot;shadow_items&quot;: &quot;1703&quot;,
+    &quot;triangles&quot;: &quot;313120&quot;,
+    &quot;lod0&quot;: &quot;189&quot;,
+    &quot;lod1&quot;: &quot;711&quot;,
+    &quot;lod2&quot;: &quot;2003&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;community-hall-golden.ppm&quot;,
+    &quot;view&quot;: &quot;community-hall&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;0&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;91.8&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5591&quot;,
+    &quot;visible&quot;: &quot;819&quot;,
+    &quot;culled&quot;: &quot;4772&quot;,
+    &quot;shadow_items&quot;: &quot;1703&quot;,
+    &quot;triangles&quot;: &quot;313120&quot;,
+    &quot;lod0&quot;: &quot;189&quot;,
+    &quot;lod1&quot;: &quot;711&quot;,
+    &quot;lod2&quot;: &quot;2003&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Town overview — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.08878% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/elevated-survey-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/elevated-survey-golden.png" alt="Town overview — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/elevated-survey-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/elevated-survey-golden.png" alt="Town overview — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;elevated-survey-golden.ppm&quot;,
+    &quot;view&quot;: &quot;elevated-survey&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-5&quot;,
+    &quot;eye_y&quot;: &quot;22.65&quot;,
+    &quot;eye_z&quot;: &quot;-33&quot;,
+    &quot;yaw&quot;: &quot;0.12&quot;,
+    &quot;pitch&quot;: &quot;-0.575&quot;,
+    &quot;submitted&quot;: &quot;5422&quot;,
+    &quot;visible&quot;: &quot;2302&quot;,
+    &quot;culled&quot;: &quot;3120&quot;,
+    &quot;shadow_items&quot;: &quot;3537&quot;,
+    &quot;triangles&quot;: &quot;369318&quot;,
+    &quot;lod0&quot;: &quot;41&quot;,
+    &quot;lod1&quot;: &quot;711&quot;,
+    &quot;lod2&quot;: &quot;1982&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;elevated-survey-golden.ppm&quot;,
+    &quot;view&quot;: &quot;elevated-survey&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-5&quot;,
+    &quot;eye_y&quot;: &quot;22.65&quot;,
+    &quot;eye_z&quot;: &quot;-33&quot;,
+    &quot;yaw&quot;: &quot;0.12&quot;,
+    &quot;pitch&quot;: &quot;-0.575&quot;,
+    &quot;submitted&quot;: &quot;5422&quot;,
+    &quot;visible&quot;: &quot;2302&quot;,
+    &quot;culled&quot;: &quot;3120&quot;,
+    &quot;shadow_items&quot;: &quot;3537&quot;,
+    &quot;triangles&quot;: &quot;369318&quot;,
+    &quot;lod0&quot;: &quot;41&quot;,
+    &quot;lod1&quot;: &quot;711&quot;,
+    &quot;lod2&quot;: &quot;1982&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Main Street — Daylight</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.02942% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/main-street-daylight.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/main-street-daylight.png" alt="Main Street — Daylight: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/main-street-daylight.png"><img loading="lazy" width="1920" height="1080" src="images/final/main-street-daylight.png" alt="Main Street — Daylight: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;main-street-daylight.ppm&quot;,
+    &quot;view&quot;: &quot;main-street&quot;,
+    &quot;lighting&quot;: &quot;Daylight&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-51&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-14&quot;,
+    &quot;yaw&quot;: &quot;1.5708&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5411&quot;,
+    &quot;visible&quot;: &quot;2738&quot;,
+    &quot;culled&quot;: &quot;2673&quot;,
+    &quot;shadow_items&quot;: &quot;2728&quot;,
+    &quot;triangles&quot;: &quot;560870&quot;,
+    &quot;lod0&quot;: &quot;134&quot;,
+    &quot;lod1&quot;: &quot;620&quot;,
+    &quot;lod2&quot;: &quot;1969&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;main-street-daylight.ppm&quot;,
+    &quot;view&quot;: &quot;main-street&quot;,
+    &quot;lighting&quot;: &quot;Daylight&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-51&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-14&quot;,
+    &quot;yaw&quot;: &quot;1.5708&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5411&quot;,
+    &quot;visible&quot;: &quot;2738&quot;,
+    &quot;culled&quot;: &quot;2673&quot;,
+    &quot;shadow_items&quot;: &quot;2728&quot;,
+    &quot;triangles&quot;: &quot;560870&quot;,
+    &quot;lod0&quot;: &quot;134&quot;,
+    &quot;lod1&quot;: &quot;620&quot;,
+    &quot;lod2&quot;: &quot;1969&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Main Street — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.02763% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/main-street-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/main-street-golden.png" alt="Main Street — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/main-street-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/main-street-golden.png" alt="Main Street — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;main-street-golden.ppm&quot;,
+    &quot;view&quot;: &quot;main-street&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-51&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-14&quot;,
+    &quot;yaw&quot;: &quot;1.5708&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5411&quot;,
+    &quot;visible&quot;: &quot;2738&quot;,
+    &quot;culled&quot;: &quot;2673&quot;,
+    &quot;shadow_items&quot;: &quot;3519&quot;,
+    &quot;triangles&quot;: &quot;560870&quot;,
+    &quot;lod0&quot;: &quot;134&quot;,
+    &quot;lod1&quot;: &quot;620&quot;,
+    &quot;lod2&quot;: &quot;1969&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;main-street-golden.ppm&quot;,
+    &quot;view&quot;: &quot;main-street&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-51&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-14&quot;,
+    &quot;yaw&quot;: &quot;1.5708&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5411&quot;,
+    &quot;visible&quot;: &quot;2738&quot;,
+    &quot;culled&quot;: &quot;2673&quot;,
+    &quot;shadow_items&quot;: &quot;3519&quot;,
+    &quot;triangles&quot;: &quot;560870&quot;,
+    &quot;lod0&quot;: &quot;134&quot;,
+    &quot;lod1&quot;: &quot;620&quot;,
+    &quot;lod2&quot;: &quot;1969&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Neighborhood signage — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.01162% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/neighborhood-signage-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/neighborhood-signage-golden.png" alt="Neighborhood signage — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/neighborhood-signage-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/neighborhood-signage-golden.png" alt="Neighborhood signage — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;neighborhood-signage-golden.ppm&quot;,
+    &quot;view&quot;: &quot;neighborhood-signage&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-34&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-4&quot;,
+    &quot;yaw&quot;: &quot;-2.538&quot;,
+    &quot;pitch&quot;: &quot;0.12&quot;,
+    &quot;submitted&quot;: &quot;5489&quot;,
+    &quot;visible&quot;: &quot;905&quot;,
+    &quot;culled&quot;: &quot;4584&quot;,
+    &quot;shadow_items&quot;: &quot;1726&quot;,
+    &quot;triangles&quot;: &quot;341180&quot;,
+    &quot;lod0&quot;: &quot;148&quot;,
+    &quot;lod1&quot;: &quot;696&quot;,
+    &quot;lod2&quot;: &quot;1957&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;neighborhood-signage-golden.ppm&quot;,
+    &quot;view&quot;: &quot;neighborhood-signage&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-34&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-4&quot;,
+    &quot;yaw&quot;: &quot;-2.538&quot;,
+    &quot;pitch&quot;: &quot;0.12&quot;,
+    &quot;submitted&quot;: &quot;5489&quot;,
+    &quot;visible&quot;: &quot;905&quot;,
+    &quot;culled&quot;: &quot;4584&quot;,
+    &quot;shadow_items&quot;: &quot;1726&quot;,
+    &quot;triangles&quot;: &quot;341180&quot;,
+    &quot;lod0&quot;: &quot;148&quot;,
+    &quot;lod1&quot;: &quot;696&quot;,
+    &quot;lod2&quot;: &quot;1957&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Covered bridge — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.01514% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/old-covered-bridge-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/old-covered-bridge-golden.png" alt="Covered bridge — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/old-covered-bridge-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/old-covered-bridge-golden.png" alt="Covered bridge — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;old-covered-bridge-golden.ppm&quot;,
+    &quot;view&quot;: &quot;old-covered-bridge&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;0&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;9.5&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5611&quot;,
+    &quot;visible&quot;: &quot;1948&quot;,
+    &quot;culled&quot;: &quot;3663&quot;,
+    &quot;shadow_items&quot;: &quot;3152&quot;,
+    &quot;triangles&quot;: &quot;493228&quot;,
+    &quot;lod0&quot;: &quot;185&quot;,
+    &quot;lod1&quot;: &quot;740&quot;,
+    &quot;lod2&quot;: &quot;1998&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;old-covered-bridge-golden.ppm&quot;,
+    &quot;view&quot;: &quot;old-covered-bridge&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;0&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;9.5&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0&quot;,
+    &quot;submitted&quot;: &quot;5611&quot;,
+    &quot;visible&quot;: &quot;1948&quot;,
+    &quot;culled&quot;: &quot;3663&quot;,
+    &quot;shadow_items&quot;: &quot;3152&quot;,
+    &quot;triangles&quot;: &quot;493228&quot;,
+    &quot;lod0&quot;: &quot;185&quot;,
+    &quot;lod1&quot;: &quot;740&quot;,
+    &quot;lod2&quot;: &quot;1998&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Riverbend residential street — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.00072% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/residential-riverbend-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/residential-riverbend-golden.png" alt="Riverbend residential street — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/residential-riverbend-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/residential-riverbend-golden.png" alt="Riverbend residential street — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;residential-riverbend-golden.ppm&quot;,
+    &quot;view&quot;: &quot;residential-riverbend&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-36&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;35&quot;,
+    &quot;yaw&quot;: &quot;-1.5708&quot;,
+    &quot;pitch&quot;: &quot;0.1&quot;,
+    &quot;submitted&quot;: &quot;5592&quot;,
+    &quot;visible&quot;: &quot;631&quot;,
+    &quot;culled&quot;: &quot;4961&quot;,
+    &quot;shadow_items&quot;: &quot;3388&quot;,
+    &quot;triangles&quot;: &quot;330974&quot;,
+    &quot;lod0&quot;: &quot;204&quot;,
+    &quot;lod1&quot;: &quot;702&quot;,
+    &quot;lod2&quot;: &quot;1998&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;residential-riverbend-golden.ppm&quot;,
+    &quot;view&quot;: &quot;residential-riverbend&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-36&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;35&quot;,
+    &quot;yaw&quot;: &quot;-1.5708&quot;,
+    &quot;pitch&quot;: &quot;0.1&quot;,
+    &quot;submitted&quot;: &quot;5592&quot;,
+    &quot;visible&quot;: &quot;631&quot;,
+    &quot;culled&quot;: &quot;4961&quot;,
+    &quot;shadow_items&quot;: &quot;3388&quot;,
+    &quot;triangles&quot;: &quot;330974&quot;,
+    &quot;lod0&quot;: &quot;204&quot;,
+    &quot;lod1&quot;: &quot;702&quot;,
+    &quot;lod2&quot;: &quot;1998&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Residential side wing — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.00063% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/residential-side-wing-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/residential-side-wing-golden.png" alt="Residential side wing — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/residential-side-wing-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/residential-side-wing-golden.png" alt="Residential side wing — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;residential-side-wing-golden.ppm&quot;,
+    &quot;view&quot;: &quot;residential-side-wing&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-38&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;40&quot;,
+    &quot;yaw&quot;: &quot;-1.968&quot;,
+    &quot;pitch&quot;: &quot;0.05&quot;,
+    &quot;submitted&quot;: &quot;5575&quot;,
+    &quot;visible&quot;: &quot;672&quot;,
+    &quot;culled&quot;: &quot;4903&quot;,
+    &quot;shadow_items&quot;: &quot;2975&quot;,
+    &quot;triangles&quot;: &quot;345306&quot;,
+    &quot;lod0&quot;: &quot;203&quot;,
+    &quot;lod1&quot;: &quot;704&quot;,
+    &quot;lod2&quot;: &quot;1980&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;residential-side-wing-golden.ppm&quot;,
+    &quot;view&quot;: &quot;residential-side-wing&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-38&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;40&quot;,
+    &quot;yaw&quot;: &quot;-1.968&quot;,
+    &quot;pitch&quot;: &quot;0.05&quot;,
+    &quot;submitted&quot;: &quot;5575&quot;,
+    &quot;visible&quot;: &quot;672&quot;,
+    &quot;culled&quot;: &quot;4903&quot;,
+    &quot;shadow_items&quot;: &quot;2975&quot;,
+    &quot;triangles&quot;: &quot;345306&quot;,
+    &quot;lod0&quot;: &quot;203&quot;,
+    &quot;lod1&quot;: &quot;704&quot;,
+    &quot;lod2&quot;: &quot;1980&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Hollow Creek — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.01042% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/river-road-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/river-road-golden.png" alt="Hollow Creek — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/river-road-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/river-road-golden.png" alt="Hollow Creek — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;river-road-golden.ppm&quot;,
+    &quot;view&quot;: &quot;river-road&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;31&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;16&quot;,
+    &quot;yaw&quot;: &quot;-1.1&quot;,
+    &quot;pitch&quot;: &quot;-0.12&quot;,
+    &quot;submitted&quot;: &quot;5537&quot;,
+    &quot;visible&quot;: &quot;1799&quot;,
+    &quot;culled&quot;: &quot;3738&quot;,
+    &quot;shadow_items&quot;: &quot;3765&quot;,
+    &quot;triangles&quot;: &quot;481186&quot;,
+    &quot;lod0&quot;: &quot;185&quot;,
+    &quot;lod1&quot;: &quot;640&quot;,
+    &quot;lod2&quot;: &quot;2024&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;river-road-golden.ppm&quot;,
+    &quot;view&quot;: &quot;river-road&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;31&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;16&quot;,
+    &quot;yaw&quot;: &quot;-1.1&quot;,
+    &quot;pitch&quot;: &quot;-0.12&quot;,
+    &quot;submitted&quot;: &quot;5537&quot;,
+    &quot;visible&quot;: &quot;1799&quot;,
+    &quot;culled&quot;: &quot;3738&quot;,
+    &quot;shadow_items&quot;: &quot;3765&quot;,
+    &quot;triangles&quot;: &quot;481186&quot;,
+    &quot;lod0&quot;: &quot;185&quot;,
+    &quot;lod1&quot;: &quot;640&quot;,
+    &quot;lod2&quot;: &quot;2024&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Vegetation — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.00612% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/riverbank-vegetation-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/riverbank-vegetation-golden.png" alt="Vegetation — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/riverbank-vegetation-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/riverbank-vegetation-golden.png" alt="Vegetation — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;riverbank-vegetation-golden.ppm&quot;,
+    &quot;view&quot;: &quot;riverbank-vegetation&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-12&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;9&quot;,
+    &quot;yaw&quot;: &quot;-0.5&quot;,
+    &quot;pitch&quot;: &quot;-0.03&quot;,
+    &quot;submitted&quot;: &quot;5584&quot;,
+    &quot;visible&quot;: &quot;1642&quot;,
+    &quot;culled&quot;: &quot;3942&quot;,
+    &quot;shadow_items&quot;: &quot;3834&quot;,
+    &quot;triangles&quot;: &quot;445192&quot;,
+    &quot;lod0&quot;: &quot;218&quot;,
+    &quot;lod1&quot;: &quot;706&quot;,
+    &quot;lod2&quot;: &quot;1972&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;riverbank-vegetation-golden.ppm&quot;,
+    &quot;view&quot;: &quot;riverbank-vegetation&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-12&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;9&quot;,
+    &quot;yaw&quot;: &quot;-0.5&quot;,
+    &quot;pitch&quot;: &quot;-0.03&quot;,
+    &quot;submitted&quot;: &quot;5584&quot;,
+    &quot;visible&quot;: &quot;1642&quot;,
+    &quot;culled&quot;: &quot;3942&quot;,
+    &quot;shadow_items&quot;: &quot;3834&quot;,
+    &quot;triangles&quot;: &quot;445192&quot;,
+    &quot;lod0&quot;: &quot;218&quot;,
+    &quot;lod1&quot;: &quot;706&quot;,
+    &quot;lod2&quot;: &quot;1972&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Town map — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.00058% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/town-map-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/town-map-golden.png" alt="Town map — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/town-map-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/town-map-golden.png" alt="Town map — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;town-map-golden.ppm&quot;,
+    &quot;view&quot;: &quot;town-map&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-5.2&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-12.1&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0.03&quot;,
+    &quot;submitted&quot;: &quot;5539&quot;,
+    &quot;visible&quot;: &quot;2405&quot;,
+    &quot;culled&quot;: &quot;3134&quot;,
+    &quot;shadow_items&quot;: &quot;3763&quot;,
+    &quot;triangles&quot;: &quot;574292&quot;,
+    &quot;lod0&quot;: &quot;162&quot;,
+    &quot;lod1&quot;: &quot;711&quot;,
+    &quot;lod2&quot;: &quot;1978&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;town-map-golden.ppm&quot;,
+    &quot;view&quot;: &quot;town-map&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-5.2&quot;,
+    &quot;eye_y&quot;: &quot;1.55&quot;,
+    &quot;eye_z&quot;: &quot;-12.1&quot;,
+    &quot;yaw&quot;: &quot;0&quot;,
+    &quot;pitch&quot;: &quot;0.03&quot;,
+    &quot;submitted&quot;: &quot;5539&quot;,
+    &quot;visible&quot;: &quot;2405&quot;,
+    &quot;culled&quot;: &quot;3134&quot;,
+    &quot;shadow_items&quot;: &quot;3763&quot;,
+    &quot;triangles&quot;: &quot;574292&quot;,
+    &quot;lod0&quot;: &quot;162&quot;,
+    &quot;lod1&quot;: &quot;711&quot;,
+    &quot;lod2&quot;: &quot;1978&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article><article><h3>Valley panorama — Golden hour</h3><p>Recorded camera, resolution, quality and lighting preset match. <strong>Pixel differences present; 0.09389% of pixels differ.</strong></p><div class="pair"><figure><figcaption>Corrected scene before investigation</figcaption><a href="images/corrected-before-profiling/valley-panorama-golden.png"><img loading="lazy" width="1920" height="1080" src="images/corrected-before-profiling/valley-panorama-golden.png" alt="Valley panorama — Golden hour: Corrected scene before investigation"></a></figure><figure><figcaption>Final investigation capture</figcaption><a href="images/final/valley-panorama-golden.png"><img loading="lazy" width="1920" height="1080" src="images/final/valley-panorama-golden.png" alt="Valley panorama — Golden hour: Final investigation capture"></a></figure></div><details><summary>Recorded capture metadata</summary><pre>{
+  &quot;before&quot;: {
+    &quot;file&quot;: &quot;valley-panorama-golden.ppm&quot;,
+    &quot;view&quot;: &quot;valley-panorama&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-57&quot;,
+    &quot;eye_y&quot;: &quot;28&quot;,
+    &quot;eye_z&quot;: &quot;-34&quot;,
+    &quot;yaw&quot;: &quot;0.25&quot;,
+    &quot;pitch&quot;: &quot;-0.25&quot;,
+    &quot;submitted&quot;: &quot;5358&quot;,
+    &quot;visible&quot;: &quot;2675&quot;,
+    &quot;culled&quot;: &quot;2683&quot;,
+    &quot;shadow_items&quot;: &quot;3579&quot;,
+    &quot;triangles&quot;: &quot;590674&quot;,
+    &quot;lod0&quot;: &quot;59&quot;,
+    &quot;lod1&quot;: &quot;620&quot;,
+    &quot;lod2&quot;: &quot;1991&quot;
+  },
+  &quot;after&quot;: {
+    &quot;file&quot;: &quot;valley-panorama-golden.ppm&quot;,
+    &quot;view&quot;: &quot;valley-panorama&quot;,
+    &quot;lighting&quot;: &quot;Golden hour&quot;,
+    &quot;quality&quot;: &quot;High&quot;,
+    &quot;width&quot;: &quot;1920&quot;,
+    &quot;height&quot;: &quot;1080&quot;,
+    &quot;eye_x&quot;: &quot;-57&quot;,
+    &quot;eye_y&quot;: &quot;28&quot;,
+    &quot;eye_z&quot;: &quot;-34&quot;,
+    &quot;yaw&quot;: &quot;0.25&quot;,
+    &quot;pitch&quot;: &quot;-0.25&quot;,
+    &quot;submitted&quot;: &quot;5358&quot;,
+    &quot;visible&quot;: &quot;2675&quot;,
+    &quot;culled&quot;: &quot;2683&quot;,
+    &quot;shadow_items&quot;: &quot;3579&quot;,
+    &quot;triangles&quot;: &quot;590674&quot;,
+    &quot;lod0&quot;: &quot;59&quot;,
+    &quot;lod1&quot;: &quot;620&quot;,
+    &quot;lod2&quot;: &quot;1991&quot;,
+    &quot;time_seconds&quot;: &quot;5&quot;,
+    &quot;fov_radians&quot;: &quot;1.0472&quot;,
+    &quot;aspect_ratio&quot;: &quot;1.77778&quot;,
+    &quot;near_plane&quot;: &quot;0.1&quot;,
+    &quot;far_plane&quot;: &quot;1100&quot;
+  },
+  &quot;extra_parameter_evidence&quot;: {
+    &quot;time_seconds&quot;: {
+      &quot;before&quot;: 5,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;5&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;fov_radians&quot;: {
+      &quot;before&quot;: 1.0471975511965976,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.0472&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;aspect_ratio&quot;: {
+      &quot;before&quot;: 1.7777777777777777,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1.77778&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;near_plane&quot;: {
+      &quot;before&quot;: 0.1,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;0.1&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;far_plane&quot;: {
+      &quot;before&quot;: 1100,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;1100&quot;,
+      &quot;after_provenance&quot;: &quot;capture CSV&quot;
+    },
+    &quot;visual_parameters_sha256&quot;: {
+      &quot;before&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;before_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;,
+      &quot;after&quot;: &quot;f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267&quot;,
+      &quot;after_provenance&quot;: &quot;capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.&quot;
+    }
+  }
+}</pre></details></article></section></html>

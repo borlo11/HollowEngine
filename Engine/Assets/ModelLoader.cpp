@@ -1,4 +1,5 @@
 #include "Engine/Assets/ModelLoader.h"
+#include "Engine/Assets/MeshOptimizer.h"
 
 #include <algorithm>
 #include <optional>
@@ -106,7 +107,7 @@ Result<ModelData> LoadModelData(const AssetResolver& resolver, const AssetPath& 
         if (!text) {
             return Wrap(source, text.GetError());
         }
-        auto parsed = ParseObj(text.Value(), ObjOptions{options.obj});
+        auto parsed = ParseObj(text.Value(), ObjOptions{options.obj, options.importVertexColors});
         if (!parsed) {
             return Wrap(source, parsed.GetError());
         }
@@ -180,6 +181,13 @@ Result<ModelData> LoadModelData(const AssetResolver& resolver, const AssetPath& 
 
         ModelPartData part;
         part.name = objPart.name;
+        if (options.optimizeMeshes) {
+            auto optimized = OptimizeMeshData(objPart.mesh);
+            if (!optimized) {
+                return Wrap(source, optimized.GetError());
+            }
+            objPart.mesh = std::move(optimized).Value();
+        }
         part.bounds = ComputeBounds(objPart.mesh.vertices);
         part.mesh = std::move(objPart.mesh);
 

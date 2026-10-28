@@ -32,6 +32,12 @@ using DirectX::XMFLOAT3;
     return {};
 }
 
+// The identity the solver matches contacts by across steps: unique per live entity (index and generation),
+// never zero because live generations start at 1.
+[[nodiscard]] std::uint64_t EntityKey(EntityId id) noexcept {
+    return (static_cast<std::uint64_t>(id.generation) << 32) | id.index;
+}
+
 [[nodiscard]] bool BoxIsFinite(const Aabb& box) noexcept {
     return Finite(box.center) && Finite(box.halfExtents);
 }
@@ -67,6 +73,9 @@ PhysicsWorld::PhysicsWorld(Scene& scene, const PhysicsSettings& settings)
         throw std::invalid_argument("Gravity must be finite, each component within +/- "
             + std::to_string(static_cast<int>(kMaxGravity)) + ".");
     }
+    if (auto solver = ValidateSolverSettings(settings.solver); !solver) {
+        throw std::invalid_argument(solver.GetError().message);
+    }
 }
 
 // --- Registry -----------------------------------------------------------------------------------
@@ -85,11 +94,38 @@ const PhysicsWorld::BodyRecord* PhysicsWorld::FindBody(EntityId id) const noexce
 
 void PhysicsWorld::Prune() {
     const auto dead = [this](const auto& record) { return !scene_.IsAlive(record.id); };
+    const std::size_t before = statics_.size() + bodies_.size();
     statics_.erase(std::remove_if(statics_.begin(), statics_.end(), dead), statics_.end());
     bodies_.erase(std::remove_if(bodies_.begin(), bodies_.end(), dead), bodies_.end());
+    if (statics_.size() + bodies_.size() != before) {
+        contacts_.clear(); // they may name entities that are gone
+        orderStale_ = true;
+    }
+}
+
+// The processing order is the order the components were added (see PhysicsWorld.h, ORDER).
+void PhysicsWorld::RefreshOrder() {
+    if (!orderStale_) {
+        return;
+    }
+    const auto fill = [](auto& order, const auto& records) {
+        order.resize(records.size());
+        for (std::uint32_t i = 0; i < records.size(); ++i) {
+            order[i] = i;
+        }
+        std::sort(order.begin(), order.end(), [&records](std::uint32_t x, std::uint32_t y) {
+            return records[x].sequence < records[y].sequence;
+        });
+    };
+    fill(staticOrder_, statics_);
+    fill(bodyOrder_, bodies_);
+    orderStale_ = false;
 }
 
 Result<void> PhysicsWorld::CheckNewComponent(EntityId id, const Aabb& local) {
+    if (advancing_) {
+        return MakeError(ErrorCode::InvalidArgument, "Physics components cannot be added during Advance.");
+    }
     Prune();
     if (!scene_.IsAlive(id)) {
         return MakeError(ErrorCode::NotFound, "Entity (index " + std::to_string(id.index)
@@ -104,11 +140,15 @@ Result<void> PhysicsWorld::CheckNewComponent(EntityId id, const Aabb& local) {
     return {};
 }
 
-Result<void> PhysicsWorld::AddStaticCollider(EntityId id, const Aabb& local) {
+Result<void> PhysicsWorld::AddStaticCollider(EntityId id, const Aabb& local, const PhysicsMaterial& material) {
     if (auto check = CheckNewComponent(id, local); !check) {
         return check;
     }
-    InsertSorted(statics_, StaticRecord{id, local, true});
+    if (auto valid = ValidateMaterial(material); !valid) {
+        return valid.GetError();
+    }
+    InsertSorted(statics_, StaticRecord{id, local, true, material, CollisionFilter{}, false, nextSequence_++});
+    orderStale_ = true;
     return {};
 }
 
@@ -117,8 +157,8 @@ Result<void> PhysicsWorld::AddDynamicBody(EntityId id, const Aabb& local, const 
         return check;
     }
     // NaN fails the first comparison and infinity the second, so no separate finiteness test is needed.
-    if (!(body.mass > 0.0f) || body.mass > kMaxBodyMass) {
-        return MakeError(ErrorCode::InvalidArgument, "A dynamic body needs a finite mass in (0, "
+    if (!(body.mass >= kMinBodyMass) || body.mass > kMaxBodyMass) {
+        return MakeError(ErrorCode::InvalidArgument, "A dynamic body needs a finite mass in [1e-6, "
             + std::to_string(static_cast<long long>(kMaxBodyMass)) + "] kg.");
     }
     if (!std::isfinite(body.gravityScale) || std::abs(body.gravityScale) > kMaxGravityScale) {
@@ -128,13 +168,19 @@ Result<void> PhysicsWorld::AddDynamicBody(EntityId id, const Aabb& local, const 
     if (auto velocity = ValidateVelocity(body.velocity); !velocity) {
         return velocity;
     }
+    if (auto material = ValidateMaterial(body.material); !material) {
+        return material.GetError();
+    }
+    if (body.type != BodyType::Dynamic && body.type != BodyType::Kinematic) {
+        return MakeError(ErrorCode::InvalidArgument, "Unknown body type.");
+    }
     auto parent = scene_.Parent(id);
     if (!parent) {
         return parent.GetError();
     }
     if (!parent.Value().IsNull()) {
         return MakeError(ErrorCode::InvalidArgument,
-            "A dynamic body must be a root entity: the physics system owns its position in world space.");
+            "A physics body must be a root entity: the physics system owns its position in world space.");
     }
     auto transform = scene_.GetTransform(id);
     if (!transform) {
@@ -145,13 +191,23 @@ Result<void> PhysicsWorld::AddDynamicBody(EntityId id, const Aabb& local, const 
     record.local = local;
     record.mass = body.mass;
     record.gravityScale = body.gravityScale;
+    record.type = body.type;
+    record.material = body.material;
+    record.filter = body.filter;
+    record.sensor = body.sensor;
     record.position = transform.Value().position;
+    record.previousPosition = record.position;
     record.velocity = body.velocity;
+    record.sequence = nextSequence_++;
     InsertSorted(bodies_, std::move(record));
+    orderStale_ = true;
     return {};
 }
 
 Result<void> PhysicsWorld::Remove(EntityId id) {
+    if (advancing_) {
+        return MakeError(ErrorCode::InvalidArgument, "Physics components cannot be removed during Advance.");
+    }
     Prune();
     if (!scene_.IsAlive(id)) {
         return MakeError(ErrorCode::NotFound, "Entity (index " + std::to_string(id.index)
@@ -159,10 +215,14 @@ Result<void> PhysicsWorld::Remove(EntityId id) {
     }
     if (StaticRecord* collider = FindExact(statics_, id)) {
         statics_.erase(statics_.begin() + (collider - statics_.data()));
+        orderStale_ = true;
+        contacts_.clear();
         return {};
     }
     if (BodyRecord* body = FindExact(bodies_, id)) {
         bodies_.erase(bodies_.begin() + (body - bodies_.data()));
+        orderStale_ = true;
+        contacts_.clear();
         return {};
     }
     return MakeError(ErrorCode::NotFound, "The entity has no physics component.");
@@ -180,21 +240,26 @@ bool PhysicsWorld::Contains(EntityId id) const noexcept {
 Result<BodyState> PhysicsWorld::GetBody(EntityId id) const {
     const BodyRecord* body = FindBody(id);
     if (body == nullptr) {
-        return MakeError(ErrorCode::NotFound, "The entity is not a live dynamic body.");
+        return MakeError(ErrorCode::NotFound, "The entity is not a live dynamic body (dynamic or kinematic).");
     }
     BodyState state;
     state.position = body->position;
+    state.previousPosition = body->previousPosition;
     state.velocity = body->velocity;
     state.grounded = body->grounded;
     state.active = body->active;
     state.mass = body->mass;
+    state.type = body->type;
+    state.material = body->material;
+    state.filter = body->filter;
+    state.sensor = body->sensor;
     return state;
 }
 
 Result<void> PhysicsWorld::SetVelocity(EntityId id, const XMFLOAT3& velocity) {
     BodyRecord* body = FindBody(id);
     if (body == nullptr) {
-        return MakeError(ErrorCode::NotFound, "The entity is not a live dynamic body.");
+        return MakeError(ErrorCode::NotFound, "The entity is not a live dynamic body (dynamic or kinematic).");
     }
     if (auto valid = ValidateVelocity(velocity); !valid) {
         return valid;
@@ -203,13 +268,30 @@ Result<void> PhysicsWorld::SetVelocity(EntityId id, const XMFLOAT3& velocity) {
     return {};
 }
 
+Result<void> PhysicsWorld::SetCollisionFilter(EntityId id, CollisionFilter filter) {
+    if (filter.category == 0) return MakeError(ErrorCode::InvalidArgument, "A collision category must not be zero.");
+    if (BodyRecord* body = FindBody(id)) {
+        body->filter = filter;
+        return {};
+    }
+    if (StaticRecord* collider = FindStatic(id)) {
+        collider->filter = filter;
+        return {};
+    }
+    return MakeError(ErrorCode::NotFound, "The entity has no live physics component.");
+}
+
 Result<void> PhysicsWorld::ApplyImpulse(EntityId id, const XMFLOAT3& impulse) {
     BodyRecord* body = FindBody(id);
     if (body == nullptr) {
-        return MakeError(ErrorCode::NotFound, "The entity is not a live dynamic body.");
+        return MakeError(ErrorCode::NotFound, "The entity is not a live dynamic body (dynamic or kinematic).");
     }
     if (!Finite(impulse)) {
         return MakeError(ErrorCode::InvalidArgument, "An impulse must be finite.");
+    }
+    if (body->type == BodyType::Kinematic) {
+        return MakeError(ErrorCode::InvalidArgument,
+            "A kinematic body has infinite mass: an impulse cannot change its velocity (set the velocity instead).");
     }
     const XMFLOAT3 changed{body->velocity.x + impulse.x / body->mass, body->velocity.y + impulse.y / body->mass,
                            body->velocity.z + impulse.z / body->mass};
@@ -223,13 +305,29 @@ Result<void> PhysicsWorld::ApplyImpulse(EntityId id, const XMFLOAT3& impulse) {
 Result<void> PhysicsWorld::Teleport(EntityId id, const XMFLOAT3& position) {
     BodyRecord* body = FindBody(id);
     if (body == nullptr) {
-        return MakeError(ErrorCode::NotFound, "The entity is not a live dynamic body.");
+        return MakeError(ErrorCode::NotFound, "The entity is not a live dynamic body (dynamic or kinematic).");
     }
     if (auto moved = scene_.SetPosition(id, position); !moved) { // validates the position
         return moved;
     }
     body->position = position;
+    body->previousPosition = position; // a jump, not a movement: nothing to interpolate
     return {};
+}
+
+Result<XMFLOAT3> PhysicsWorld::InterpolatedPosition(EntityId id, double alpha) const {
+    const BodyRecord* body = FindBody(id);
+    if (body == nullptr) {
+        return MakeError(ErrorCode::NotFound, "The entity is not a live dynamic body (dynamic or kinematic).");
+    }
+    if (!std::isfinite(alpha) || alpha < 0.0 || alpha > 1.0) {
+        return MakeError(ErrorCode::InvalidArgument, "Interpolation alpha must be finite and within [0, 1].");
+    }
+    const float t = static_cast<float>(alpha);
+    return XMFLOAT3{
+        body->previousPosition.x + (body->position.x - body->previousPosition.x) * t,
+        body->previousPosition.y + (body->position.y - body->previousPosition.y) * t,
+        body->previousPosition.z + (body->position.z - body->previousPosition.z) * t};
 }
 
 Result<void> PhysicsWorld::SetActive(EntityId id, bool active) {
@@ -246,16 +344,32 @@ Result<void> PhysicsWorld::SetActive(EntityId id, bool active) {
 
 // --- Simulation ---------------------------------------------------------------------------------
 
-Result<AdvanceReport> PhysicsWorld::Advance(double frameSeconds) {
+Result<AdvanceReport> PhysicsWorld::Advance(double frameSeconds, const PreStepCallback& beforeStep) {
+    if (advancing_) {
+        return MakeError(ErrorCode::InvalidArgument, "Advance cannot be called from inside the pre-step callback.");
+    }
     auto plan = stepper_.Accumulate(frameSeconds);
     if (!plan) {
         return plan.GetError();
     }
+    struct AdvanceScope {
+        bool& flag;
+        explicit AdvanceScope(bool& value) noexcept : flag(value) { flag = true; }
+        ~AdvanceScope() { flag = false; }
+    } scope(advancing_);
     Prune();
+    AdvanceReport report;
     if (plan.Value().steps > 0) {
+        RefreshOrder();
         CollectStaticBoxes();
         for (int step = 0; step < plan.Value().steps; ++step) {
-            StepOnce();
+            if (beforeStep) {
+                beforeStep(settings_.fixedStepSeconds);
+            }
+            const StepReport stepped = StepOnce();
+            report.candidatePairs += stepped.candidatePairs;
+            report.contactsSolved += stepped.contactsSolved;
+            report.speculativeContacts += stepped.speculativeContacts;
         }
         stats_.steps += static_cast<std::uint64_t>(plan.Value().steps);
     }
@@ -263,7 +377,6 @@ Result<AdvanceReport> PhysicsWorld::Advance(double frameSeconds) {
         ++stats_.framesWithDiscard;
         stats_.discardedSeconds += plan.Value().discardedSeconds;
     }
-    AdvanceReport report;
     report.steps = plan.Value().steps;
     report.discardedSeconds = plan.Value().discardedSeconds;
     report.alpha = stepper_.Alpha();
@@ -272,7 +385,13 @@ Result<AdvanceReport> PhysicsWorld::Advance(double frameSeconds) {
 
 void PhysicsWorld::CollectStaticBoxes() {
     staticBoxes_.clear();
-    for (const StaticRecord& collider : statics_) {
+    staticMaterials_.clear();
+    staticEntities_.clear();
+    staticKeys_.clear();
+    staticFilters_.clear();
+    staticSensors_.clear();
+    for (const std::uint32_t index : staticOrder_) {
+        const StaticRecord& collider = statics_[index];
         if (!collider.active) {
             continue;
         }
@@ -284,13 +403,26 @@ void PhysicsWorld::CollectStaticBoxes() {
         const Aabb box = WorldAabb(collider.local, world.Value());
         if (BoxIsFinite(box)) {
             staticBoxes_.push_back(box);
+            staticMaterials_.push_back(collider.material);
+            staticEntities_.push_back(collider.id);
+            staticKeys_.push_back(EntityKey(collider.id));
+            staticFilters_.push_back(collider.filter);
+            staticSensors_.push_back(static_cast<std::uint8_t>(collider.sensor));
         }
     }
 }
 
-void PhysicsWorld::StepOnce() {
+// One fixed step. Gathers the participating bodies (the active ones, in the order they were added), hands
+// them and the static boxes to the contact solver (ContactSolver.h describes the stages), writes the
+// results back to the body records and the positions into the scene, and publishes the contacts.
+StepReport PhysicsWorld::StepOnce() {
     const float dt = static_cast<float>(settings_.fixedStepSeconds);
-    for (BodyRecord& body : bodies_) {
+    RefreshOrder(); // components added or removed by the pre-step callback
+    stepBodies_.clear();
+    stepRecords_.clear();
+    stepCentres_.clear();
+    for (const std::uint32_t index : bodyOrder_) {
+        BodyRecord& body = bodies_[index];
         if (!body.active) {
             continue;
         }
@@ -314,29 +446,82 @@ void PhysicsWorld::StepOnce() {
         DirectX::XMFLOAT4X4 world;
         DirectX::XMStoreFloat4x4(&world, LocalMatrix(placed));
 
-        BodyMotion motion;
-        motion.box = WorldAabb(body.local, world);
-        motion.velocity = body.velocity;
-        const XMFLOAT3 before = motion.box.center;
-        const XMFLOAT3 acceleration{settings_.gravity.x * body.gravityScale,
-            settings_.gravity.y * body.gravityScale, settings_.gravity.z * body.gravityScale};
-        StepBody(motion, staticBoxes_, acceleration, dt);
-
-        body.position.x += motion.box.center.x - before.x;
-        body.position.y += motion.box.center.y - before.y;
-        body.position.z += motion.box.center.z - before.z;
-        body.velocity = motion.velocity;
-        body.grounded = motion.grounded;
-        if (motion.unresolved) {
-            ++stats_.unresolvedPenetrations;
+        SolverBody participant;
+        participant.box = WorldAabb(body.local, world);
+        if (!BoxIsFinite(participant.box) || !(participant.box.halfExtents.x > 0.0f)
+                || !(participant.box.halfExtents.y > 0.0f) || !(participant.box.halfExtents.z > 0.0f)) {
+            body.active = false;
+            ++stats_.disabledBodies;
+            continue;
         }
+        participant.velocity = body.velocity;
+        participant.kinematic = body.type == BodyType::Kinematic;
+        participant.inverseMass = participant.kinematic ? 0.0f : 1.0f / body.mass;
+        participant.gravityScale = body.gravityScale;
+        participant.material = body.material;
+        participant.filter = body.filter;
+        participant.sensor = body.sensor;
+        participant.key = EntityKey(body.id);
+        stepCentres_.push_back(participant.box.center);
+        stepBodies_.push_back(participant);
+        stepRecords_.push_back(&body);
+    }
+
+    StepReport report;
+    contacts_.clear();
+    sensorContacts_.clear();
+    if (stepBodies_.empty()) {
+        return report;
+    }
+    const StaticSet statics{staticBoxes_, staticMaterials_, staticKeys_, staticFilters_, staticSensors_};
+    report = StepBodies(stepBodies_, statics, settings_.gravity, dt, settings_.solver, workspace_);
+    stats_.unresolvedPenetrations += report.unresolvedPairs;
+    stats_.candidatePairs += report.candidatePairs;
+    stats_.contactsSolved += report.contactsSolved;
+    stats_.speculativeContacts += report.speculativeContacts;
+    stats_.sweepBlocks += report.sweepBlocks;
+    stats_.sanitizedBodies += report.sanitizedBodies;
+
+    for (std::size_t i = 0; i < stepBodies_.size(); ++i) {
+        BodyRecord& body = *stepRecords_[i];
+        const SolverBody& result = stepBodies_[i];
+        body.previousPosition = body.position;
+        body.position.x += result.box.center.x - stepCentres_[i].x;
+        body.position.y += result.box.center.y - stepCentres_[i].y;
+        body.position.z += result.box.center.z - stepCentres_[i].z;
+        body.velocity = result.velocity;
+        body.grounded = result.grounded;
         if (auto written = scene_.SetPosition(body.id, body.position); !written) {
             // The body left the range the scene accepts (for instance after falling for hours into
-            // an endless void): freeze it where the scene last had it.
+            // an endless void): restore the last scene position before disabling it.
+            if (auto current = scene_.GetTransform(body.id); current) {
+                body.position = current.Value().position;
+                body.previousPosition = body.position;
+            }
+            body.velocity = {};
             body.active = false;
             ++stats_.disabledBodies;
         }
     }
+
+    contacts_.reserve(workspace_.contacts.size());
+    for (const Contact& contact : workspace_.contacts) {
+        ContactInfo info;
+        info.a = stepRecords_[contact.a]->id;
+        info.b = contact.bIsStatic ? staticEntities_[contact.b] : stepRecords_[contact.b]->id;
+        info.bIsStatic = contact.bIsStatic;
+        info.normal = contact.normal;
+        info.point = contact.point;
+        info.penetration = contact.penetration;
+        info.normalImpulse = contact.normalImpulse;
+        if ((contact.bIsStatic && !staticSensors_.empty() && staticSensors_[contact.b])
+                || (!contact.bIsStatic && stepBodies_[contact.b].sensor) || stepBodies_[contact.a].sensor) {
+            sensorContacts_.push_back(info);
+        } else {
+            contacts_.push_back(info);
+        }
+    }
+    return report;
 }
 
 } // namespace hollow

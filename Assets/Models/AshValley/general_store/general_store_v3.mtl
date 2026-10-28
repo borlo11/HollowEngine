@@ -1,0 +1,33 @@
+# Blender-authored V3 export; Hollow Engine supported MTL subset.
+newmtl gs_brick
+Kd 0.800000 0.800000 0.800000
+newmtl gs_brick_dark
+Kd 0.800000 0.800000 0.800000
+newmtl gs_canvas
+Kd 0.800000 0.800000 0.800000
+newmtl gs_ceiling
+Kd 0.800000 0.800000 0.800000
+newmtl gs_concrete
+Kd 0.800000 0.800000 0.800000
+newmtl gs_glass
+Kd 0.800000 0.800000 0.800000
+newmtl gs_goods
+Kd 0.800000 0.800000 0.800000
+newmtl gs_metal_dark
+Kd 0.800000 0.800000 0.800000
+newmtl gs_metal_roof
+Kd 0.800000 0.800000 0.800000
+newmtl gs_paint_cream
+Kd 0.800000 0.800000 0.800000
+newmtl gs_paint_green
+Kd 0.800000 0.800000 0.800000
+newmtl gs_plaster
+Kd 0.800000 0.800000 0.800000
+newmtl gs_sign
+Kd 0.800000 0.800000 0.800000
+newmtl gs_stone
+Kd 0.800000 0.800000 0.800000
+newmtl gs_wood_floor
+Kd 0.800000 0.800000 0.800000
+newmtl gs_wood_shelf
+Kd 0.800000 0.800000 0.800000

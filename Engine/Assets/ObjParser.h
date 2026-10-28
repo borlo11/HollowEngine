@@ -4,7 +4,8 @@
 // touches a file, a GPU or any Windows API, so it is tested without a window or a device.
 //
 // Supported statements
-//   v x y z [w]  | v x y z r g b   position (w and the colors are ignored, see warnings)
+//   v x y z [w]  | v x y z r g b   position (w is ignored; the colors too unless
+//                                    ObjOptions::importVertexColors is set, see warnings)
 //   vt u [v [w]]                     texture coordinate (a missing v is 0, w is ignored)
 //   vn x y z                         normal (any length; normalized on import)
 //   f a b c ...                      polygon with 3 or more corners; each corner is v, v/vt, v//vn or v/vt/vn
@@ -68,6 +69,10 @@ struct ObjLimits {
 
 struct ObjOptions {
     ObjLimits limits;
+    // false (default): "v x y z r g b" colors are ignored and reported, every vertex is white.
+    // true: they become the vertex colors (sRGB display values, clamped to [0, 1], alpha 1) and
+    // positions without colors are white. Vertices that differ only in color stay separate.
+    bool importVertexColors = false;
 };
 
 struct ObjPart {

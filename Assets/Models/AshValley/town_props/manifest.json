@@ -1,0 +1,82 @@
+{
+  "pickup_truck": {
+    "triangles": 11468,
+    "bounds_min": [
+      -1.17,
+      0.0,
+      -2.584
+    ],
+    "bounds_max": [
+      1.17,
+      1.93,
+      2.591
+    ],
+    "front": "-Z",
+    "up": "+Y",
+    "units": "meters"
+  },
+  "fuel_pump": {
+    "triangles": 3332,
+    "bounds_min": [
+      -0.617,
+      0.0,
+      -0.325
+    ],
+    "bounds_max": [
+      0.617,
+      1.79,
+      0.325
+    ],
+    "front": "-Z",
+    "up": "+Y",
+    "units": "meters"
+  },
+  "bench": {
+    "triangles": 2688,
+    "bounds_min": [
+      -0.93,
+      0.0,
+      -0.33
+    ],
+    "bounds_max": [
+      0.93,
+      1.0045,
+      0.3584
+    ],
+    "front": "-Z",
+    "up": "+Y",
+    "units": "meters"
+  },
+  "trash_bin": {
+    "triangles": 3284,
+    "bounds_min": [
+      -0.3,
+      0.0,
+      -0.3
+    ],
+    "bounds_max": [
+      0.3,
+      0.965,
+      0.3
+    ],
+    "front": "-Z",
+    "up": "+Y",
+    "units": "meters"
+  },
+  "diner_sign": {
+    "triangles": 3392,
+    "bounds_min": [
+      -1.36,
+      0.0,
+      -0.57
+    ],
+    "bounds_max": [
+      1.36,
+      4.0762,
+      0.19
+    ],
+    "front": "-Z",
+    "up": "+Y",
+    "units": "meters"
+  }
+}

@@ -33,8 +33,14 @@ std::optional<AssetResolver> LocateAssets(Logger& logger) {
 Application::Application(Logger& logger, const WindowConfig& windowConfig,
                          std::array<float, 4> clearColor)
     : logger_(logger), sdl_(logger), window_(logger, windowConfig),
-      input_(logger, window_.Handle()), renderer_(logger, window_.Handle()),
+      input_(logger, window_.Handle()), renderer_(logger, window_.Handle(), true),
       assets_(logger, renderer_, LocateAssets(logger)), clearColor_(clearColor) {}
+
+Application::Application(Logger& logger, const RuntimeConfig& config)
+    : logger_(logger), sdl_(logger),
+      window_(logger, WindowConfig{std::string(kEngineName) + " " + std::string(kEngineVersion), config.width, config.height}),
+      input_(logger, window_.Handle()), renderer_(logger, window_.Handle(), config.vsync),
+      assets_(logger, renderer_, LocateAssets(logger)), clearColor_(config.clearColor) {}
 
 void Application::Run(const std::function<void(double)>& update,
                       std::span<const RenderItem> items, const FrameMatrices* frame,
@@ -66,7 +72,9 @@ void Application::RunLoop(const std::function<void(double)>& update,
     const FrameMatrices identityFrame;
     const FrameLighting unlit;
     bool running = true;
-    while (running) {
+    quitRequested_ = false;
+    frameCount_ = 0;
+    while (running && !quitRequested_) {
         const double deltaTime = clock.Tick();
 
         SDL_Event event{};
@@ -86,6 +94,8 @@ void Application::RunLoop(const std::function<void(double)>& update,
         }
 
         input_.Update();
+        ++frameCount_;
+        static_cast<void>(assets_.PollHotReload());
         update(deltaTime);
         const FrameView view = prepare();
 
@@ -109,6 +119,12 @@ Input& Application::InputState() noexcept {
 
 AssetManager& Application::Assets() noexcept {
     return assets_;
+}
+
+void Application::SetWindowTitle(const std::string& title) {
+    if (!SDL_SetWindowTitle(window_.Handle(), title.c_str())) {
+        logger_.Warning(std::string("Could not update window title: ") + SDL_GetError());
+    }
 }
 
 } // namespace hollow

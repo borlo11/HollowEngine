@@ -1,0 +1,9 @@
+# Original Ash Valley civic street prop; metric UVs and diffuse color.
+newmtl dark_steel_chain_and_gaskets
+Kd 0.100000 0.130000 0.120000
+newmtl hydrant_sun_faded_cap
+Kd 0.520000 0.190000 0.100000
+newmtl municipal_faded_red_cast_iron
+Kd 0.430000 0.110000 0.075000
+newmtl weathered_galvanized_bolts
+Kd 0.370000 0.410000 0.390000

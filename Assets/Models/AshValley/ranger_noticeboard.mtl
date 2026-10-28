@@ -1,0 +1,17 @@
+# Ash Valley original Blender asset; diffuse materials for Hollow Engine.
+newmtl aged_galvanized_roof
+Kd 0.240000 0.270000 0.260000
+newmtl cream_enamel_lettering
+Kd 0.880000 0.840000 0.700000
+newmtl dark_steel_bolts
+Kd 0.140000 0.160000 0.150000
+newmtl faded_green_board
+Kd 0.150000 0.235000 0.180000
+newmtl ranger_forest_green
+Kd 0.125000 0.210000 0.165000
+newmtl recessed_wood_grain
+Kd 0.240000 0.200000 0.150000
+newmtl sun_bleached_timber
+Kd 0.470000 0.400000 0.300000
+newmtl weathered_pressure_treated_timber
+Kd 0.400000 0.330000 0.240000

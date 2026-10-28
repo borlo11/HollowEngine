@@ -1,0 +1,17 @@
+{
+  "branch": "hollow-0.13-0.17",
+  "head": "56c8b6b",
+  "baseline_files_missing": [],
+  "frozen_visual_files_checked": 51,
+  "frozen_visual_files_changed": [],
+  "version_marker_files_unchanged": {
+    "Game/AshValleyVersion.h": true,
+    "Engine/Core/Version.h": true,
+    "CMakeLists.txt": true
+  },
+  "art_direction_and_manual_unchanged": {
+    "ART_DIRECTION.md": true,
+    "ASH_VALLEY_1.0_MANUAL.md": true
+  },
+  "note": "No commit/push/reset/clean/stash/branch switch/tag/version promotion was performed."
+}

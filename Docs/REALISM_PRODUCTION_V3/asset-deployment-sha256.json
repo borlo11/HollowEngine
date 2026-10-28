@@ -1,0 +1,677 @@
+[
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_a_lod0.mtl",
+    "bytes": 170,
+    "sha256": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc",
+    "runtime": {
+      "Debug": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc",
+      "Release": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_a_lod0.obj",
+    "bytes": 1089854,
+    "sha256": "e429ad1c4982bf8a9782e5b8e58a33ce5e7261db4f4226695616afa011aaeefd",
+    "runtime": {
+      "Debug": "e429ad1c4982bf8a9782e5b8e58a33ce5e7261db4f4226695616afa011aaeefd",
+      "Release": "e429ad1c4982bf8a9782e5b8e58a33ce5e7261db4f4226695616afa011aaeefd"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_a_lod1.mtl",
+    "bytes": 170,
+    "sha256": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc",
+    "runtime": {
+      "Debug": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc",
+      "Release": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_a_lod1.obj",
+    "bytes": 525122,
+    "sha256": "724a959b6f9e0c83a8443dc39592905a4f0061a6ce22562ff53506fc548d99e0",
+    "runtime": {
+      "Debug": "724a959b6f9e0c83a8443dc39592905a4f0061a6ce22562ff53506fc548d99e0",
+      "Release": "724a959b6f9e0c83a8443dc39592905a4f0061a6ce22562ff53506fc548d99e0"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_a_lod2.mtl",
+    "bytes": 123,
+    "sha256": "c6df7b5effd32250ea44cfee033f41381f0dce342250f007b958863ecb165840",
+    "runtime": {
+      "Debug": "c6df7b5effd32250ea44cfee033f41381f0dce342250f007b958863ecb165840",
+      "Release": "c6df7b5effd32250ea44cfee033f41381f0dce342250f007b958863ecb165840"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_a_lod2.obj",
+    "bytes": 916,
+    "sha256": "c0eca129334e2b1b10f41ba8fbb13b217be2ef1d5846ffaa22d4f9cccfbae33c",
+    "runtime": {
+      "Debug": "c0eca129334e2b1b10f41ba8fbb13b217be2ef1d5846ffaa22d4f9cccfbae33c",
+      "Release": "c0eca129334e2b1b10f41ba8fbb13b217be2ef1d5846ffaa22d4f9cccfbae33c"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_b_lod0.mtl",
+    "bytes": 170,
+    "sha256": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc",
+    "runtime": {
+      "Debug": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc",
+      "Release": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_b_lod0.obj",
+    "bytes": 1092267,
+    "sha256": "5327129a2a59ff6afb3c2b6a80490fe7dcfd34ac32bdbfbfe0d5e1af7403539e",
+    "runtime": {
+      "Debug": "5327129a2a59ff6afb3c2b6a80490fe7dcfd34ac32bdbfbfe0d5e1af7403539e",
+      "Release": "5327129a2a59ff6afb3c2b6a80490fe7dcfd34ac32bdbfbfe0d5e1af7403539e"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_b_lod1.mtl",
+    "bytes": 170,
+    "sha256": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc",
+    "runtime": {
+      "Debug": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc",
+      "Release": "5d0d3db1ccf43caad7d8dbbe12b4ab341fc080f99073eb447841d806f52dedbc"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_b_lod1.obj",
+    "bytes": 526068,
+    "sha256": "13cf64436ae116efb5d3ae1d74b804f9ec00877dbde5fb763fb88dcccc42f687",
+    "runtime": {
+      "Debug": "13cf64436ae116efb5d3ae1d74b804f9ec00877dbde5fb763fb88dcccc42f687",
+      "Release": "13cf64436ae116efb5d3ae1d74b804f9ec00877dbde5fb763fb88dcccc42f687"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_b_lod2.mtl",
+    "bytes": 123,
+    "sha256": "161f791c668c7fa4408bb4782a11f350e2b6cd67136e04f2075dfddd85117889",
+    "runtime": {
+      "Debug": "161f791c668c7fa4408bb4782a11f350e2b6cd67136e04f2075dfddd85117889",
+      "Release": "161f791c668c7fa4408bb4782a11f350e2b6cd67136e04f2075dfddd85117889"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/beech_b_lod2.obj",
+    "bytes": 916,
+    "sha256": "6c9e0fc36ee5cb0d5be6950e5ff5041ae8521ed5d44cabaa95c1173e5cdf5fa2",
+    "runtime": {
+      "Debug": "6c9e0fc36ee5cb0d5be6950e5ff5041ae8521ed5d44cabaa95c1173e5cdf5fa2",
+      "Release": "6c9e0fc36ee5cb0d5be6950e5ff5041ae8521ed5d44cabaa95c1173e5cdf5fa2"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_a_lod0.mtl",
+    "bytes": 170,
+    "sha256": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd",
+    "runtime": {
+      "Debug": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd",
+      "Release": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_a_lod0.obj",
+    "bytes": 998958,
+    "sha256": "851d05d096ac86f9be24f11037ecaea0ab46b984eadd17c7a1ae9f27bb7fb20d",
+    "runtime": {
+      "Debug": "851d05d096ac86f9be24f11037ecaea0ab46b984eadd17c7a1ae9f27bb7fb20d",
+      "Release": "851d05d096ac86f9be24f11037ecaea0ab46b984eadd17c7a1ae9f27bb7fb20d"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_a_lod1.mtl",
+    "bytes": 170,
+    "sha256": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd",
+    "runtime": {
+      "Debug": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd",
+      "Release": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_a_lod1.obj",
+    "bytes": 481614,
+    "sha256": "327ce119b00db1f1c0ffc6dfc26a641b3002095334f710bb3bfa22d4c98ca3a3",
+    "runtime": {
+      "Debug": "327ce119b00db1f1c0ffc6dfc26a641b3002095334f710bb3bfa22d4c98ca3a3",
+      "Release": "327ce119b00db1f1c0ffc6dfc26a641b3002095334f710bb3bfa22d4c98ca3a3"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_a_lod2.mtl",
+    "bytes": 123,
+    "sha256": "98f2a701e1f741b588363c7806ab69c8bf2b95782294ecb5575e7f3b76335e3c",
+    "runtime": {
+      "Debug": "98f2a701e1f741b588363c7806ab69c8bf2b95782294ecb5575e7f3b76335e3c",
+      "Release": "98f2a701e1f741b588363c7806ab69c8bf2b95782294ecb5575e7f3b76335e3c"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_a_lod2.obj",
+    "bytes": 916,
+    "sha256": "cb34bb2d5e868be72ab267289e8f3dbe4bd930d5b0f3c614d7edff694884672c",
+    "runtime": {
+      "Debug": "cb34bb2d5e868be72ab267289e8f3dbe4bd930d5b0f3c614d7edff694884672c",
+      "Release": "cb34bb2d5e868be72ab267289e8f3dbe4bd930d5b0f3c614d7edff694884672c"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_b_lod0.mtl",
+    "bytes": 170,
+    "sha256": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd",
+    "runtime": {
+      "Debug": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd",
+      "Release": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_b_lod0.obj",
+    "bytes": 1000162,
+    "sha256": "b68f6c00e8b1796e3f79056d798720c1ceec459e891a58e48cc39b2904b417a6",
+    "runtime": {
+      "Debug": "b68f6c00e8b1796e3f79056d798720c1ceec459e891a58e48cc39b2904b417a6",
+      "Release": "b68f6c00e8b1796e3f79056d798720c1ceec459e891a58e48cc39b2904b417a6"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_b_lod1.mtl",
+    "bytes": 170,
+    "sha256": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd",
+    "runtime": {
+      "Debug": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd",
+      "Release": "d0c16b3fc447e7d23fb0a1fcd6efa5af2b1c109bcf6388a163cdd6352c5475bd"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_b_lod1.obj",
+    "bytes": 482545,
+    "sha256": "8477a22987c8190b8c0d8478d13bb30e412cac8414a6a0532f1234d0d67e2759",
+    "runtime": {
+      "Debug": "8477a22987c8190b8c0d8478d13bb30e412cac8414a6a0532f1234d0d67e2759",
+      "Release": "8477a22987c8190b8c0d8478d13bb30e412cac8414a6a0532f1234d0d67e2759"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_b_lod2.mtl",
+    "bytes": 123,
+    "sha256": "e57538fba2f5398667a84aa32b8756f05de5b4cd4675d921835844dd91bd9401",
+    "runtime": {
+      "Debug": "e57538fba2f5398667a84aa32b8756f05de5b4cd4675d921835844dd91bd9401",
+      "Release": "e57538fba2f5398667a84aa32b8756f05de5b4cd4675d921835844dd91bd9401"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/maple_b_lod2.obj",
+    "bytes": 916,
+    "sha256": "0943276b76893facf141265704ffd07d55cb8677ecd9b8438af466765ec1aeaf",
+    "runtime": {
+      "Debug": "0943276b76893facf141265704ffd07d55cb8677ecd9b8438af466765ec1aeaf",
+      "Release": "0943276b76893facf141265704ffd07d55cb8677ecd9b8438af466765ec1aeaf"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_a_lod0.mtl",
+    "bytes": 166,
+    "sha256": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c",
+    "runtime": {
+      "Debug": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c",
+      "Release": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_a_lod0.obj",
+    "bytes": 909941,
+    "sha256": "7b67f7b42eec739d95ee566c29de35a1503526bee9773cef89651c887b360a7d",
+    "runtime": {
+      "Debug": "7b67f7b42eec739d95ee566c29de35a1503526bee9773cef89651c887b360a7d",
+      "Release": "7b67f7b42eec739d95ee566c29de35a1503526bee9773cef89651c887b360a7d"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_a_lod1.mtl",
+    "bytes": 166,
+    "sha256": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c",
+    "runtime": {
+      "Debug": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c",
+      "Release": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_a_lod1.obj",
+    "bytes": 440069,
+    "sha256": "c042bbb50a26a7de32f8220a16ff655b31225929b64309221b5ac7ea39fdcb91",
+    "runtime": {
+      "Debug": "c042bbb50a26a7de32f8220a16ff655b31225929b64309221b5ac7ea39fdcb91",
+      "Release": "c042bbb50a26a7de32f8220a16ff655b31225929b64309221b5ac7ea39fdcb91"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_a_lod2.mtl",
+    "bytes": 121,
+    "sha256": "2ac7ed87548e5b7904f5cc8ef4e6999a8fc0d01000f17092c85a075909f53854",
+    "runtime": {
+      "Debug": "2ac7ed87548e5b7904f5cc8ef4e6999a8fc0d01000f17092c85a075909f53854",
+      "Release": "2ac7ed87548e5b7904f5cc8ef4e6999a8fc0d01000f17092c85a075909f53854"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_a_lod2.obj",
+    "bytes": 910,
+    "sha256": "3b38e60e0a0dcc70d402b700e9e80d9ebe101b1de6ff60822a1e037442ecdf5d",
+    "runtime": {
+      "Debug": "3b38e60e0a0dcc70d402b700e9e80d9ebe101b1de6ff60822a1e037442ecdf5d",
+      "Release": "3b38e60e0a0dcc70d402b700e9e80d9ebe101b1de6ff60822a1e037442ecdf5d"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_b_lod0.mtl",
+    "bytes": 166,
+    "sha256": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c",
+    "runtime": {
+      "Debug": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c",
+      "Release": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_b_lod0.obj",
+    "bytes": 914864,
+    "sha256": "59fd463122ce03da76a155d4dd9147cb659e9f510f0f66821ecbae06b325f3af",
+    "runtime": {
+      "Debug": "59fd463122ce03da76a155d4dd9147cb659e9f510f0f66821ecbae06b325f3af",
+      "Release": "59fd463122ce03da76a155d4dd9147cb659e9f510f0f66821ecbae06b325f3af"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_b_lod1.mtl",
+    "bytes": 166,
+    "sha256": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c",
+    "runtime": {
+      "Debug": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c",
+      "Release": "08da222818eef0eef72fc47b276e26c037a67678a64390d5a06e543e9bbc246c"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_b_lod1.obj",
+    "bytes": 442072,
+    "sha256": "1c43b2e895a63f69dd56df2d5e54752047e13337fe0c62af7f9e4d5f8fceae12",
+    "runtime": {
+      "Debug": "1c43b2e895a63f69dd56df2d5e54752047e13337fe0c62af7f9e4d5f8fceae12",
+      "Release": "1c43b2e895a63f69dd56df2d5e54752047e13337fe0c62af7f9e4d5f8fceae12"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_b_lod2.mtl",
+    "bytes": 121,
+    "sha256": "87557492b6ac2f29ef390dab0f42a92afa0266228a6ed36174f95eeb8999eb18",
+    "runtime": {
+      "Debug": "87557492b6ac2f29ef390dab0f42a92afa0266228a6ed36174f95eeb8999eb18",
+      "Release": "87557492b6ac2f29ef390dab0f42a92afa0266228a6ed36174f95eeb8999eb18"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/forest_pilot/oak_b_lod2.obj",
+    "bytes": 910,
+    "sha256": "f6bedc839af8b5274df8d51b5c99683dbb79b8a03b678ce5c44f62495097a4fc",
+    "runtime": {
+      "Debug": "f6bedc839af8b5274df8d51b5c99683dbb79b8a03b678ce5c44f62495097a4fc",
+      "Release": "f6bedc839af8b5274df8d51b5c99683dbb79b8a03b678ce5c44f62495097a4fc"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/general_store/general_store_v3.mtl",
+    "bytes": 846,
+    "sha256": "dfed0594d666160f05648f8c45fe24a933d55ce96981397036ce6bab388a1b20",
+    "runtime": {
+      "Debug": "dfed0594d666160f05648f8c45fe24a933d55ce96981397036ce6bab388a1b20",
+      "Release": "dfed0594d666160f05648f8c45fe24a933d55ce96981397036ce6bab388a1b20"
+    }
+  },
+  {
+    "source": "Assets/Models/AshValley/general_store/general_store_v3.obj",
+    "bytes": 3750506,
+    "sha256": "6e5dc6a1a13d273ad4e0aaf315541d9ac24d01d153948f972e5e0271f416cdbc",
+    "runtime": {
+      "Debug": "6e5dc6a1a13d273ad4e0aaf315541d9ac24d01d153948f972e5e0271f416cdbc",
+      "Release": "6e5dc6a1a13d273ad4e0aaf315541d9ac24d01d153948f972e5e0271f416cdbc"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/beech_a_impostor.png",
+    "bytes": 261605,
+    "sha256": "4a75084d2620d5b2b2e28507dace78d408f42c627c719d541b3b17472c9d6517",
+    "runtime": {
+      "Debug": "4a75084d2620d5b2b2e28507dace78d408f42c627c719d541b3b17472c9d6517",
+      "Release": "4a75084d2620d5b2b2e28507dace78d408f42c627c719d541b3b17472c9d6517"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/beech_b_impostor.png",
+    "bytes": 286393,
+    "sha256": "11a32f10206d1b2fe19bfce9c19002c2ef032983495b68939b67d6c57ce32112",
+    "runtime": {
+      "Debug": "11a32f10206d1b2fe19bfce9c19002c2ef032983495b68939b67d6c57ce32112",
+      "Release": "11a32f10206d1b2fe19bfce9c19002c2ef032983495b68939b67d6c57ce32112"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/beech_bark.png",
+    "bytes": 183681,
+    "sha256": "763789e9827fb891882194fa01035106967435fd41a42e4c4ae5bc7a79eb29d5",
+    "runtime": {
+      "Debug": "763789e9827fb891882194fa01035106967435fd41a42e4c4ae5bc7a79eb29d5",
+      "Release": "763789e9827fb891882194fa01035106967435fd41a42e4c4ae5bc7a79eb29d5"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/beech_bark_normal.png",
+    "bytes": 69283,
+    "sha256": "fe7a722ff2d04ae6343d22d35daeb2a021569ca27c1b995778136dc7ab0dfeb8",
+    "runtime": {
+      "Debug": "fe7a722ff2d04ae6343d22d35daeb2a021569ca27c1b995778136dc7ab0dfeb8",
+      "Release": "fe7a722ff2d04ae6343d22d35daeb2a021569ca27c1b995778136dc7ab0dfeb8"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/beech_leaves.png",
+    "bytes": 69016,
+    "sha256": "7ef10a2933f455426e046b7132bdc32391775f78d1eed52305c618d513e532e4",
+    "runtime": {
+      "Debug": "7ef10a2933f455426e046b7132bdc32391775f78d1eed52305c618d513e532e4",
+      "Release": "7ef10a2933f455426e046b7132bdc32391775f78d1eed52305c618d513e532e4"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/maple_a_impostor.png",
+    "bytes": 272401,
+    "sha256": "bcae35cf202c49f25b4d8b09ff25f9271892dde7c60436ead8ee1f7f04192d44",
+    "runtime": {
+      "Debug": "bcae35cf202c49f25b4d8b09ff25f9271892dde7c60436ead8ee1f7f04192d44",
+      "Release": "bcae35cf202c49f25b4d8b09ff25f9271892dde7c60436ead8ee1f7f04192d44"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/maple_b_impostor.png",
+    "bytes": 314824,
+    "sha256": "3ccd2d7a1a96c0fad74145567f260d112475bfd1d88a344aa874a2cda997e249",
+    "runtime": {
+      "Debug": "3ccd2d7a1a96c0fad74145567f260d112475bfd1d88a344aa874a2cda997e249",
+      "Release": "3ccd2d7a1a96c0fad74145567f260d112475bfd1d88a344aa874a2cda997e249"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/maple_bark.png",
+    "bytes": 177940,
+    "sha256": "8a3a4b885ae24f9400fa699ea2c7cbf68d7ec46126da76fd2c9acc7ed43183a3",
+    "runtime": {
+      "Debug": "8a3a4b885ae24f9400fa699ea2c7cbf68d7ec46126da76fd2c9acc7ed43183a3",
+      "Release": "8a3a4b885ae24f9400fa699ea2c7cbf68d7ec46126da76fd2c9acc7ed43183a3"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/maple_bark_normal.png",
+    "bytes": 91318,
+    "sha256": "53ed75606bfbd673586a648f1f987df24a3d848c5ded61b50497e5ac42760871",
+    "runtime": {
+      "Debug": "53ed75606bfbd673586a648f1f987df24a3d848c5ded61b50497e5ac42760871",
+      "Release": "53ed75606bfbd673586a648f1f987df24a3d848c5ded61b50497e5ac42760871"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/maple_leaves.png",
+    "bytes": 71039,
+    "sha256": "8a84b8d6e027935854647aa9a4211dcd3ccb86d3a0427e7e370ead7ce106cdad",
+    "runtime": {
+      "Debug": "8a84b8d6e027935854647aa9a4211dcd3ccb86d3a0427e7e370ead7ce106cdad",
+      "Release": "8a84b8d6e027935854647aa9a4211dcd3ccb86d3a0427e7e370ead7ce106cdad"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/oak_a_impostor.png",
+    "bytes": 304049,
+    "sha256": "18a881896e2b667c3655f641a90306e11170c245906cdc2e05efb0d20323c6ce",
+    "runtime": {
+      "Debug": "18a881896e2b667c3655f641a90306e11170c245906cdc2e05efb0d20323c6ce",
+      "Release": "18a881896e2b667c3655f641a90306e11170c245906cdc2e05efb0d20323c6ce"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/oak_b_impostor.png",
+    "bytes": 270245,
+    "sha256": "945ea20c3561297eecda46c1c0cf659b87597b104a7297c3ea1db2d38366e4c6",
+    "runtime": {
+      "Debug": "945ea20c3561297eecda46c1c0cf659b87597b104a7297c3ea1db2d38366e4c6",
+      "Release": "945ea20c3561297eecda46c1c0cf659b87597b104a7297c3ea1db2d38366e4c6"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/oak_bark.png",
+    "bytes": 199403,
+    "sha256": "ba13b10043be70fcf9cb240d2e76af3226a5a4b9c829d18c767088a9840b0f7b",
+    "runtime": {
+      "Debug": "ba13b10043be70fcf9cb240d2e76af3226a5a4b9c829d18c767088a9840b0f7b",
+      "Release": "ba13b10043be70fcf9cb240d2e76af3226a5a4b9c829d18c767088a9840b0f7b"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/oak_bark_normal.png",
+    "bytes": 122582,
+    "sha256": "e5b7e30d675147f32bc202c2a5e1da89ee9c5dcfc392053ff511d0bb08ac0680",
+    "runtime": {
+      "Debug": "e5b7e30d675147f32bc202c2a5e1da89ee9c5dcfc392053ff511d0bb08ac0680",
+      "Release": "e5b7e30d675147f32bc202c2a5e1da89ee9c5dcfc392053ff511d0bb08ac0680"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/ForestPilot/oak_leaves.png",
+    "bytes": 71091,
+    "sha256": "f833d35cc95354ae6cd315f60faaaba63e82ba2d744ebd3d7e79be06f1b53937",
+    "runtime": {
+      "Debug": "f833d35cc95354ae6cd315f60faaaba63e82ba2d744ebd3d7e79be06f1b53937",
+      "Release": "f833d35cc95354ae6cd315f60faaaba63e82ba2d744ebd3d7e79be06f1b53937"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_brick.png",
+    "bytes": 279015,
+    "sha256": "7a22cc29fec0d976a55e32d174f5ce364124bace87ae1a92c50337aa453c97e7",
+    "runtime": {
+      "Debug": "7a22cc29fec0d976a55e32d174f5ce364124bace87ae1a92c50337aa453c97e7",
+      "Release": "7a22cc29fec0d976a55e32d174f5ce364124bace87ae1a92c50337aa453c97e7"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_brick_normal.png",
+    "bytes": 510259,
+    "sha256": "c94f4161cfaafb35127e225866ce7d841b7c4a6d824e6f53feef2552dc54564d",
+    "runtime": {
+      "Debug": "c94f4161cfaafb35127e225866ce7d841b7c4a6d824e6f53feef2552dc54564d",
+      "Release": "c94f4161cfaafb35127e225866ce7d841b7c4a6d824e6f53feef2552dc54564d"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_canvas.png",
+    "bytes": 301296,
+    "sha256": "c0b3cce417edb113a8710331f534fd037d7fee4841daea60ff0f924b3aad2d5b",
+    "runtime": {
+      "Debug": "c0b3cce417edb113a8710331f534fd037d7fee4841daea60ff0f924b3aad2d5b",
+      "Release": "c0b3cce417edb113a8710331f534fd037d7fee4841daea60ff0f924b3aad2d5b"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_canvas_normal.png",
+    "bytes": 6026,
+    "sha256": "6795b0e8ade3aa86763fc3d08dd8032b5bcd27ed06c9f6fb609250e5febf2c0d",
+    "runtime": {
+      "Debug": "6795b0e8ade3aa86763fc3d08dd8032b5bcd27ed06c9f6fb609250e5febf2c0d",
+      "Release": "6795b0e8ade3aa86763fc3d08dd8032b5bcd27ed06c9f6fb609250e5febf2c0d"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_ceiling.png",
+    "bytes": 352096,
+    "sha256": "0b3d0330a8d46baceb428434fd2fc58e420be57e8a5b0eaf0bdf04b25cb5e805",
+    "runtime": {
+      "Debug": "0b3d0330a8d46baceb428434fd2fc58e420be57e8a5b0eaf0bdf04b25cb5e805",
+      "Release": "0b3d0330a8d46baceb428434fd2fc58e420be57e8a5b0eaf0bdf04b25cb5e805"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_ceiling_normal.png",
+    "bytes": 6942,
+    "sha256": "09a3f621d1baf041fe12d9f1e8002850fc6b20e2a2ffbbfa4a445ec5904f9d4e",
+    "runtime": {
+      "Debug": "09a3f621d1baf041fe12d9f1e8002850fc6b20e2a2ffbbfa4a445ec5904f9d4e",
+      "Release": "09a3f621d1baf041fe12d9f1e8002850fc6b20e2a2ffbbfa4a445ec5904f9d4e"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_concrete.png",
+    "bytes": 328625,
+    "sha256": "35f9db3e2e5ee64b4f70258b4e1910c13d3c3a969e6deb62530118bdf9071902",
+    "runtime": {
+      "Debug": "35f9db3e2e5ee64b4f70258b4e1910c13d3c3a969e6deb62530118bdf9071902",
+      "Release": "35f9db3e2e5ee64b4f70258b4e1910c13d3c3a969e6deb62530118bdf9071902"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_concrete_normal.png",
+    "bytes": 269183,
+    "sha256": "df3b1bf623c9a5b92b3700cab4e2649e8e1074f688b1ad3de26f76a8ef8c1268",
+    "runtime": {
+      "Debug": "df3b1bf623c9a5b92b3700cab4e2649e8e1074f688b1ad3de26f76a8ef8c1268",
+      "Release": "df3b1bf623c9a5b92b3700cab4e2649e8e1074f688b1ad3de26f76a8ef8c1268"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_floor.png",
+    "bytes": 70196,
+    "sha256": "fc0c94f2917e3648c2c9d701edad6fc5194f6481372855b5de72ca560258a7d5",
+    "runtime": {
+      "Debug": "fc0c94f2917e3648c2c9d701edad6fc5194f6481372855b5de72ca560258a7d5",
+      "Release": "fc0c94f2917e3648c2c9d701edad6fc5194f6481372855b5de72ca560258a7d5"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_floor_normal.png",
+    "bytes": 69134,
+    "sha256": "59f49fcb03aefa7ede70fa55bd078793bf1c5fda63b9824854055eadbe1a71f4",
+    "runtime": {
+      "Debug": "59f49fcb03aefa7ede70fa55bd078793bf1c5fda63b9824854055eadbe1a71f4",
+      "Release": "59f49fcb03aefa7ede70fa55bd078793bf1c5fda63b9824854055eadbe1a71f4"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_goods.png",
+    "bytes": 369869,
+    "sha256": "d81707b5f4e9a0b8fcf043977f030003b83bbe3ee09c3cf11fe52746e85e4962",
+    "runtime": {
+      "Debug": "d81707b5f4e9a0b8fcf043977f030003b83bbe3ee09c3cf11fe52746e85e4962",
+      "Release": "d81707b5f4e9a0b8fcf043977f030003b83bbe3ee09c3cf11fe52746e85e4962"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_goods_normal.png",
+    "bytes": 5805,
+    "sha256": "02b88dbad749a9824293f6a05b6d46724b04db2c9614838405da13a7fdb41587",
+    "runtime": {
+      "Debug": "02b88dbad749a9824293f6a05b6d46724b04db2c9614838405da13a7fdb41587",
+      "Release": "02b88dbad749a9824293f6a05b6d46724b04db2c9614838405da13a7fdb41587"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_paint.png",
+    "bytes": 99912,
+    "sha256": "370b97ca6a2da9b8ce919e97e11c817a925e6abba9b976db44a5a10320efb9ff",
+    "runtime": {
+      "Debug": "370b97ca6a2da9b8ce919e97e11c817a925e6abba9b976db44a5a10320efb9ff",
+      "Release": "370b97ca6a2da9b8ce919e97e11c817a925e6abba9b976db44a5a10320efb9ff"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_paint_normal.png",
+    "bytes": 15922,
+    "sha256": "f3e75608b35580b8fdaf555efe637d3cbf3182cd21b02e1ea787eb5ea2687041",
+    "runtime": {
+      "Debug": "f3e75608b35580b8fdaf555efe637d3cbf3182cd21b02e1ea787eb5ea2687041",
+      "Release": "f3e75608b35580b8fdaf555efe637d3cbf3182cd21b02e1ea787eb5ea2687041"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_plaster.png",
+    "bytes": 332692,
+    "sha256": "7a37dccb18ba036d254848411b81ab4d85da246250813d54c17a621ad7a27577",
+    "runtime": {
+      "Debug": "7a37dccb18ba036d254848411b81ab4d85da246250813d54c17a621ad7a27577",
+      "Release": "7a37dccb18ba036d254848411b81ab4d85da246250813d54c17a621ad7a27577"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_plaster_normal.png",
+    "bytes": 269183,
+    "sha256": "df3b1bf623c9a5b92b3700cab4e2649e8e1074f688b1ad3de26f76a8ef8c1268",
+    "runtime": {
+      "Debug": "df3b1bf623c9a5b92b3700cab4e2649e8e1074f688b1ad3de26f76a8ef8c1268",
+      "Release": "df3b1bf623c9a5b92b3700cab4e2649e8e1074f688b1ad3de26f76a8ef8c1268"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_shelf.png",
+    "bytes": 84673,
+    "sha256": "974d2738852e91dd0758ee26a6b1e37cf1e9656a7151db7bf766f02618cbc990",
+    "runtime": {
+      "Debug": "974d2738852e91dd0758ee26a6b1e37cf1e9656a7151db7bf766f02618cbc990",
+      "Release": "974d2738852e91dd0758ee26a6b1e37cf1e9656a7151db7bf766f02618cbc990"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_shelf_normal.png",
+    "bytes": 69134,
+    "sha256": "59f49fcb03aefa7ede70fa55bd078793bf1c5fda63b9824854055eadbe1a71f4",
+    "runtime": {
+      "Debug": "59f49fcb03aefa7ede70fa55bd078793bf1c5fda63b9824854055eadbe1a71f4",
+      "Release": "59f49fcb03aefa7ede70fa55bd078793bf1c5fda63b9824854055eadbe1a71f4"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_stone.png",
+    "bytes": 255541,
+    "sha256": "763daccabbbb30e2e1d36a54af67e46cc3f728284ab3a09fa16c65e1ff4d8e1e",
+    "runtime": {
+      "Debug": "763daccabbbb30e2e1d36a54af67e46cc3f728284ab3a09fa16c65e1ff4d8e1e",
+      "Release": "763daccabbbb30e2e1d36a54af67e46cc3f728284ab3a09fa16c65e1ff4d8e1e"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_stone_normal.png",
+    "bytes": 269183,
+    "sha256": "df3b1bf623c9a5b92b3700cab4e2649e8e1074f688b1ad3de26f76a8ef8c1268",
+    "runtime": {
+      "Debug": "df3b1bf623c9a5b92b3700cab4e2649e8e1074f688b1ad3de26f76a8ef8c1268",
+      "Release": "df3b1bf623c9a5b92b3700cab4e2649e8e1074f688b1ad3de26f76a8ef8c1268"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_tin.png",
+    "bytes": 306539,
+    "sha256": "f6f89b26881e88a26e934144d0ebe78b95c9372a7ba0293d0f282dce14771268",
+    "runtime": {
+      "Debug": "f6f89b26881e88a26e934144d0ebe78b95c9372a7ba0293d0f282dce14771268",
+      "Release": "f6f89b26881e88a26e934144d0ebe78b95c9372a7ba0293d0f282dce14771268"
+    }
+  },
+  {
+    "source": "Assets/Textures/AshValley/GeneralStore/gs_tin_normal.png",
+    "bytes": 28172,
+    "sha256": "1b73d0eb9dd3c54ea52f52c6645fa64a719c7a5eee1885a9329d7bd5b517ac5d",
+    "runtime": {
+      "Debug": "1b73d0eb9dd3c54ea52f52c6645fa64a719c7a5eee1885a9329d7bd5b517ac5d",
+      "Release": "1b73d0eb9dd3c54ea52f52c6645fa64a719c7a5eee1885a9329d7bd5b517ac5d"
+    }
+  }
+]

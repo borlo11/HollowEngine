@@ -1,0 +1,14 @@
+file,view,lighting,quality,width,height,eye_x,eye_y,eye_z,yaw,pitch,submitted,visible,culled,shadow_items,triangles,lod0,lod1,lod2,time_seconds,fov_radians,aspect_ratio,near_plane,far_plane
+main-street-daylight.ppm,main-street,Daylight,High,1920,1080,-51,1.55,-14,1.5708,0,5411,2738,2673,2728,560870,134,620,1969,5,1.0472,1.77778,0.1,1100
+main-street-golden.ppm,main-street,Golden hour,High,1920,1080,-51,1.55,-14,1.5708,0,5411,2738,2673,3519,560870,134,620,1969,5,1.0472,1.77778,0.1,1100
+elevated-survey-golden.ppm,elevated-survey,Golden hour,High,1920,1080,-5,22.65,-33,0.12,-0.575,5422,2302,3120,3537,369318,41,711,1982,5,1.0472,1.77778,0.1,1100
+river-road-golden.ppm,river-road,Golden hour,High,1920,1080,31,1.55,16,-1.1,-0.12,5537,1799,3738,3765,481186,185,640,2024,5,1.0472,1.77778,0.1,1100
+valley-panorama-golden.ppm,valley-panorama,Golden hour,High,1920,1080,-57,28,-34,0.25,-0.25,5358,2675,2683,3579,590674,59,620,1991,5,1.0472,1.77778,0.1,1100
+old-covered-bridge-golden.ppm,old-covered-bridge,Golden hour,High,1920,1080,0,1.55,9.5,0,0,5611,1948,3663,3152,493228,185,740,1998,5,1.0472,1.77778,0.1,1100
+community-hall-golden.ppm,community-hall,Golden hour,High,1920,1080,0,1.55,91.8,0,0,5591,819,4772,1703,313120,189,711,2003,5,1.0472,1.77778,0.1,1100
+residential-riverbend-golden.ppm,residential-riverbend,Golden hour,High,1920,1080,-36,1.55,35,-1.5708,0.1,5592,631,4961,3388,330974,204,702,1998,5,1.0472,1.77778,0.1,1100
+commercial-storefront-golden.ppm,commercial-storefront,Golden hour,High,1920,1080,-44,1.55,-11.4,0,0.13,5449,2060,3389,3697,537484,137,663,1961,5,1.0472,1.77778,0.1,1100
+riverbank-vegetation-golden.ppm,riverbank-vegetation,Golden hour,High,1920,1080,-12,1.55,9,-0.5,-0.03,5584,1642,3942,3834,445192,218,706,1972,5,1.0472,1.77778,0.1,1100
+town-map-golden.ppm,town-map,Golden hour,High,1920,1080,-5.2,1.55,-12.1,0,0.03,5539,2405,3134,3763,574292,162,711,1978,5,1.0472,1.77778,0.1,1100
+residential-side-wing-golden.ppm,residential-side-wing,Golden hour,High,1920,1080,-38,1.55,40,-1.968,0.05,5575,672,4903,2975,345306,203,704,1980,5,1.0472,1.77778,0.1,1100
+neighborhood-signage-golden.ppm,neighborhood-signage,Golden hour,High,1920,1080,-34,1.55,-4,-2.538,0.12,5489,905,4584,1726,341180,148,696,1957,5,1.0472,1.77778,0.1,1100

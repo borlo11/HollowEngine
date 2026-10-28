@@ -37,6 +37,7 @@ struct NormalEntry {
 // One corner of a face after its references were resolved, in engine space.
 struct Corner {
     std::array<float, 3> position{};
+    std::array<float, 3> color{1.0f, 1.0f, 1.0f};
     bool hasUv = false;
     std::array<float, 2> uv{};
     bool hasNormal = false;
@@ -51,11 +52,11 @@ struct CornerReference {
     bool hasNormal = false;
 };
 
-using VertexKey = std::array<std::uint32_t, 8>;
+using VertexKey = std::array<std::uint32_t, 11>;
 
 struct VertexKeyHash {
     std::size_t operator()(const VertexKey& key) const noexcept {
-        std::uint64_t hash = 1469598103934665603ull; // FNV-1a over the eight 32-bit words
+        std::uint64_t hash = 1469598103934665603ull; // FNV-1a over the 32-bit words
         for (const std::uint32_t word : key) {
             hash ^= word;
             hash *= 1099511628211ull;
@@ -245,7 +246,8 @@ struct Vec3d {
 
 class Parser final {
 public:
-    Parser(std::string_view text, const ObjOptions& options) : text_(text), limits_(options.limits) {}
+    Parser(std::string_view text, const ObjOptions& options)
+        : text_(text), limits_(options.limits), importColors_(options.importVertexColors) {}
 
     [[nodiscard]] Result<ObjModel> Run();
 
@@ -265,9 +267,11 @@ private:
 
     std::string_view text_;
     ObjLimits limits_;
+    bool importColors_ = false;
 
     std::vector<std::string_view> tokens_;
     std::vector<std::array<float, 3>> positions_;
+    std::vector<std::array<float, 3>> positionColors_; // filled only when importing colors
     std::vector<std::array<float, 2>> texCoords_;
     std::vector<NormalEntry> normals_;
     std::vector<Corner> corners_;
@@ -427,7 +431,13 @@ Result<void> Parser::ParsePosition(std::size_t lineNumber) {
     if (operands == 4 && values[3] != 1.0f) {
         weightedPositions_.Add(lineNumber);
     }
-    if (operands == 6) {
+    if (importColors_) {
+        std::array<float, 3> color{1.0f, 1.0f, 1.0f};
+        if (operands == 6) {
+            for (std::size_t i = 0; i < 3; ++i) color[i] = std::clamp(values[3 + i], 0.0f, 1.0f);
+        }
+        positionColors_.push_back(color);
+    } else if (operands == 6) {
         coloredPositions_.Add(lineNumber);
     }
     return {};
@@ -512,6 +522,9 @@ Result<void> Parser::ParseFace(std::size_t lineNumber) {
         }
         const auto& source = positions_[*position];
         corner.position = {source[0], source[1], -source[2]}; // handedness: negate Z
+        if (importColors_) {
+            corner.color = positionColors_[*position];
+        }
         if (reference.hasUv) {
             const auto uv = ResolveIndex(reference.uv, texCoords_.size());
             if (!uv) {
@@ -641,7 +654,8 @@ Result<void> Parser::EmitTriangle(PartBuilder& part, std::size_t lineNumber,
             component = NoNegativeZero(component);
         }
         const VertexKey key{Bits(position[0]), Bits(position[1]), Bits(position[2]),
-            Bits(uv[0]), Bits(uv[1]), Bits(normal[0]), Bits(normal[1]), Bits(normal[2])};
+            Bits(uv[0]), Bits(uv[1]), Bits(normal[0]), Bits(normal[1]), Bits(normal[2]),
+            Bits(corner->color[0]), Bits(corner->color[1]), Bits(corner->color[2])};
         const auto found = part.lookup.find(key);
         if (found != part.lookup.end()) {
             part.part.mesh.indices.push_back(found->second);
@@ -652,7 +666,8 @@ Result<void> Parser::EmitTriangle(PartBuilder& part, std::size_t lineNumber,
                 + std::to_string(limits_.maxVerticesPerPart) + " vertices.", ErrorCode::ResourceLimit);
         }
         const auto index = static_cast<std::uint32_t>(part.part.mesh.vertices.size());
-        part.part.mesh.vertices.emplace_back(position, std::array<float, 4>{1.0f, 1.0f, 1.0f, 1.0f}, uv, normal);
+        part.part.mesh.vertices.emplace_back(position,
+            std::array<float, 4>{corner->color[0], corner->color[1], corner->color[2], 1.0f}, uv, normal);
         part.lookup.emplace(key, index);
         part.part.mesh.indices.push_back(index);
     }

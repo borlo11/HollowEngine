@@ -13,6 +13,9 @@
 #include <string>
 #include <string_view>
 #include <unordered_set>
+#include <unordered_map>
+#include <filesystem>
+#include <vector>
 
 namespace hollow {
 
@@ -78,6 +81,13 @@ public:
     // Forgets cache entries whose assets have been released; returns how many.
     std::size_t PruneReleasedAssets() { return textures_.Prune() + models_.Prune(); }
 
+    // Polls files loaded through this manager. Changed files are invalidated without touching
+    // existing handles; callers can request the asset again and atomically replace scene handles.
+    [[nodiscard]] std::size_t PollHotReload();
+    [[nodiscard]] const std::vector<std::string>& LastReloadedAssets() const noexcept {
+        return lastReloadedAssets_;
+    }
+
 private:
     [[nodiscard]] Error Report(const std::string& failureKey, Error error);
 
@@ -88,6 +98,8 @@ private:
     AssetCache<Model> models_;
     ModelHandle fallbackModel_;
     std::unordered_set<std::string> reportedFailures_;
+    std::unordered_map<std::string, std::filesystem::file_time_type> watchedFiles_;
+    std::vector<std::string> lastReloadedAssets_;
 };
 
 } // namespace hollow

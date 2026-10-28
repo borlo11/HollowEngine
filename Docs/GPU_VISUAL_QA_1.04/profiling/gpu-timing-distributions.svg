@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="940" viewBox="0 0 1200 940">
+<rect width="1200" height="940" fill="white"/>
+<g font-family="Arial,sans-serif" fill="#17222b">
+<text x="65" y="38" font-size="26" fill="#17222b">Ash Valley — GPU elapsed timeline validation</text>
+<text x="65" y="65" font-size="16" fill="#17222b">GTX 1080 Ti · 1920×1080 High · fixed Main Street camera · all measured repeats retained</text>
+<text x="75" y="106" font-size="20" fill="#17222b">Presented: pacing changes the measured interval without changing geometry</text>
+<line x1="75" y1="280" x2="1115" y2="280" stroke="#dce3e8"/>
+<text x="25" y="285" font-size="14" fill="#17222b">0%</text>
+<line x1="75" y1="205.0" x2="1115" y2="205.0" stroke="#dce3e8"/>
+<text x="25" y="210.0" font-size="14" fill="#17222b">45%</text>
+<line x1="75" y1="130" x2="1115" y2="130" stroke="#dce3e8"/>
+<text x="25" y="135" font-size="14" fill="#17222b">90%</text>
+<line x1="75.0" y1="280" x2="75.0" y2="130" stroke="#edf0f3"/>
+<text x="71.0" y="302" font-size="14" fill="#17222b">0</text>
+<line x1="248.33333333333334" y1="280" x2="248.33333333333334" y2="130" stroke="#edf0f3"/>
+<text x="244.33333333333334" y="302" font-size="14" fill="#17222b">1</text>
+<line x1="421.6666666666667" y1="280" x2="421.6666666666667" y2="130" stroke="#edf0f3"/>
+<text x="417.6666666666667" y="302" font-size="14" fill="#17222b">2</text>
+<line x1="595.0" y1="280" x2="595.0" y2="130" stroke="#edf0f3"/>
+<text x="591.0" y="302" font-size="14" fill="#17222b">3</text>
+<line x1="768.3333333333334" y1="280" x2="768.3333333333334" y2="130" stroke="#edf0f3"/>
+<text x="764.3333333333334" y="302" font-size="14" fill="#17222b">4</text>
+<line x1="941.6666666666666" y1="280" x2="941.6666666666666" y2="130" stroke="#edf0f3"/>
+<text x="937.6666666666666" y="302" font-size="14" fill="#17222b">5</text>
+<rect x="283.000" y="221.759" width="17.333" height="58.241" fill="#17669c" opacity=".63"/>
+<rect x="300.333" y="212.130" width="17.333" height="67.870" fill="#17669c" opacity=".63"/>
+<rect x="317.667" y="259.722" width="17.333" height="20.278" fill="#17669c" opacity=".63"/>
+<rect x="335.000" y="271.574" width="17.333" height="8.426" fill="#17669c" opacity=".63"/>
+<rect x="352.333" y="277.685" width="17.333" height="2.315" fill="#17669c" opacity=".63"/>
+<rect x="369.667" y="278.519" width="17.333" height="1.481" fill="#17669c" opacity=".63"/>
+<rect x="387.000" y="279.074" width="17.333" height="0.926" fill="#17669c" opacity=".63"/>
+<rect x="404.333" y="277.130" width="17.333" height="2.870" fill="#17669c" opacity=".63"/>
+<rect x="421.667" y="277.500" width="17.333" height="2.500" fill="#17669c" opacity=".63"/>
+<rect x="439.000" y="279.537" width="17.333" height="0.463" fill="#17669c" opacity=".63"/>
+<rect x="456.333" y="279.537" width="17.333" height="0.463" fill="#17669c" opacity=".63"/>
+<rect x="629.667" y="279.907" width="17.333" height="0.093" fill="#17669c" opacity=".63"/>
+<rect x="647.000" y="279.815" width="17.333" height="0.185" fill="#17669c" opacity=".63"/>
+<rect x="716.333" y="279.907" width="17.333" height="0.093" fill="#17669c" opacity=".63"/>
+<rect x="820.333" y="279.907" width="17.333" height="0.093" fill="#17669c" opacity=".63"/>
+<rect x="1028.333" y="279.630" width="17.333" height="0.370" fill="#17669c" opacity=".63"/>
+<rect x="768.333" y="278.889" width="17.333" height="1.111" fill="#b75c24" opacity=".63"/>
+<rect x="785.667" y="138.333" width="17.333" height="141.667" fill="#b75c24" opacity=".63"/>
+<rect x="803.000" y="256.389" width="17.333" height="23.611" fill="#b75c24" opacity=".63"/>
+<rect x="837.667" y="279.722" width="17.333" height="0.278" fill="#b75c24" opacity=".63"/>
+<rect x="75" y="319" width="16" height="13" fill="#17669c"/>
+<text x="100" y="331" font-size="15" fill="#17222b">VSync OFF: 1,800 / 1,800 samples</text>
+<rect x="535" y="319" width="16" height="13" fill="#b75c24"/>
+<text x="560" y="331" font-size="15" fill="#17222b">VSync ON: 600 / 600 samples</text>
+<text x="1024.3333333333335" y="302" font-size="14" fill="#17222b">&gt;=5.5</text>
+<text x="1020" y="356" font-size="14" fill="#17222b">GPU elapsed ms</text>
+<text x="75" y="376" font-size="20" fill="#17222b">Offscreen: explicit 240 Hz CPU cap remains outside the GPU interval</text>
+<line x1="75" y1="550" x2="1115" y2="550" stroke="#dce3e8"/>
+<text x="25" y="555" font-size="14" fill="#17222b">0%</text>
+<line x1="75" y1="475.0" x2="1115" y2="475.0" stroke="#dce3e8"/>
+<text x="25" y="480.0" font-size="14" fill="#17222b">35%</text>
+<line x1="75" y1="400" x2="1115" y2="400" stroke="#dce3e8"/>
+<text x="25" y="405" font-size="14" fill="#17222b">70%</text>
+<line x1="75.0" y1="550" x2="75.0" y2="400" stroke="#edf0f3"/>
+<text x="71.0" y="572" font-size="14" fill="#17222b">0</text>
+<line x1="248.33333333333334" y1="550" x2="248.33333333333334" y2="400" stroke="#edf0f3"/>
+<text x="244.33333333333334" y="572" font-size="14" fill="#17222b">1</text>
+<line x1="421.6666666666667" y1="550" x2="421.6666666666667" y2="400" stroke="#edf0f3"/>
+<text x="417.6666666666667" y="572" font-size="14" fill="#17222b">2</text>
+<line x1="595.0" y1="550" x2="595.0" y2="400" stroke="#edf0f3"/>
+<text x="591.0" y="572" font-size="14" fill="#17222b">3</text>
+<line x1="768.3333333333334" y1="550" x2="768.3333333333334" y2="400" stroke="#edf0f3"/>
+<text x="764.3333333333334" y="572" font-size="14" fill="#17222b">4</text>
+<line x1="941.6666666666666" y1="550" x2="941.6666666666666" y2="400" stroke="#edf0f3"/>
+<text x="937.6666666666666" y="572" font-size="14" fill="#17222b">5</text>
+<rect x="317.667" y="410.119" width="17.333" height="139.881" fill="#3f8374" opacity=".63"/>
+<rect x="352.333" y="547.143" width="17.333" height="2.857" fill="#3f8374" opacity=".63"/>
+<rect x="369.667" y="549.881" width="17.333" height="0.119" fill="#3f8374" opacity=".63"/>
+<rect x="387.000" y="483.452" width="17.333" height="66.548" fill="#3f8374" opacity=".63"/>
+<rect x="404.333" y="549.762" width="17.333" height="0.238" fill="#3f8374" opacity=".63"/>
+<rect x="421.667" y="549.167" width="17.333" height="0.833" fill="#3f8374" opacity=".63"/>
+<rect x="439.000" y="549.048" width="17.333" height="0.952" fill="#3f8374" opacity=".63"/>
+<rect x="491.000" y="549.405" width="17.333" height="0.595" fill="#3f8374" opacity=".63"/>
+<rect x="508.333" y="549.881" width="17.333" height="0.119" fill="#3f8374" opacity=".63"/>
+<rect x="525.667" y="549.762" width="17.333" height="0.238" fill="#3f8374" opacity=".63"/>
+<rect x="543.000" y="548.690" width="17.333" height="1.310" fill="#3f8374" opacity=".63"/>
+<rect x="595.000" y="549.762" width="17.333" height="0.238" fill="#3f8374" opacity=".63"/>
+<rect x="612.333" y="549.762" width="17.333" height="0.238" fill="#3f8374" opacity=".63"/>
+<rect x="855.000" y="549.881" width="17.333" height="0.119" fill="#3f8374" opacity=".63"/>
+<rect x="75" y="589" width="16" height="13" fill="#3f8374"/>
+<text x="100" y="601" font-size="15" fill="#17222b">No Present, cap 240 Hz: 1,800 / 1,800</text>
+<text x="1024.3333333333335" y="572" font-size="14" fill="#17222b">&gt;=5.5</text>
+<text x="1020" y="626" font-size="14" fill="#17222b">GPU elapsed ms</text>
+<text x="75" y="650" font-size="15" fill="#17222b">0.1 ms bins; &gt;=5.5 ms is an explicit overflow bin. All cold-run samples and tails are retained.</text>
+<text x="75" y="685" font-size="20" fill="#17222b">Calibration: no window, swap chain, draw calls or shader workload</text>
+<line x1="430" y1="725" x2="433.186" y2="725" stroke="#17669c" stroke-width="12"/>
+<line x1="433.186" y1="725" x2="437.310" y2="725" stroke="#17669c" stroke-width="3"/>
+<circle cx="437.310" cy="725" r="4" fill="#17669c"/>
+<text x="75" y="730" font-size="16" fill="#17222b">No CPU gap</text>
+<text x="970" y="730" font-size="16" fill="#17222b">0.032 / 0.073 ms</text>
+<line x1="430" y1="779" x2="887.170" y2="779" stroke="#17669c" stroke-width="12"/>
+<line x1="887.170" y1="779" x2="940.351" y2="779" stroke="#17669c" stroke-width="3"/>
+<circle cx="940.351" cy="779" r="4" fill="#17669c"/>
+<text x="75" y="784" font-size="16" fill="#17222b">CPU gap inside timestamps</text>
+<text x="970" y="784" font-size="16" fill="#17222b">4.572 / 5.104 ms</text>
+<line x1="430" y1="833" x2="436.040" y2="833" stroke="#17669c" stroke-width="12"/>
+<line x1="436.040" y1="833" x2="448.964" y2="833" stroke="#17669c" stroke-width="3"/>
+<circle cx="448.964" cy="833" r="4" fill="#17669c"/>
+<text x="75" y="838" font-size="16" fill="#17222b">CPU gap outside timestamps</text>
+<text x="970" y="838" font-size="16" fill="#17222b">0.060 / 0.190 ms</text>
+<text x="75" y="898" font-size="15" fill="#17222b">Bar = median; endpoint = P95. Actual inside/outside CPU gaps: 4.484 / 4.455 ms median (120 each).</text>
+<text x="75" y="924" font-size="15" fill="#17222b">Elapsed timestamps can include submission gaps and stalls. They are not physical GPU busy-time counters.</text>
+</g></svg>

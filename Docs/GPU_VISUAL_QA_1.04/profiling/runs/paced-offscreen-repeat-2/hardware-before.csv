@@ -1,0 +1,2 @@
+name, driver_version, clocks.current.graphics [MHz], clocks.current.memory [MHz], utilization.gpu [%], power.draw [W]
+NVIDIA GeForce GTX 1080 Ti, 582.66, 1835 MHz, 5508 MHz, 19 %, 84.80 W

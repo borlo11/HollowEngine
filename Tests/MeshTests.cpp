@@ -985,6 +985,34 @@ HOLLOW_TEST(Obj_ReportsIgnoredVertexColorsAndWeights) {
     }
 }
 
+HOLLOW_TEST(Obj_ImportsVertexColorsOnlyWhenAskedAndKeepsDifferentColorsApart) {
+    // Positions 1 and 4 share their coordinates but not their color; 5 is out of range.
+    const std::string text = "v 0 0 0 1 0 0\nv 1 0 0 0 1 0\nv 0 1 0 0 0 1\nv 0 0 0 0.5 0.5 0.5\n"
+        "v 1 1 0 2 -1 0.25\nv 2 0 0\nf 1 2 3\nf 4 2 3\nf 2 5 3\nf 2 6 5\n";
+    ObjOptions options;
+    options.importVertexColors = true;
+    const ObjModel model = Parse(text, options);
+    for (const auto& warning : model.warnings) {
+        Require(warning.find("color") == std::string::npos, "imported colors are not reported as ignored: " + warning);
+    }
+    const auto& mesh = OnlyPart(model).mesh;
+    const auto colorAt = [&](float x, float y, std::array<float, 4> color) {
+        return std::count_if(mesh.vertices.begin(), mesh.vertices.end(), [&](const ColoredVertex& v) {
+            return v.position[0] == x && v.position[1] == y && v.color == color;
+        });
+    };
+    RequireEqual(colorAt(0, 0, {1, 0, 0, 1}), std::ptrdiff_t{1}, "red corner keeps its color");
+    RequireEqual(colorAt(0, 0, {.5f, .5f, .5f, 1}), std::ptrdiff_t{1}, "same position with another color is a separate vertex");
+    RequireEqual(colorAt(1, 1, {1, 0, .25f, 1}), std::ptrdiff_t{1}, "out-of-range components are clamped to [0, 1]");
+    RequireEqual(colorAt(2, 0, {1, 1, 1, 1}), std::ptrdiff_t{1}, "a position without color is white");
+    // Without the option the same file keeps the documented behavior.
+    const ObjModel ignored = Parse(text);
+    RequireWarning(ignored.warnings, "Vertex colors on 5 positions were ignored (first at line 1)");
+    for (const ColoredVertex& vertex : OnlyPart(ignored).mesh.vertices) {
+        RequireEqual(vertex.color, (std::array<float, 4>{1.0f, 1.0f, 1.0f, 1.0f}), "colors are not imported by default");
+    }
+}
+
 HOLLOW_TEST(Obj_RejectsBinaryUtf16EmptyAndFacelessInput) {
     const Error nul = ParseFails(std::string("v 1 2\0 3\n", 9), ErrorCode::CorruptData, "NUL byte at offset 5");
     Require(nul.message.find("binary") != std::string::npos, "the message says it is binary data: " + nul.message);

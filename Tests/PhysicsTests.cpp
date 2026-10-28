@@ -1166,8 +1166,9 @@ HOLLOW_TEST(SeveralCollidersAndBodiesSettleWhereExpected) {
     RequireEqual(physics.Stats().unresolvedPenetrations, std::uint64_t{0}, "no wedged body");
 }
 
-HOLLOW_TEST(BodiesDoNotCollideWithEachOther) {
-    // Documented limit: dynamic bodies pass through each other (they collide with static colliders only).
+HOLLOW_TEST(BodiesCollideWithEachOtherSince013) {
+    // The one intended behaviour change of 0.13: in 0.12 dynamic bodies passed through each other (they collided
+    // with static colliders only, and this test documented that limit); now the upper body lands on the lower one.
     Scene scene;
     PhysicsWorld physics(scene, TestSettings());
     AddFloor(scene, physics);
@@ -1175,7 +1176,8 @@ HOLLOW_TEST(BodiesDoNotCollideWithEachOther) {
     const EntityId upper = AddBody(scene, physics, {0, 4, 0});
     Run(physics, 300);
     RequireNear(PositionOf(scene, lower).y, 0.3, kContactSkin, "lower on the ground");
-    RequireNear(PositionOf(scene, upper).y, 0.3, kContactSkin, "upper fell straight through it to the same spot");
+    RequireNear(PositionOf(scene, upper).y, 0.9, 2 * kContactSkin, "upper rests on top of it (0.3 + 0.3 + 0.3)");
+    Require(RequireValue(physics.GetBody(upper)).grounded, "supported by the lower body");
 }
 
 HOLLOW_TEST(FrameTimeFeedsTheFixedStepAndTheExcessIsDiscardedAndReported) {

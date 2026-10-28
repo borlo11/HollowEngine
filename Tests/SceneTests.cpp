@@ -3,6 +3,7 @@
 // The pixel-level check of the generated render list lives in SceneRenderTests.cpp.
 
 #include "Engine/World/Scene.h"
+#include "Engine/World/SceneSnapshot.h"
 #include "Engine/World/Transform.h"
 
 #include "TestSupport.h"
@@ -535,6 +536,44 @@ HOLLOW_TEST(ParentsAreReportedAndCanBeChanged) {
     Require(RequireValue(scene.Parent(c)) == a, "same parent again is a no-op");
 }
 
+HOLLOW_TEST(SceneQueriesReturnStableFilteredIds) {
+    Scene scene;
+    EntityDesc first;
+    first.name = "hero";
+    first.tag = "player";
+    first.layer = 1u << 2;
+    const EntityId a = RequireValue(scene.Create(first));
+    EntityDesc second = first;
+    second.name = "enemy";
+    second.tag = "npc";
+    second.layer = 1u << 3;
+    const EntityId b = RequireValue(scene.Create(second));
+    RequireOk(scene.SetActive(b, false));
+    const auto players = scene.QueryEntities(Scene::Query{1u << 2, "player", "hero", true});
+    RequireEqual(players.size(), std::size_t{1}, "one matching active entity");
+    Require(players[0] == a, "query returns the expected stable id");
+    const auto all = scene.QueryEntities(Scene::Query{});
+    RequireEqual(all.size(), std::size_t{2}, "unfiltered query returns all live entities");
+    Require(RequireValue(scene.Name(a)) == "hero" && RequireValue(scene.Tag(a)) == "player"
+        && RequireValue(scene.Layer(a)) == (1u << 2), "metadata is readable");
+}
+
+HOLLOW_TEST(WorldMatrixCacheTracksLocalAndAncestorChanges) {
+    Scene scene;
+    const EntityId parent = MakeEntity(scene, At(10.0f, 0.0f, 0.0f));
+    const EntityId child = MakeEntity(scene, At(1.0f, 2.0f, 3.0f), parent);
+    const XMFLOAT4X4 first = WorldOf(scene, child);
+    const XMFLOAT4X4 again = WorldOf(scene, child);
+    RequirePoint(Translation(first), {11.0f, 2.0f, 3.0f}, 1e-6, "cached world initially composes correctly");
+    RequirePoint(Translation(again), {11.0f, 2.0f, 3.0f}, 1e-6, "repeated cached query is stable");
+    RequireOk(scene.SetPosition(parent, {20.0f, 0.0f, 0.0f}));
+    RequirePoint(Translation(WorldOf(scene, child)), {21.0f, 2.0f, 3.0f}, 1e-6,
+        "ancestor changes invalidate descendants");
+    RequireOk(scene.SetPosition(child, {4.0f, 5.0f, 6.0f}));
+    RequirePoint(Translation(WorldOf(scene, child)), {24.0f, 5.0f, 6.0f}, 1e-6,
+        "local changes invalidate the entity");
+}
+
 HOLLOW_TEST(ReparentingKeepsTheLocalTransform) {
     Scene scene;
     const EntityId a = MakeEntity(scene, At(10.0f, 0.0f, 0.0f));
@@ -1015,6 +1054,54 @@ HOLLOW_TEST(ModelDoesNotFitInAFullScene) {
     const ModelHandle small = MakeModel(1); // exactly fits
     RequireValue(scene.CreateModel(*small));
     RequireEqual(scene.Count(), Scene::kMaxEntities, "now full");
+}
+
+HOLLOW_TEST(LegacyFrustumBuildRetainsOpaqueMeshHandlesForRendererVisibility) {
+    Scene scene;
+    const auto mesh = FakeMesh();
+    EntityDesc visible;
+    visible.mesh = mesh;
+    visible.transform.position = {0, 0, 0};
+    const EntityId a = RequireValue(scene.Create(visible));
+    EntityDesc far = visible;
+    far.transform.position = {100, 0, 0};
+    const EntityId b = RequireValue(scene.Create(far));
+    (void)a;
+    const DirectX::XMMATRIX projection = DirectX::XMMatrixPerspectiveFovLH(DirectX::XM_PI / 2.0f, 1.0f, 0.1f, 10.0f);
+    const auto items = scene.BuildRenderItems(projection);
+    RequireEqual(items.size(), std::size_t{2}, "without actual mesh bounds the scene cannot safely discard either handle");
+    RequireNear(items[1].world._41,100,.001,"renderer receives the actual offset world transform");
+    RequireEqual(scene.Count(), std::size_t{2}, "visibility never destroys entities");
+    Require(scene.IsAlive(b), "candidate entity remains alive");
+}
+
+HOLLOW_TEST(SceneSnapshotRoundTripsAndInstantiatesFreshIds) {
+    Scene source;
+    EntityDesc rootDesc;
+    rootDesc.transform.position = {1, 2, 3};
+    const EntityId root = RequireValue(source.Create(rootDesc));
+    EntityDesc childDesc;
+    childDesc.parent = root;
+    childDesc.transform.position = {4, 0, 0};
+    childDesc.active = false;
+    const EntityId child = RequireValue(source.Create(childDesc));
+    const SceneSnapshot snapshot = RequireValue(SceneSnapshot::FromScene(source));
+    const std::string text = RequireValue(snapshot.Save());
+    const SceneSnapshot parsed = RequireValue(SceneSnapshot::Parse(text));
+    Scene target;
+    const auto first = RequireValue(parsed.Instantiate(target));
+    const auto second = RequireValue(parsed.Instantiate(target));
+    RequireEqual(first.size(), std::size_t{2}, "two nodes instantiate");
+    RequireEqual(second.size(), std::size_t{2}, "prefab can instantiate twice");
+    Require(first[0] != second[0] && first[1] != second[1], "instantiation creates fresh entity ids");
+    Require(RequireValue(target.Parent(first[1])) == first[0], "child parent is remapped");
+    Require(!RequireValue(target.IsActive(first[1])), "active state is preserved");
+    Require(RequireValue(source.Parent(child)) == root, "source hierarchy remains intact");
+}
+
+HOLLOW_TEST(SceneSnapshotRejectsMalformedParentReferences) {
+    RequireError(SceneSnapshot::Parse("HOLLOW_SCENE 1\n1\n0 1 0 0 0 0 0 0 1 1 1 1\n"),
+        ErrorCode::CorruptData, "parent");
 }
 
 // --- Model-based consistency check ----------------------------------------------------------------

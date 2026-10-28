@@ -12,6 +12,7 @@
 
 #include <array>
 #include <cstdint>
+#include "Engine/Renderer/RenderQueue.h"
 
 namespace hollow {
 class AssetManager;
@@ -58,6 +59,7 @@ private:
     // Collision and rigid bodies (0.12). Declared after the scene it refers to, so it is destroyed
     // first. The entities of demo::kParts, in the same order, are kept for the periodic restart.
     PhysicsWorld physics_;
+    RenderQueue renderQueue_;
     std::array<EntityId, demo::kPartCount> demoEntities_{};
     double restartTimer_ = 0.0;
     double discardedSinceLog_ = 0.0;

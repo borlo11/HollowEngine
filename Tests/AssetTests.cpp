@@ -97,10 +97,12 @@ HOLLOW_TEST(Result_EveryErrorCodeHasAName) {
 // ---------------------------------------------------------------- Version --------------------
 
 HOLLOW_TEST(Version_MatchesCMakeProjectVersion) {
-    // project(HollowEngine VERSION 0.0.N) <-> "0.NN"; HOLLOW_PROJECT_VERSION_PATCH comes from CMake.
-    const int patch = HOLLOW_PROJECT_VERSION_PATCH;
-    const std::string expected = std::string("0.") + (patch < 10 ? "0" : "") + std::to_string(patch);
+    const std::string expected = std::to_string(HOLLOW_PROJECT_VERSION_MAJOR) + "."
+        + (HOLLOW_PROJECT_VERSION_MINOR < 10 ? "0" : "")
+        + std::to_string(HOLLOW_PROJECT_VERSION_MINOR);
     RequireEqual(std::string(kEngineVersion), expected, "Version.h must match the CMake project version");
+    RequireEqual(kEngineMajor, HOLLOW_PROJECT_VERSION_MAJOR, "Version major must match CMake");
+    RequireEqual(kEngineMinor, HOLLOW_PROJECT_VERSION_MINOR, "Version minor must match CMake");
 }
 
 // ---------------------------------------------------------------- AssetPath ------------------

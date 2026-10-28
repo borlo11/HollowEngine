@@ -1,0 +1,7 @@
+# External Maple (Sketchfab pack) converted by Tools/Blender/convert_external_maple.py
+# Hollow MTL subset; textures are bound by material name in Game/ForestPilotScenery.cpp.
+newmtl fp_maple_bark
+Kd 1.000000 1.000000 1.000000
+
+newmtl fp_maple_leaves
+Kd 1.000000 1.000000 1.000000

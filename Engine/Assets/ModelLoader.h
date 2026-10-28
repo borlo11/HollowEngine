@@ -4,6 +4,8 @@
 // AssetResolver, parses them (ObjParser, MtlParser) and assembles ModelData - everything the GPU
 // upload needs - without touching Direct3D, SDL or any Windows API. AssetManager::LoadModel uploads
 // the result; the tests inspect it directly.
+// Each validated part is optimized losslessly for vertex reuse/fetch before upload by default;
+// set ModelLoadOptions::optimizeMeshes=false when original triangle/vertex order is required.
 //
 // Materials
 //   Every OBJ part names a material ("usemtl"). The name is looked up in the libraries the file
@@ -72,6 +74,8 @@ struct ModelLoadOptions {
     MtlLimits mtl;
     std::size_t maxObjBytes = 256ull * 1024ull * 1024ull;
     std::size_t maxMtlBytes = 16ull * 1024ull * 1024ull;
+    bool optimizeMeshes = true; // lossless per-part preparation; may reorder triangles and vertices
+    bool importVertexColors = false; // see ObjOptions::importVertexColors
 };
 
 [[nodiscard]] Result<ModelData> LoadModelData(const AssetResolver& resolver, const AssetPath& objFile,

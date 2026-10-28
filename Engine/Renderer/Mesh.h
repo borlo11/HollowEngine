@@ -22,6 +22,7 @@ public:
 
     [[nodiscard]] bool IsIndexed() const noexcept { return indices_.has_value(); }
     [[nodiscard]] std::uint32_t VertexCount() const noexcept { return vertices_.VertexCount(); }
+    [[nodiscard]] const MeshBounds& Bounds() const noexcept { return vertices_.Bounds(); }
     [[nodiscard]] std::uint32_t IndexCount() const noexcept {
         return indices_ ? indices_->IndexCount() : 0;
     }

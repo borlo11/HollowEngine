@@ -1,0 +1,22 @@
+{
+  "frozen_sources_unchanged": {
+    "Game/VisualSettings.cpp": true,
+    "Game/NatureGeometry.cpp": true,
+    "Game/ValleyLandscape.cpp": true,
+    "Game/VegetationPlan.cpp": true,
+    "Game/TownPlan.cpp": true,
+    "Game/AshValleyWorld.cpp": true
+  },
+  "engine_files_compared": 121,
+  "engine_files_changed": [],
+  "gpu_captures": 13,
+  "resolution": [
+    1920,
+    1080
+  ],
+  "ash_valley": "1.02-dev",
+  "hollow_engine": "1.01",
+  "save_format": 1,
+  "commits_created": 0,
+  "pushes": 0
+}

@@ -50,6 +50,40 @@ bool Scene::IsAlive(EntityId id) const noexcept {
         && slots_[id.index].generation == id.generation;
 }
 
+Result<std::string> Scene::Name(EntityId id) const {
+    auto index = Resolve(id);
+    if (!index) return index.GetError();
+    return slots_[index.Value()].name;
+}
+
+Result<std::string> Scene::Tag(EntityId id) const {
+    auto index = Resolve(id);
+    if (!index) return index.GetError();
+    return slots_[index.Value()].tag;
+}
+
+Result<std::uint32_t> Scene::Layer(EntityId id) const {
+    auto index = Resolve(id);
+    if (!index) return index.GetError();
+    return slots_[index.Value()].layer;
+}
+
+std::vector<EntityId> Scene::QueryEntities(const Query& query) const {
+    std::vector<EntityId> result;
+    result.reserve(liveCount_);
+    for (std::uint32_t index = 0; index < slots_.size(); ++index) {
+        const Slot& slot = slots_[index];
+        if (!slot.alive || (slot.layer & query.layerMask) == 0
+                || (!query.tag.empty() && slot.tag != query.tag)
+                || (!query.name.empty() && slot.name != query.name)
+                || (query.activeOnly && !ActiveInHierarchy(index))) {
+            continue;
+        }
+        result.push_back(EntityId{index, slot.generation});
+    }
+    return result;
+}
+
 bool Scene::ActiveInHierarchy(std::uint32_t index) const noexcept {
     for (std::uint32_t i = index; i != kNone; i = slots_[i].parent) {
         if (!slots_[i].active) {
@@ -59,15 +93,27 @@ bool Scene::ActiveInHierarchy(std::uint32_t index) const noexcept {
     return true;
 }
 
+void Scene::MarkWorldDirty(std::uint32_t index) noexcept {
+    slots_[index].worldDirty = true;
+    for (std::uint32_t child = slots_[index].firstChild; child != kNone; child = slots_[child].nextSibling) {
+        MarkWorldDirty(child);
+    }
+}
+
 DirectX::XMFLOAT4X4 Scene::ComposeWorld(std::uint32_t index) const noexcept {
     using namespace DirectX;
-    XMMATRIX world = LocalMatrix(slots_[index].transform);
-    for (std::uint32_t p = slots_[index].parent; p != kNone; p = slots_[p].parent) {
-        world = world * LocalMatrix(slots_[p].transform);
+    Slot& slot = const_cast<Slot&>(slots_[index]);
+    if (!slot.worldDirty) {
+        return slot.worldMatrix;
     }
-    XMFLOAT4X4 result;
-    XMStoreFloat4x4(&result, world);
-    return result;
+    XMMATRIX world = LocalMatrix(slot.transform);
+    if (slot.parent != kNone) {
+        const XMFLOAT4X4 parentWorld = ComposeWorld(slot.parent);
+        world = world * XMLoadFloat4x4(&parentWorld);
+    }
+    XMStoreFloat4x4(&slot.worldMatrix, world);
+    slot.worldDirty = false;
+    return slot.worldMatrix;
 }
 
 std::size_t Scene::DepthOf(std::uint32_t index) const noexcept {
@@ -146,7 +192,16 @@ void Scene::Release(std::uint32_t index) noexcept {
     Slot& slot = slots_[index];
     slot.alive = false;
     slot.active = true;
+    slot.layer = 0;
+    slot.tag.clear();
+    slot.name.clear();
     slot.transform = Transform{};
+    slot.worldMatrix = DirectX::XMFLOAT4X4{
+        1.0f, 0.0f, 0.0f, 0.0f,
+        0.0f, 1.0f, 0.0f, 0.0f,
+        0.0f, 0.0f, 1.0f, 0.0f,
+        0.0f, 0.0f, 0.0f, 1.0f};
+    slot.worldDirty = true;
     slot.mesh.reset();
     slot.material.reset();
     slot.parent = kNone;
@@ -198,7 +253,11 @@ Result<EntityId> Scene::Create(const EntityDesc& description) {
     Slot& slot = slots_[index];
     slot.alive = true;
     slot.active = description.active;
+    slot.layer = description.layer;
+    slot.tag = description.tag;
+    slot.name = description.name;
     slot.transform = transform.Value();
+    slot.worldDirty = true;
     slot.mesh = description.mesh;
     slot.material = description.mesh ? description.material : MaterialHandle{};
     if (parentIndex != kNone) {
@@ -284,6 +343,7 @@ Result<void> Scene::SetTransform(EntityId id, const Transform& transform) {
         return normalized.GetError();
     }
     slots_[index.Value()].transform = normalized.Value();
+    MarkWorldDirty(index.Value());
     return {};
 }
 
@@ -299,6 +359,7 @@ Result<void> Scene::SetPosition(EntityId id, const DirectX::XMFLOAT3& position) 
         return normalized.GetError();
     }
     slots_[index.Value()].transform = normalized.Value();
+    MarkWorldDirty(index.Value());
     return {};
 }
 
@@ -351,6 +412,7 @@ Result<void> Scene::SetParent(EntityId id, EntityId parent) {
     if (parentIndex != kNone) {
         Link(childIndex, parentIndex);
     }
+    MarkWorldDirty(childIndex);
     return {};
 }
 
@@ -439,6 +501,15 @@ std::span<const RenderItem> Scene::BuildRenderItems() {
         renderItems_.push_back(RenderItem{slot.mesh, world, slot.material});
     }
     return renderItems_;
+}
+
+std::span<const RenderItem> Scene::BuildRenderItems(const DirectX::XMMATRIX& viewProjection) {
+    // The scene deliberately treats mesh handles as opaque. Guessing a radius from entity scale
+    // cannot bound an arbitrary mesh, and camera-only filtering loses off-screen shadow casters.
+    // Keep this legacy overload conservative; the renderer now filters its color/shadow lists
+    // independently with the actual immutable mesh bounds.
+    (void)viewProjection;
+    return BuildRenderItems();
 }
 
 } // namespace hollow

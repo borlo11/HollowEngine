@@ -1,0 +1,185 @@
+[
+  {
+    "asset": "D:/Andrea/Lavoro/Ash Valley/HollowEngine/Assets/Models/AshValley/ranger_noticeboard.obj",
+    "sha256": "c687520aa62efe35b247613e58d1c16f68eb5c0fa35eefcf0e6e1a393ed52182",
+    "positions": 3172,
+    "normals": 962,
+    "texcoords": 1738,
+    "objects": 31,
+    "faces": 3428,
+    "valid_triangles": 3428,
+    "degenerate_triangles": 0,
+    "missing_uv_corners": 0,
+    "degenerate_objects": {},
+    "missing_uv_objects": {},
+    "triangles_by_material": {
+      "weathered_pressure_treated_timber": 176,
+      "recessed_wood_grain": 72,
+      "ranger_forest_green": 176,
+      "faded_green_board": 88,
+      "sun_bleached_timber": 176,
+      "aged_galvanized_roof": 20,
+      "cream_enamel_lettering": 2608,
+      "dark_steel_bolts": 112
+    },
+    "bounds_min_obj": [
+      -1.4500000476837158,
+      0.0,
+      -0.41999998688697815
+    ],
+    "bounds_max_obj": [
+      1.4500000476837158,
+      2.7699999809265137,
+      0.41999998688697815
+    ],
+    "visible_geometry_sha256": "22cddbf6ca0d6ecb82c5ee02822ba7739f9caaa207e9be4c5e2f4500bba4cb92",
+    "position_records_sha256": "8165142301ba0714bdf377b8f9382190b81ef554bf204bdd9c7892082ecdbeb9",
+    "normal_records_sha256": "096f619139a7b939c88c790b777ee312f3a8342df325e704108c39454c3f2ac7",
+    "uv_records_sha256": "a7fb955f210a9a1472f94e3d62ab04eecf75e382c978d84f7721d345b64d73af"
+  },
+  {
+    "asset": "D:/Andrea/Lavoro/Ash Valley/HollowEngine/Assets/Models/AshValley/town_props/pickup_truck.obj",
+    "sha256": "994f72e4bdb984712bffea01e6fc806fc51d5008fb09331122d72e83a5db97fe",
+    "positions": 6312,
+    "normals": 7049,
+    "texcoords": 9036,
+    "objects": 183,
+    "faces": 11468,
+    "valid_triangles": 11468,
+    "degenerate_triangles": 0,
+    "missing_uv_corners": 0,
+    "degenerate_objects": {},
+    "missing_uv_objects": {},
+    "triangles_by_material": {
+      "charcoal_steel": 1464,
+      "faded_oxblood_truck_enamel": 784,
+      "sun_faded_red_hood": 2240,
+      "aged_brushed_galvanized_metal": 3436,
+      "warm_headlamp_glass": 168,
+      "warm_cream_enamel": 408,
+      "oxidized_fixings": 216,
+      "smoky_cool_vehicle_glass": 56,
+      "red_tail_lamp": 168,
+      "worn_tire_rubber": 2528
+    },
+    "bounds_min_obj": [
+      -1.1699999570846558,
+      0.0,
+      -2.5910000801086426
+    ],
+    "bounds_max_obj": [
+      1.1699999570846558,
+      1.9299999475479126,
+      2.5840001106262207
+    ],
+    "visible_geometry_sha256": "efd91c7309d058691a4943782e80c7009331af6faa226432e8b04e2c1daf4c93",
+    "position_records_sha256": "4c36a86fdcb08f5e217181350b8922653841e557edf74b9f5bc22caffb7bf6a2",
+    "normal_records_sha256": "9de9df0419dd54b74a4cae548d4c903c6e6bb6b3f736b422773818294601cc09",
+    "uv_records_sha256": "c666285411927e4818262e215c3a6f4bb60f3c9539afe9e6e1c499fbbe66efdc"
+  },
+  {
+    "asset": "D:/Andrea/Lavoro/Ash Valley/HollowEngine/Assets/Models/AshValley/town_props/fuel_pump.obj",
+    "sha256": "d85ddbb71bea6dad42a78a65fb18a6b408f7d2e5d15cf1a22cab5fc67545dbc0",
+    "positions": 2440,
+    "normals": 1626,
+    "texcoords": 1901,
+    "objects": 19,
+    "faces": 3332,
+    "valid_triangles": 3332,
+    "degenerate_triangles": 0,
+    "missing_uv_corners": 0,
+    "degenerate_objects": {},
+    "missing_uv_objects": {},
+    "triangles_by_material": {
+      "aged_brushed_galvanized_metal": 456,
+      "gas_pump_red_enamel": 380,
+      "warm_cream_enamel": 976,
+      "recessed_black_display": 84,
+      "charcoal_steel": 836,
+      "worn_tire_rubber": 600
+    },
+    "bounds_min_obj": [
+      -0.6170369982719421,
+      0.0,
+      -0.32499998807907104
+    ],
+    "bounds_max_obj": [
+      0.6170369982719421,
+      1.7899999618530273,
+      0.32499998807907104
+    ],
+    "visible_geometry_sha256": "91cc808e5d2c5a681ebe75247e42d4a14b63bf6299f41d200a8903dab33952f1",
+    "position_records_sha256": "4de9a689be5bd9136324aa15328c97178e0b7318f22d60be3022ae7749bafaaf",
+    "normal_records_sha256": "84387b01991903a255f58d84101df0389ce0c0d1984a8a00eb965e18fc50a58d",
+    "uv_records_sha256": "78d59ef4fccc527a5fe0bfee082eed5d80c77de223562871e6880f32727706d2"
+  },
+  {
+    "asset": "D:/Andrea/Lavoro/Ash Valley/HollowEngine/Assets/Models/AshValley/town_props/diner_sign.obj",
+    "sha256": "a951e38d5e57488bc26a2c80893918315290b5a436c9fc563937ac22b2f2b76c",
+    "positions": 2584,
+    "normals": 1490,
+    "texcoords": 1823,
+    "objects": 18,
+    "faces": 3392,
+    "valid_triangles": 3392,
+    "degenerate_triangles": 0,
+    "missing_uv_corners": 0,
+    "degenerate_objects": {},
+    "missing_uv_objects": {},
+    "triangles_by_material": {
+      "aged_brushed_galvanized_metal": 272,
+      "forest_green_steel": 1320,
+      "warm_cream_enamel": 1680,
+      "warm_headlamp_glass": 120
+    },
+    "bounds_min_obj": [
+      -1.3600000143051147,
+      0.0,
+      -0.1899999976158142
+    ],
+    "bounds_max_obj": [
+      1.3600000143051147,
+      4.076201915740967,
+      0.5699999928474426
+    ],
+    "visible_geometry_sha256": "3db2556b50430580ad2a4ec8e3581ed7737c320b5822fdf8fe6e18148f7959a0",
+    "position_records_sha256": "5b56525fd122f2805f05ad5c677bec90cf929e8010ec62ae704c3686c6dd228f",
+    "normal_records_sha256": "1dd93fea5c843f77cf7b38f35a2743ae6486aebcd6eaa8119994091166636521",
+    "uv_records_sha256": "05ffdc0fdf2d7e40c257058d3a3cc435e1d367ed86e56c90674793b1b4d00e22"
+  },
+  {
+    "asset": "D:/Andrea/Lavoro/Ash Valley/HollowEngine/Assets/Models/AshValley/architecture_props/postal_mailbox.obj",
+    "sha256": "c72ca4a2208bd5ba280c9edff44ab1f2e8b644c3a372ede49990e5055ecc80ac",
+    "positions": 2330,
+    "normals": 1575,
+    "texcoords": 2794,
+    "objects": 35,
+    "faces": 3188,
+    "valid_triangles": 3188,
+    "degenerate_triangles": 0,
+    "missing_uv_corners": 0,
+    "degenerate_objects": {},
+    "missing_uv_objects": {},
+    "triangles_by_material": {
+      "postal_weathered_navy_enamel": 1000,
+      "weathered_galvanized_bolts": 920,
+      "postal_sun_faded_lid": 380,
+      "postal_recessed_aperture": 84,
+      "civic_cream_lettering": 804
+    },
+    "bounds_min_obj": [
+      -0.335999995470047,
+      0.0,
+      -0.3675000071525574
+    ],
+    "bounds_max_obj": [
+      0.335999995470047,
+      1.4359999895095825,
+      0.4124999940395355
+    ],
+    "visible_geometry_sha256": "c6e73433035c24cec7fa50c4e7da31aafaa1857d6a2d99b446a622a8e1988298",
+    "position_records_sha256": "5cdcf682161e3e2717e824693c4f689008fe8d8a14c41a0ca6843233c3a915ae",
+    "normal_records_sha256": "d8faf24db456bd33df09208ff6b438dbe2deaa98576ebdf10cb6b391a52a3c58",
+    "uv_records_sha256": "0993647babcc17c9c0a6cc01f6e1420486ee07939303bfd0f48b49cd0837a549"
+  }
+]

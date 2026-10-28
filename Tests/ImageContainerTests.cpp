@@ -278,8 +278,8 @@ HOLLOW_TEST(Png_AncillaryChunksWithBadChecksumsAreToleratedLikeLibpngDoes) {
 HOLLOW_TEST(Png_ShippedFixturesAreAccepted) {
     const std::filesystem::path directory = TestAssetsDirectory() / "Textures";
     std::vector<std::filesystem::path> files;
-    for (const auto& entry : std::filesystem::directory_iterator(directory)) {
-        files.push_back(entry.path());
+    for (const auto& entry : std::filesystem::recursive_directory_iterator(directory)) {
+        if (entry.is_regular_file()) files.push_back(entry.path());
     }
     std::sort(files.begin(), files.end());
     std::size_t checked = 0;

@@ -1,0 +1,41 @@
+{
+  "git_diff_check_exit": 0,
+  "files": [
+    {
+      "path": "Assets/README.md",
+      "baseline_crlf": 173,
+      "current_crlf": 193,
+      "baseline_bare_lf": 0,
+      "current_bare_lf": 0
+    },
+    {
+      "path": "Engine/Renderer/D3D11Renderer.cpp",
+      "baseline_crlf": 1292,
+      "current_crlf": 1299,
+      "baseline_bare_lf": 0,
+      "current_bare_lf": 0
+    },
+    {
+      "path": "README.md",
+      "baseline_crlf": 1988,
+      "current_crlf": 1990,
+      "baseline_bare_lf": 0,
+      "current_bare_lf": 0
+    },
+    {
+      "path": "THIRD_PARTY_NOTICES.md",
+      "baseline_crlf": 10,
+      "current_crlf": 10,
+      "baseline_bare_lf": 73,
+      "current_bare_lf": 73
+    },
+    {
+      "path": "Tests/LightingMathTests.cpp",
+      "baseline_crlf": 961,
+      "current_crlf": 961,
+      "baseline_bare_lf": 0,
+      "current_bare_lf": 0
+    }
+  ],
+  "note": "Existing line endings preserved; Git normalization notices are not compiler, D3D11 or OBJ warnings."
+}

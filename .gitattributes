@@ -6,6 +6,18 @@
 *.jpg binary
 *.jpeg binary
 *.bmp binary
+*.blend binary
+*.blend1 binary
+*.glb binary
+*.obj binary
+# Large source/runtime assets shared through Git LFS when tracked. Documentation and test
+# fixtures intentionally remain ordinary Git files.
+ArtSource/**/*.blend filter=lfs diff=lfs merge=lfs -text
+Assets/Models/**/*.obj filter=lfs diff=lfs merge=lfs -text
+Assets/Models/**/*.glb filter=lfs diff=lfs merge=lfs -text
+Assets/Textures/**/*.png filter=lfs diff=lfs merge=lfs -text
+Assets/Textures/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+Assets/Textures/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
 # A deliberately binary file with an .obj name: the model loader must reject it, so git must never
 # convert its line endings.
 Tests/Fixtures/Models/corrupt.obj binary

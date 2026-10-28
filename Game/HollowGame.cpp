@@ -105,6 +105,10 @@ HollowGame::HollowGame(Logger& logger, D3D11Renderer& renderer, Input& input, As
     lighting_.directionalLights[0] = DirectionalLight{{0.45f, -0.80f, 0.40f}, {1.00f, 0.95f, 0.85f}, 1.00f};
     lighting_.directionalLights[1] = DirectionalLight{{-0.60f, -0.30f, -0.70f}, {0.55f, 0.65f, 0.85f}, 0.30f};
     lighting_.directionalLightCount = 2;
+    // The sun (light 0) casts shadows within 40 units of the camera: the crates, the platforms and the
+    // falling bodies darken the ground and each other; the cool fill light and the ambient term stay unshadowed.
+    lighting_.shadow.enabled = true;
+    lighting_.shadow.maxDistance = 40.0f;
     UpdateFrame();
 }
 
@@ -164,7 +168,8 @@ void HollowGame::AdvancePhysics(double deltaSeconds) {
 }
 
 FrameView HollowGame::PrepareFrame() {
-    return FrameView{scene_.BuildRenderItems(), &frame_, &lighting_};
+    renderQueue_.Collect(scene_.BuildRenderItems());
+    return FrameView{renderQueue_.Items(), &frame_, &lighting_};
 }
 
 void HollowGame::Update(double deltaSeconds) {

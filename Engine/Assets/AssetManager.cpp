@@ -82,6 +82,8 @@ Result<TextureHandle> AssetManager::LoadTexture(std::string_view path,
     if (!file) {
         return Report(key, file.GetError());
     }
+    std::error_code timestampError;
+    watchedFiles_[key] = std::filesystem::last_write_time(file.Value(), timestampError);
     auto image = LoadImageFile(file.Value());
     if (!image) {
         return Report(key, image.GetError());
@@ -133,6 +135,12 @@ Result<ModelHandle> AssetManager::LoadModel(std::string_view path, const ModelOp
     }
 
     // Stage 1, CPU only: read, parse, validate. Nothing has touched Direct3D when this fails.
+    auto modelFile = resolver_->ResolveFile(asset);
+    if (!modelFile) {
+        return Report(key, modelFile.GetError());
+    }
+    std::error_code modelTimestampError;
+    watchedFiles_[key] = std::filesystem::last_write_time(modelFile.Value(), modelTimestampError);
     auto loaded = LoadModelData(*resolver_, asset);
     if (!loaded) {
         return Report(key, loaded.GetError());
@@ -198,6 +206,43 @@ ModelHandle AssetManager::LoadModelOrFallback(std::string_view path, const Model
         return std::move(loaded).Value();
     }
     return FallbackModel();
+}
+
+std::size_t AssetManager::PollHotReload() {
+    lastReloadedAssets_.clear();
+    if (!resolver_) {
+        return 0;
+    }
+    std::vector<std::string> changed;
+    for (const auto& [key, previous] : watchedFiles_) {
+        const std::size_t separator = key.find('|');
+        const std::string assetKey = key.substr(0, separator);
+        auto parsed = AssetPath::Parse(assetKey);
+        if (!parsed) {
+            continue;
+        }
+        auto file = resolver_->ResolveFile(parsed.Value());
+        if (!file) {
+            continue;
+        }
+        std::error_code error;
+        const auto current = std::filesystem::last_write_time(file.Value(), error);
+        if (!error && current != previous) {
+            changed.push_back(key);
+        }
+    }
+    for (const std::string& key : changed) {
+        const std::size_t separator = key.find('|');
+        const std::string assetKey = key.substr(0, separator);
+        if (key.find("|model|") != std::string::npos) {
+            models_.InvalidatePrefix(assetKey + "|model|");
+        } else {
+            textures_.InvalidatePrefix(assetKey);
+        }
+        watchedFiles_.erase(key);
+        lastReloadedAssets_.push_back(assetKey);
+    }
+    return lastReloadedAssets_.size();
 }
 
 const ModelHandle& AssetManager::FallbackModel() {

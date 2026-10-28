@@ -3,6 +3,7 @@
 #include <cstddef>
 #include <memory>
 #include <string>
+#include <string_view>
 #include <unordered_map>
 #include <utility>
 
@@ -56,6 +57,21 @@ public:
             }
         }
         return live;
+    }
+
+    // Invalidates entries whose key starts with the supplied normalized asset key. Existing shared
+    // handles remain valid; subsequent loads receive freshly decoded GPU resources.
+    std::size_t InvalidatePrefix(std::string_view prefix) {
+        std::size_t removed = 0;
+        for (auto it = entries_.begin(); it != entries_.end();) {
+            if (it->first.rfind(prefix, 0) == 0) {
+                it = entries_.erase(it);
+                ++removed;
+            } else {
+                ++it;
+            }
+        }
+        return removed;
     }
 
 private:

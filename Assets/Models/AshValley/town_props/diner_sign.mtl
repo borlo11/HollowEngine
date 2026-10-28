@@ -1,0 +1,9 @@
+# Original Ash Valley asset; Hollow Engine diffuse materials.
+newmtl aged_brushed_galvanized_metal
+Kd 0.420000 0.460000 0.440000
+newmtl forest_green_steel
+Kd 0.130000 0.205000 0.160000
+newmtl warm_cream_enamel
+Kd 0.790000 0.770000 0.660000
+newmtl warm_headlamp_glass
+Kd 0.830000 0.790000 0.580000

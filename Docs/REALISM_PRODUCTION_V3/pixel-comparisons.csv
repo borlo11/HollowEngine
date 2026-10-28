@@ -1,0 +1,45 @@
+kind,name,before,after,changed_pixels_percent,changed_over_3_percent,rgb_mean_absolute_difference_255,matching_camera_state
+world,main-street-daylight.ppm,images/codex-before/main-street-daylight.png,images/codex-after/main-street-daylight.png,11.610628858024691,11.518132716049383,5.426049382716049,True
+world,main-street-golden.ppm,images/codex-before/main-street-golden.png,images/codex-after/main-street-golden.png,11.60402199074074,11.552662037037036,6.358172903806584,True
+world,commercial-storefront-golden.ppm,images/codex-before/commercial-storefront-golden.png,images/codex-after/commercial-storefront-golden.png,93.76297260802468,93.4910300925926,53.26130561985597,True
+world,general-store-front-golden.ppm,images/codex-before/general-store-front-golden.png,images/codex-after/general-store-front-golden.png,64.60826581790123,64.36005015432099,36.22159834747942,True
+world,general-store-front-daylight.ppm,images/codex-before/general-store-front-daylight.png,images/codex-after/general-store-front-daylight.png,64.65104166666666,64.30796682098764,29.31616769547325,True
+world,general-store-entry-golden.ppm,images/codex-before/general-store-entry-golden.png,images/codex-after/general-store-entry-golden.png,99.97902199074075,99.65996334876543,49.388396186985595,True
+world,general-store-three-quarter-golden.ppm,images/codex-before/general-store-three-quarter-golden.png,images/codex-after/general-store-three-quarter-golden.png,27.94135802469136,27.80830439814815,12.562154063786009,True
+world,forest-near-golden.ppm,images/codex-before/forest-near-golden.png,images/codex-after/forest-near-golden.png,42.053192515432094,40.94550540123457,15.418377700617285,True
+world,forest-near-daylight.ppm,images/codex-before/forest-near-daylight.png,images/codex-after/forest-near-daylight.png,58.84717399691358,56.561776620370374,19.1465920781893,True
+world,forest-mid-golden.ppm,images/codex-before/forest-mid-golden.png,images/codex-after/forest-mid-golden.png,9.339409722222221,8.486400462962964,2.0871304333847736,True
+world,forest-elevated-panorama-golden.ppm,images/codex-before/forest-elevated-panorama-golden.png,images/codex-after/forest-elevated-panorama-golden.png,12.759211033950619,12.220244984567902,3.208645351080247,True
+world,tree-closeup-golden.ppm,images/codex-before/tree-closeup-golden.png,images/codex-after/tree-closeup-golden.png,45.6099537037037,44.03674768518518,17.39888744212963,True
+world,tree-closeup-daylight.ppm,images/codex-before/tree-closeup-daylight.png,images/codex-after/tree-closeup-daylight.png,48.38589891975308,46.629243827160494,18.324127925668723,True
+isolated-store,main-street-daylight.ppm,images/codex-store-fallback/main-street-daylight.png,images/codex-after/main-street-daylight.png,11.607011959876543,11.516203703703704,5.425910333076132,True
+isolated-store,main-street-golden.ppm,images/codex-store-fallback/main-street-golden.png,images/codex-after/main-street-golden.png,11.600887345679013,11.551890432098766,6.358098154578189,True
+isolated-store,commercial-storefront-golden.ppm,images/codex-store-fallback/commercial-storefront-golden.png,images/codex-after/commercial-storefront-golden.png,93.76297260802468,93.4910300925926,53.261232317386835,True
+isolated-store,general-store-front-golden.ppm,images/codex-store-fallback/general-store-front-golden.png,images/codex-after/general-store-front-golden.png,64.60826581790123,64.36005015432099,36.22157487782922,True
+isolated-store,general-store-front-daylight.ppm,images/codex-store-fallback/general-store-front-daylight.png,images/codex-after/general-store-front-daylight.png,64.65104166666666,64.30796682098764,29.316164319701645,True
+isolated-store,general-store-entry-golden.ppm,images/codex-store-fallback/general-store-entry-golden.png,images/codex-after/general-store-entry-golden.png,99.97902199074075,99.65996334876543,49.388396186985595,True
+isolated-store,general-store-three-quarter-golden.ppm,images/codex-store-fallback/general-store-three-quarter-golden.png,images/codex-after/general-store-three-quarter-golden.png,27.937789351851848,27.806423611111107,12.561969039351851,True
+isolated-forest,forest-near-golden.ppm,images/codex-forest-fallback/forest-near-golden.png,images/codex-after/forest-near-golden.png,42.052517361111114,40.945264274691354,15.418355838477366,True
+isolated-forest,forest-near-daylight.ppm,images/codex-forest-fallback/forest-near-daylight.png,images/codex-after/forest-near-daylight.png,58.84688464506173,56.56168016975308,19.146578092849794,True
+isolated-forest,forest-mid-golden.ppm,images/codex-forest-fallback/forest-mid-golden.png,images/codex-after/forest-mid-golden.png,9.338782793209877,8.486255787037036,2.0871252893518517,True
+isolated-forest,forest-elevated-panorama-golden.ppm,images/codex-forest-fallback/forest-elevated-panorama-golden.png,images/codex-after/forest-elevated-panorama-golden.png,12.761043595679011,12.221016589506172,3.20869743441358,True
+isolated-forest,tree-closeup-golden.ppm,images/codex-forest-fallback/tree-closeup-golden.png,images/codex-after/tree-closeup-golden.png,45.61038773148148,44.03698881172839,17.398925700874486,True
+isolated-forest,tree-closeup-daylight.ppm,images/codex-forest-fallback/tree-closeup-daylight.png,images/codex-after/tree-closeup-daylight.png,48.38633294753086,46.62991898148148,18.324156057098765,True
+tree-library,"('oak', 'a', '0')",images/tree-library-before/oak_a_lod0_before.png,images/tree-library-after/oak_a_lod0_after.png,9.673948688271604,9.392988040123457,5.123645833333334,True
+tree-library,"('oak', 'a', '1')",images/tree-library-before/oak_a_lod1_before.png,images/tree-library-after/oak_a_lod1_after.png,10.617042824074074,10.404755015432098,6.585129083076132,True
+tree-library,"('oak', 'a', '2')",images/tree-library-before/oak_a_lod2_before.png,images/tree-library-after/oak_a_lod2_after.png,10.094714506172838,9.866801697530864,5.375924800668725,True
+tree-library,"('oak', 'b', '0')",images/tree-library-before/oak_b_lod0_before.png,images/tree-library-after/oak_b_lod0_after.png,9.513213734567902,9.274353780864198,5.418662229938271,True
+tree-library,"('oak', 'b', '1')",images/tree-library-before/oak_b_lod1_before.png,images/tree-library-after/oak_b_lod1_after.png,10.504870756172838,10.316454475308642,6.998719939557613,True
+tree-library,"('oak', 'b', '2')",images/tree-library-before/oak_b_lod2_before.png,images/tree-library-after/oak_b_lod2_after.png,9.940007716049383,9.737316743827162,5.51548900462963,True
+tree-library,"('maple', 'a', '0')",images/tree-library-before/maple_a_lod0_before.png,images/tree-library-after/maple_a_lod0_after.png,8.473958333333332,8.211323302469136,4.535357510288065,True
+tree-library,"('maple', 'a', '1')",images/tree-library-before/maple_a_lod1_before.png,images/tree-library-after/maple_a_lod1_after.png,9.254677854938272,9.066454475308642,5.880849408436214,True
+tree-library,"('maple', 'a', '2')",images/tree-library-before/maple_a_lod2_before.png,images/tree-library-after/maple_a_lod2_after.png,7.912471064814815,7.782552083333333,4.434794238683128,True
+tree-library,"('maple', 'b', '0')",images/tree-library-before/maple_b_lod0_before.png,images/tree-library-after/maple_b_lod0_after.png,9.436535493827162,9.167197145061728,5.611806037808642,True
+tree-library,"('maple', 'b', '1')",images/tree-library-before/maple_b_lod1_before.png,images/tree-library-after/maple_b_lod1_after.png,9.82884837962963,9.633825231481481,6.014881847993827,True
+tree-library,"('maple', 'b', '2')",images/tree-library-before/maple_b_lod2_before.png,images/tree-library-after/maple_b_lod2_after.png,8.636670524691358,8.442804783950617,4.522436503343622,True
+tree-library,"('beech', 'a', '0')",images/tree-library-before/beech_a_lod0_before.png,images/tree-library-after/beech_a_lod0_after.png,8.537181712962964,8.305748456790123,4.419578189300411,True
+tree-library,"('beech', 'a', '1')",images/tree-library-before/beech_a_lod1_before.png,images/tree-library-after/beech_a_lod1_after.png,9.752604166666666,9.596643518518519,6.358341049382716,True
+tree-library,"('beech', 'a', '2')",images/tree-library-before/beech_a_lod2_before.png,images/tree-library-after/beech_a_lod2_after.png,8.238136574074074,8.079330632716049,4.694904835390947,True
+tree-library,"('beech', 'b', '0')",images/tree-library-before/beech_b_lod0_before.png,images/tree-library-after/beech_b_lod0_after.png,9.040895061728396,8.79296875,4.86698141718107,True
+tree-library,"('beech', 'b', '1')",images/tree-library-before/beech_b_lod1_before.png,images/tree-library-after/beech_b_lod1_after.png,10.14134837962963,9.968074845679013,6.210711162551441,True
+tree-library,"('beech', 'b', '2')",images/tree-library-before/beech_b_lod2_before.png,images/tree-library-after/beech_b_lod2_after.png,8.583188657407408,8.290991512345679,4.389236914866255,True

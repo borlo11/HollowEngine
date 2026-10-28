@@ -1,0 +1,14 @@
+file,view,lighting,quality,width,height,eye_x,eye_y,eye_z,yaw,pitch,submitted,visible,culled,shadow_items,triangles,lod0,lod1,lod2
+main-street-daylight.ppm,main-street,Daylight,High,1920,1080,-51,1.55,-14,1.5708,0,6127,3047,3080,2914,625352,174,806,2461
+main-street-golden.ppm,main-street,Golden hour,High,1920,1080,-51,1.55,-14,1.5708,0,6127,3047,3080,3793,625352,174,806,2461
+elevated-survey-golden.ppm,elevated-survey,Golden hour,High,1920,1080,-5,22.65,-33,0.12,-0.575,6123,2401,3722,3793,379254,66,895,2476
+river-road-golden.ppm,river-road,Golden hour,High,1920,1080,31,1.55,16,-1.1,-0.12,6299,1989,4310,4099,526324,262,816,2535
+valley-panorama-golden.ppm,valley-panorama,Golden hour,High,1920,1080,-57,28,-34,0.25,-0.25,6032,2973,3059,3810,637836,77,778,2491
+old-covered-bridge-golden.ppm,old-covered-bridge,Golden hour,High,1920,1080,0,1.55,9.5,0,0,6392,2198,4194,3479,537534,273,954,2479
+community-hall-golden.ppm,community-hall,Golden hour,High,1920,1080,0,1.55,91.8,0,0,6331,945,5386,2012,351240,262,935,2448
+residential-riverbend-golden.ppm,residential-riverbend,Golden hour,High,1920,1080,-36,1.55,35,-1.5708,0.1,6361,741,5620,3685,371222,271,952,2452
+commercial-storefront-golden.ppm,commercial-storefront,Golden hour,High,1920,1080,-44,1.55,-11.4,0,0.13,6172,2311,3861,3983,589522,207,818,2461
+riverbank-vegetation-golden.ppm,riverbank-vegetation,Golden hour,High,1920,1080,-12,1.55,9,-0.5,-0.03,6361,1798,4563,4158,486020,314,910,2451
+town-map-golden.ppm,town-map,Golden hour,High,1920,1080,-5.2,1.55,-12.1,0,0.03,6307,2698,3609,4065,618096,225,934,2462
+residential-side-wing-golden.ppm,residential-side-wing,Golden hour,High,1920,1080,-38,1.55,40,-1.968,0.05,6336,804,5532,3247,390164,260,939,2451
+neighborhood-signage-golden.ppm,neighborhood-signage,Golden hour,High,1920,1080,-34,1.55,-4,-2.538,0.12,6245,1034,5211,1953,386580,228,880,2451

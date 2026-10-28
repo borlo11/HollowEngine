@@ -1,0 +1,170 @@
+{
+  "baseline_files": 435,
+  "baseline_backup": "D:\\Andrea\\Lavoro\\Ash Valley\\Backups\\HollowEngine-before-gpu-qa-20261023-174447.zip",
+  "modified_existing_files": [
+    {
+      "path": "Assets/Models/AshValley/architecture_props/manifest.json",
+      "before_sha256": "e1e6d9159034c1c7ad81cc38573bd9e15a775b94852981a2cef88a1db51d3eab",
+      "after_sha256": "72a8314439a927f7a6a86df793f018e5c5e96109191928e0bfcf3ca4c8c33ae2"
+    },
+    {
+      "path": "Assets/Models/AshValley/architecture_props/postal_mailbox.obj",
+      "before_sha256": "43e401b163aa01f74d5dc69a1e21cbbd355f8aa5312432773ab5a8dc392eb904",
+      "after_sha256": "c72ca4a2208bd5ba280c9edff44ab1f2e8b644c3a372ede49990e5055ecc80ac"
+    },
+    {
+      "path": "Assets/Models/AshValley/ranger_noticeboard.obj",
+      "before_sha256": "3c6bdca8752c74c867fec6f9c11ea2b75146155174400f578d61ead604d3a78c",
+      "after_sha256": "c687520aa62efe35b247613e58d1c16f68eb5c0fa35eefcf0e6e1a393ed52182"
+    },
+    {
+      "path": "Assets/Models/AshValley/town_props/diner_sign.obj",
+      "before_sha256": "d397ba986062534b34f6aa41ff97319347a6d24d6acf8ae5491f99a7f5a95234",
+      "after_sha256": "a951e38d5e57488bc26a2c80893918315290b5a436c9fc563937ac22b2f2b76c"
+    },
+    {
+      "path": "Assets/Models/AshValley/town_props/fuel_pump.obj",
+      "before_sha256": "00d6b897207caf092af4903398c26fbd4ebf937638657799caf931716c285b7d",
+      "after_sha256": "d85ddbb71bea6dad42a78a65fb18a6b408f7d2e5d15cf1a22cab5fc67545dbc0"
+    },
+    {
+      "path": "Assets/Models/AshValley/town_props/manifest.json",
+      "before_sha256": "c6d161869981e15711eb4284a8677b97e87283bb3808b21f9ba23b172991cca6",
+      "after_sha256": "b4373bae1dab2389d0f9df3ed453fc3f64397c2dbc479dcf7682456f7e11d048"
+    },
+    {
+      "path": "Assets/Models/AshValley/town_props/pickup_truck.obj",
+      "before_sha256": "c71013b071cccc9523369d8ec1fa7f0ef44f844b75a055c938d1c5eb99cb9cda",
+      "after_sha256": "994f72e4bdb984712bffea01e6fc806fc51d5008fb09331122d72e83a5db97fe"
+    },
+    {
+      "path": "Assets/README.md",
+      "before_sha256": "cf7ede9ba815b11bf1bc3dee2f6558c52c432e8a048eea4f0b7f18459f2804fe",
+      "after_sha256": "8e5a6466ed52a43a41a80a1e045bcb37dd5decbdf66c18d5db11c71377a2d1e2"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "before_sha256": "4f09b4fe1850b44923c8f0339c12c90b016096daf7739c22286c086bc7c9a03c",
+      "after_sha256": "c54a5c4b3d1745756681794aa0e9e41937ee723fc4aed49b76dca96248a0f92f"
+    },
+    {
+      "path": "Engine/Renderer/D3D11Renderer.cpp",
+      "before_sha256": "9e0fa9ee91e086b8f455257c762839253fccb9817d04bd114153df38c6edc245",
+      "after_sha256": "63f0cfc226f52b2ac220731b1137c5f953ec86e05ea2c3a8c659e168776ab95e"
+    },
+    {
+      "path": "Engine/Renderer/D3D11Renderer.h",
+      "before_sha256": "bc98c5263b5e3977031ed54de2145687af43e177a2d8fe97a621730a61d854d8",
+      "after_sha256": "dab245f393fcf9d7d38f2a84296a1cf2115ed81bafdc97effef1e924ed7ebee8"
+    },
+    {
+      "path": "Engine/Renderer/GpuProfiler.cpp",
+      "before_sha256": "5f2a5b4b14fdb703ffbb289af5e09d9d5419fab694ca589dde3b32b94be51ef0",
+      "after_sha256": "5e99f5bf4380048166b21584dde9b2d891a7c6f5ef35415dfc61c8c1db3f58fa"
+    },
+    {
+      "path": "Engine/Renderer/GpuProfiler.h",
+      "before_sha256": "631ed1a84c284ed2745873a363def5dd40c322829c38cd8048c9359a903d6854",
+      "after_sha256": "a211d73daba99d9fae5915ad50dc6947c7a637f6f1a0b047703c522758980f69"
+    },
+    {
+      "path": "README.md",
+      "before_sha256": "df8bf2636c5af48254f0fed70531b245d0130b777bb4ae54d00c46c173d497d1",
+      "after_sha256": "b62df3b0cd0458d947ac8de24f9e5d38ab3a8f486e6c47acc4b391bac0ea5629"
+    },
+    {
+      "path": "STATO_PROGETTO.md",
+      "before_sha256": "5620cd325278345a939e14b227a3218add780c9cc279dfd2097486ef87b785dd",
+      "after_sha256": "95ae12a2a4dc7da8598d5256481b9ce6823b1c43295811e0a053c12394611b3b"
+    },
+    {
+      "path": "Tests/AshValleyVisualAccess.h",
+      "before_sha256": "d70f8db5bdb1fe56dfc37a13bea741f214b59418c574bac3e84525457fc969e0",
+      "after_sha256": "4f8c1a1c15dd21cb9dad04ec575d3047f7e5ee600d5b9950f025236fbdfff9a6"
+    },
+    {
+      "path": "Tests/AshValleyVisualAudit.cpp",
+      "before_sha256": "e051ea4cbda44eae3f8f66cb51a028919fc31ef58b552b588523209ac89b674c",
+      "after_sha256": "728f9e9ddc3a0c8bbeadfb9ae0737bb9daf77d7976271e45c2942c257d26372e"
+    },
+    {
+      "path": "Tests/CMakeLists.txt",
+      "before_sha256": "874e812387c632979bb726b2c03b787f9c0b083e932b8f8f4c2cac1f1125ca58",
+      "after_sha256": "d57977e7914128f692b9450816063682a43eed466c3744b9116802c80c1469d4"
+    },
+    {
+      "path": "Tests/RendererTestAccess.h",
+      "before_sha256": "6f682ef85b0cb6bd86fc17cfcc55855ae3870f612b338ae9967394f384a1f414",
+      "after_sha256": "e40715e37e1972b7c5b42ea590e9c933c8936d24308d18c766fe975ac99f056d"
+    },
+    {
+      "path": "Tools/Blender/generate_architecture_props.py",
+      "before_sha256": "f5e8a0e9d6c8048f2efc7b335ed7c6554ab20dc7671956322a382163afb26855",
+      "after_sha256": "c5bd841ee492bc4bfb50957ae01d48ba600ff3a3b4542caae1ce903527e9ee2e"
+    },
+    {
+      "path": "Tools/Blender/generate_ranger_noticeboard.py",
+      "before_sha256": "51b33b3ee69d1ca870d16dd95fc91c28893d7afc769d4bce134d44476b16120a",
+      "after_sha256": "6abf7f0fcf7a9bc7a1eba99e0bedfbb88fb49e393f39d0385ac2caff6aa25932"
+    },
+    {
+      "path": "Tools/Blender/generate_town_props.py",
+      "before_sha256": "46f2a1fcf10b8ed62cd9172a0291f21d114a35599c6681124cb0e8e21a835844",
+      "after_sha256": "0f0d39a53dfe738ae8cac528c9d4cc738449931cee0a8cf4dd028624c54a20e8"
+    },
+    {
+      "path": "VERSIONE.md",
+      "before_sha256": "059e311002525f88845d93b391aa2f8891a280e479c28208ca1e1c0c4170f7b9",
+      "after_sha256": "0e8f9be50d8f1b768f2af9d3494fe1f09606c80dcc8872827dc9d9f88df95d8f"
+    }
+  ],
+  "new_source_files": [
+    {
+      "path": "Engine/Renderer/GpuTimingValidation.h",
+      "sha256": "1e7031d6adc1c75705d392d26cb9b8c9cf8b8c6b88a5d3b3dfbabafeba7cc15c"
+    },
+    {
+      "path": "Tests/AshValleyObjAssetTests.cpp",
+      "sha256": "4eb1f3fc4344006622e714bd52e3d644414466742a90f00e163517fa09a1104f"
+    },
+    {
+      "path": "Tests/GpuProfilerTests.cpp",
+      "sha256": "bfe540c856020790e166df81cea6cfdb0b6a88b00a526b5f212547621cf0e79e"
+    },
+    {
+      "path": "Tests/GpuProfilingBenchmark.cpp",
+      "sha256": "a7ff36c319ff6f44edadcdfcdab05ccf228e623a330267988e10423d6f2b9878"
+    },
+    {
+      "path": "Tests/GpuProfilingBenchmark.h",
+      "sha256": "29553db917b1c25278a88a88a8bfe1b69868e3ba3e83fdf656a8895e43ecacf9"
+    },
+    {
+      "path": "Tests/GpuTimestampCalibration.cpp",
+      "sha256": "90912302400c4ca5358b069c795901c4ca0f767e37f52d737ebfd3cd5b8ef9ee"
+    },
+    {
+      "path": "Tools/analyze_gpu_qa.py",
+      "sha256": "dc173f7e908388f80f9191b44bd298258de81083a63c5fbaeb4b3254dc862260"
+    },
+    {
+      "path": "Tools/package_visual_qa.py",
+      "sha256": "102cbae3fbe52e46e52e3f4aa086bd98513e8ee21c7eddf0b5fd4fff6a548d64"
+    },
+    {
+      "path": "Tools/run_gpu_qa.ps1",
+      "sha256": "e8b38fb177b6fd4508b0bf21fa48f417b991a7d60298583aadedf83062b83d21"
+    },
+    {
+      "path": "Tools/summarize_gpu_qa.py",
+      "sha256": "28978ec903cb986d97222bce513109a3ae44960f303d14f41fc536a496f3e247"
+    },
+    {
+      "path": "Tools/validate_ash_obj_assets.py",
+      "sha256": "541985615e34a67026dcf77c0a53746d6fab795cceddb46c7a6359108757cf9c"
+    }
+  ],
+  "deleted_baseline_files": [],
+  "unchanged_baseline_files": 412,
+  "scope_note": "Compared to the pre-investigation snapshot, not to the older Git commit. Generated QA artifacts are listed separately by the evidence archive manifest."
+}

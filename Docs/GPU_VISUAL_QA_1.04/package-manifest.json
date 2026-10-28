@@ -1,0 +1,22 @@
+{
+  "technical": {
+    "file": "AshValley-GPU-Profiling-1.04-evidence.zip",
+    "bytes": 5525370,
+    "file_count": 185,
+    "sha256": "49198a8e5269c599843d7c33710058188148b480d0274aeae2305e84e324d358",
+    "crc_verified": true,
+    "all_payload_sha256_verified": true
+  },
+  "visual": {
+    "file": "AshValley-Visual-QA-1.04-review.zip",
+    "bytes": 75020977,
+    "file_count": 53,
+    "sha256": "4887c5d2b4becfb4af396941baaa9d610f2ff1c17bf107000f2837a0bd23990a",
+    "crc_verified": true
+  },
+  "source_versions": {
+    "Ash Valley": "1.02-dev",
+    "Hollow Engine": "1.01"
+  },
+  "version_promoted": false
+}

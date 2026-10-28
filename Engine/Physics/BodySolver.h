@@ -4,6 +4,8 @@
 
 #include <DirectXMath.h>
 
+#include <array>
+#include <cstddef>
 #include <span>
 
 namespace hollow {
@@ -48,6 +50,18 @@ struct BodyMotion {
     bool grounded = false;                     // output: blocked while moving down in this step
     bool unresolved = false;                   // output: some penetration beyond kContactSkin remains
 };
+
+// Result of SweepMove: which axes (0 = x, 1 = y, 2 = z) ended the move short because an obstacle was in
+// the way.
+struct SweepResult {
+    std::array<bool, 3> blocked{};
+};
+
+// Stage 3 of StepBody on its own: moves `box` by `displacement`, one axis at a time in the order x, z, y,
+// each axis as a sweep that stops at the nearest obstacle ahead (see above for what counts as "ahead").
+// Velocities are not touched: reacting to a blocked axis is the caller's business. The contact solver
+// (ContactSolver.h) uses it as its safety net against the static boxes.
+SweepResult SweepMove(Aabb& box, const DirectX::XMFLOAT3& displacement, std::span<const Aabb> obstacles) noexcept;
 
 // Resolves penetration only (step 1). Returns true when no obstacle penetrates beyond kContactSkin
 // afterwards. Exposed for tests and for callers that place bodies by hand.

@@ -1,15 +1,15 @@
 cmake_minimum_required(VERSION 3.24)
 
-project(HollowEngine VERSION 0.0.12 LANGUAGES C CXX)
+project(HollowEngine VERSION 1.1.0 LANGUAGES C CXX)
 
 if(NOT WIN32)
-    message(FATAL_ERROR "Hollow Engine 0.12 supports Windows x64 only.")
+    message(FATAL_ERROR "Hollow Engine supports Windows x64 only.")
 endif()
 if(NOT CMAKE_SIZEOF_VOID_P EQUAL 8)
     message(FATAL_ERROR "Configure an x64 build (Visual Studio: -A x64).")
 endif()
 if(MSVC AND NOT MSVC_CXX_ARCHITECTURE_ID STREQUAL "x64")
-    message(FATAL_ERROR "Hollow Engine 0.12 requires the MSVC x64 architecture.")
+    message(FATAL_ERROR "Hollow Engine requires the MSVC x64 architecture.")
 endif()
 
 set(CMAKE_CXX_STANDARD 20)
@@ -41,6 +41,8 @@ FetchContent_Declare(SDL3
     DOWNLOAD_EXTRACT_TIMESTAMP TRUE
 )
 FetchContent_MakeAvailable(SDL3)
+
+include(cmake/HollowMeshoptimizer.cmake)
 
 add_subdirectory(Engine)
 add_subdirectory(Game)

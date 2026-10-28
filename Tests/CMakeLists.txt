@@ -71,7 +71,7 @@ hollow_add_test(HollowAssetTests
     NAME Hollow.AssetTests TIMEOUT 30
     SOURCES AssetTests.cpp TestSupport.h TestFiles.h
     LIBRARIES Hollow::Core
-    DEFINITIONS HOLLOW_PROJECT_VERSION_PATCH=${PROJECT_VERSION_PATCH})
+    DEFINITIONS HOLLOW_PROJECT_VERSION_MAJOR=${PROJECT_VERSION_MAJOR} HOLLOW_PROJECT_VERSION_MINOR=${PROJECT_VERSION_MINOR} HOLLOW_PROJECT_VERSION_PATCH=${PROJECT_VERSION_PATCH})
 
 hollow_add_test(HollowGeometryTests
     NAME Hollow.GeometryTests TIMEOUT 30
@@ -108,6 +108,11 @@ hollow_add_test(HollowMeshTests
     SOURCES MeshTests.cpp TestSupport.h TestFiles.h
     LIBRARIES Hollow::Core)
 
+hollow_add_test(HollowMeshOptimizerTests
+    NAME Hollow.MeshOptimizerTests TIMEOUT 120
+    SOURCES MeshOptimizerTests.cpp TestSupport.h TestFiles.h
+    LIBRARIES Hollow::Core)
+
 hollow_add_test(HollowModelRenderTests
     NAME Hollow.ModelRenderTests TIMEOUT 120 SERIAL
     SOURCES ModelRenderTests.cpp LightingOracle.h GpuTestSupport.h RendererTestAccess.h TestSupport.h TestFiles.h
@@ -116,6 +121,26 @@ hollow_add_test(HollowModelRenderTests
 hollow_add_test(HollowSceneTests
     NAME Hollow.SceneTests TIMEOUT 120
     SOURCES SceneTests.cpp TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowRenderQueueTests
+    NAME Hollow.RenderQueueTests TIMEOUT 30
+    SOURCES RenderQueueTests.cpp TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowAnimationTests
+    NAME Hollow.AnimationTests TIMEOUT 30
+    SOURCES AnimationTests.cpp TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowRuntimeConfigTests
+    NAME Hollow.RuntimeConfigTests TIMEOUT 30
+    SOURCES RuntimeConfigTests.cpp TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowAssetManifestTests
+    NAME Hollow.AssetManifestTests TIMEOUT 30
+    SOURCES AssetManifestTests.cpp TestSupport.h
     LIBRARIES Hollow::Core)
 
 hollow_add_test(HollowSceneRenderTests
@@ -127,3 +152,187 @@ hollow_add_test(HollowPhysicsTests
     NAME Hollow.PhysicsTests TIMEOUT 120
     SOURCES PhysicsTests.cpp TestSupport.h
     LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowContactSolverTests
+    NAME Hollow.ContactSolverTests TIMEOUT 120
+    SOURCES ContactSolverTests.cpp SolverWorld.h TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowContactSolverBehaviourTests
+    NAME Hollow.ContactSolverBehaviourTests TIMEOUT 300
+    SOURCES ContactSolverBehaviourTests.cpp SolverWorld.h TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowPhysicsContactTests
+    NAME Hollow.PhysicsContactTests TIMEOUT 120
+    SOURCES PhysicsContactTests.cpp TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowShadowRenderTests
+    NAME Hollow.ShadowRenderTests TIMEOUT 120 SERIAL
+    SOURCES ShadowRenderTests.cpp GpuTestSupport.h RendererTestAccess.h TestSupport.h
+    LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowPostProcessTests
+    NAME Hollow.PostProcessTests TIMEOUT 90 SERIAL
+    SOURCES PostProcessTests.cpp TestSupport.h GpuTestSupport.h RendererTestAccess.h
+    LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowAshValleyGameTests
+    NAME Hollow.AshValleyGameTests TIMEOUT 30
+    SOURCES AshValleyGameTests.cpp "${PROJECT_SOURCE_DIR}/Game/AshValleyWorld.cpp" "${PROJECT_SOURCE_DIR}/Game/AshValleyWorld.h" TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowPlayerControllerTests
+    NAME Hollow.PlayerControllerTests TIMEOUT 60
+    SOURCES PlayerControllerTests.cpp "${PROJECT_SOURCE_DIR}/Game/PlayerController.cpp"
+        "${PROJECT_SOURCE_DIR}/Game/PlayerController.h" TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowAshValleyRuntimeTests
+    NAME Hollow.AshValleyRuntimeTests TIMEOUT 90 SERIAL
+    SOURCES AshValleyRuntimeTests.cpp TestSupport.h TestFiles.h RendererTestAccess.h
+    LIBRARIES AshValleyRuntime)
+
+hollow_add_test(HollowNatureGeometryTests
+    NAME Hollow.NatureGeometryTests TIMEOUT 30
+    SOURCES NatureGeometryTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+
+hollow_add_test(HollowNatureDetailPlanTests
+    NAME Hollow.NatureDetailPlanTests TIMEOUT 30
+    SOURCES NatureDetailPlanTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+
+hollow_add_test(HollowRuralGeometryTests
+    NAME Hollow.RuralGeometryTests TIMEOUT 30
+    SOURCES RuralGeometryTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+
+hollow_add_test(HollowValleyLandscapeTests
+    NAME Hollow.ValleyLandscapeTests TIMEOUT 30
+    SOURCES ValleyLandscapeTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+
+hollow_add_test(HollowFogRenderTests
+    NAME Hollow.FogRenderTests TIMEOUT 90 SERIAL
+    SOURCES FogRenderTests.cpp LightingOracle.h GpuTestSupport.h RendererTestAccess.h TestSupport.h
+    LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowSkyRenderTests
+    NAME Hollow.SkyRenderTests TIMEOUT 90 SERIAL
+    SOURCES SkyRenderTests.cpp GpuTestSupport.h RendererTestAccess.h TestSupport.h
+    LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowTownGeometryTests
+    NAME Hollow.TownGeometryTests TIMEOUT 30
+    SOURCES TownGeometryTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+
+hollow_add_test(HollowTownPlanTests
+    NAME Hollow.TownPlanTests TIMEOUT 30
+    SOURCES TownPlanTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+
+hollow_add_test(HollowNormalMapRenderTests
+    NAME Hollow.NormalMapRenderTests TIMEOUT 90 SERIAL
+    SOURCES NormalMapRenderTests.cpp LightingOracle.h GpuTestSupport.h RendererTestAccess.h TestSupport.h
+    LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowAntiAliasRenderTests
+    NAME Hollow.AntiAliasRenderTests TIMEOUT 90 SERIAL
+    SOURCES AntiAliasRenderTests.cpp GpuTestSupport.h RendererTestAccess.h TestSupport.h
+    LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowVisibilityTests
+    NAME Hollow.VisibilityTests TIMEOUT 30
+    SOURCES VisibilityTests.cpp TestSupport.h
+    LIBRARIES Hollow::Core)
+
+hollow_add_test(HollowSurfaceRenderTests
+    NAME Hollow.SurfaceRenderTests TIMEOUT 90 SERIAL
+    SOURCES SurfaceRenderTests.cpp GpuTestSupport.h RendererTestAccess.h TestSupport.h
+    LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowVisibilityRenderTests
+    NAME Hollow.VisibilityRenderTests TIMEOUT 90 SERIAL
+    SOURCES VisibilityRenderTests.cpp GpuTestSupport.h RendererTestAccess.h TestSupport.h
+    LIBRARIES Hollow::Engine)
+
+hollow_add_test(HollowVegetationPlanTests
+    NAME Hollow.VegetationPlanTests TIMEOUT 45
+    SOURCES VegetationPlanTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+hollow_add_test(HollowArchitectureGeometryTests
+    NAME Hollow.ArchitectureGeometryTests TIMEOUT 30
+    SOURCES ArchitectureGeometryTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+hollow_add_test(HollowVisualSettingsTests
+    NAME Hollow.VisualSettingsTests TIMEOUT 30
+    SOURCES VisualSettingsTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+hollow_add_test(HollowStreetGeometryTests
+    NAME Hollow.StreetGeometryTests TIMEOUT 30
+    SOURCES StreetGeometryTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+
+hollow_add_test(HollowNeighborhoodGeometryTests
+    NAME Hollow.NeighborhoodGeometryTests TIMEOUT 30
+    SOURCES NeighborhoodGeometryTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+hollow_add_test(HollowStreetDetailGeometryTests
+    NAME Hollow.StreetDetailGeometryTests TIMEOUT 30
+    SOURCES StreetDetailGeometryTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+hollow_add_test(HollowTownDetailPlanTests
+    NAME Hollow.TownDetailPlanTests TIMEOUT 30
+    SOURCES TownDetailPlanTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+
+# Manual QA tool: no hardware-dependent frame-time assertions in CTest.
+hollow_add_test(HollowGpuProfilerTests
+    NAME Hollow.GpuProfilerTests TIMEOUT 60 SERIAL
+    SOURCES GpuProfilerTests.cpp TestSupport.h
+    LIBRARIES Hollow::Engine)
+hollow_add_test(HollowAshValleyObjAssetTests
+    NAME Hollow.AshValleyObjAssetTests TIMEOUT 60
+    SOURCES AshValleyObjAssetTests.cpp TestSupport.h
+    LIBRARIES Hollow::Core)
+
+add_executable(AshValleyVisualAudit AshValleyVisualAudit.cpp AshValleyVisualAccess.h RendererTestAccess.h TestFiles.h
+    GpuProfilingBenchmark.cpp GpuProfilingBenchmark.h)
+target_link_libraries(AshValleyVisualAudit PRIVATE AshValleyRuntime)
+target_link_libraries(AshValleyVisualAudit PRIVATE dwmapi)
+target_include_directories(AshValleyVisualAudit PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+if(MSVC)
+    target_compile_options(AshValleyVisualAudit PRIVATE /W4 /permissive- /utf-8)
+endif()
+add_dependencies(AshValleyVisualAudit HollowAssets)
+set_target_properties(AshValleyVisualAudit PROPERTIES FOLDER Tools)
+
+# Isolated production-material tree captures; this is an offline QA tool, not player content.
+add_executable(AshValleyAuthoredAssetAudit AshValleyAuthoredAssetAudit.cpp AshValleyVisualAccess.h RendererTestAccess.h)
+target_link_libraries(AshValleyAuthoredAssetAudit PRIVATE AshValleyRuntime)
+target_include_directories(AshValleyAuthoredAssetAudit PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}")
+if(MSVC)
+    target_compile_options(AshValleyAuthoredAssetAudit PRIVATE /W4 /permissive- /utf-8)
+endif()
+add_dependencies(AshValleyAuthoredAssetAudit HollowAssets)
+set_target_properties(AshValleyAuthoredAssetAudit PROPERTIES FOLDER Tools)
+
+# Manual calibration: intentionally no hardware-dependent timing thresholds in CTest.
+add_executable(GpuTimestampCalibration GpuTimestampCalibration.cpp)
+target_link_libraries(GpuTimestampCalibration PRIVATE Hollow::Engine)
+if(MSVC)
+    target_compile_options(GpuTimestampCalibration PRIVATE /W4 /permissive- /utf-8)
+endif()
+set_target_properties(GpuTimestampCalibration PROPERTIES FOLDER Tools)
+
+hollow_add_test(HollowForestPilotTests
+    NAME Hollow.ForestPilotTests TIMEOUT 45
+    SOURCES ForestPilotTests.cpp TestSupport.h
+    LIBRARIES AshValleyGeometry)
+hollow_add_test(HollowAuthoredContentTests
+    NAME Hollow.AuthoredContentTests TIMEOUT 60
+    SOURCES AuthoredContentTests.cpp TestSupport.h
+    LIBRARIES Hollow::Engine)

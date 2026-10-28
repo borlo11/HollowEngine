@@ -1,0 +1,4220 @@
+{
+  "title": "Ash Valley \u2014 candidate 1.04 GPU profiling and final visual QA",
+  "version_promotion": false,
+  "method": "Original GPU readback RGB pixels, lossless PNG export verified byte-for-byte. No crop, resize, color adjustment or retouching.",
+  "approval": "External review evidence; package generation does not certify artistic acceptance.",
+  "historical_limitations": "Only recorded fields can be compared. Matching a named lighting preset does not prove identical historical shader, lighting values, time or projection. Unrecorded parameters remain unknown.",
+  "sets": [
+    {
+      "name": "historical-before",
+      "label": "Historical pre-correction archive",
+      "source": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures",
+      "captures": [
+        {
+          "key": [
+            "main-street",
+            "Daylight"
+          ],
+          "metadata": {
+            "file": "main-street-daylight.ppm",
+            "view": "main-street",
+            "lighting": "Daylight",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "6127",
+            "visible": "3047",
+            "culled": "3080",
+            "shadow_items": "2914",
+            "triangles": "625352",
+            "lod0": "174",
+            "lod1": "806",
+            "lod2": "2461"
+          },
+          "image": "images/historical-before/main-street-daylight.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\main-street-daylight.ppm",
+          "original_sha256": "922f2c07ed0d6939e17ea54cf4c4a15e951ba04ed0cb7ecd53bd6449caedec27",
+          "rgb_sha256": "bc0b237e5146062c7e060266ae75ca6808ad216bb8bc6b07226c9d156dee4453",
+          "png_sha256": "0da2a245f913e39d9adba4c63cacdb066db45a0fe338872eb63bdc7fa0e2c275"
+        },
+        {
+          "key": [
+            "main-street",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "main-street-golden.ppm",
+            "view": "main-street",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "6127",
+            "visible": "3047",
+            "culled": "3080",
+            "shadow_items": "3793",
+            "triangles": "625352",
+            "lod0": "174",
+            "lod1": "806",
+            "lod2": "2461"
+          },
+          "image": "images/historical-before/main-street-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\main-street-golden.ppm",
+          "original_sha256": "a6472f89516a0fc6caed281cff22f2d0b297e29a6c1b5debb8f46192b5a241f9",
+          "rgb_sha256": "e61c415a0e241ed3c13e246fe475c68f3acb84484377c5030c22e2afdbc6b9d6",
+          "png_sha256": "5a3c64608afd569327e1130fa1201ba655ec54c8c54c485200b56765eebb3c31"
+        },
+        {
+          "key": [
+            "elevated-survey",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "elevated-survey-golden.ppm",
+            "view": "elevated-survey",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5",
+            "eye_y": "22.65",
+            "eye_z": "-33",
+            "yaw": "0.12",
+            "pitch": "-0.575",
+            "submitted": "6123",
+            "visible": "2401",
+            "culled": "3722",
+            "shadow_items": "3793",
+            "triangles": "379254",
+            "lod0": "66",
+            "lod1": "895",
+            "lod2": "2476"
+          },
+          "image": "images/historical-before/elevated-survey-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\elevated-survey-golden.ppm",
+          "original_sha256": "6300f67f2a2b71b8035ab840d42cb07b3a948bf327b1cf5261a1f65d41fab29d",
+          "rgb_sha256": "06c007c905fc1eef5839b9bf0cf549e012db6c09d609f4c6f65cbe41a093ff87",
+          "png_sha256": "d6442010c0d8bde891188644e1b25760380db73d8463473a457d8fa4c42c8a0e"
+        },
+        {
+          "key": [
+            "river-road",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "river-road-golden.ppm",
+            "view": "river-road",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "31",
+            "eye_y": "1.55",
+            "eye_z": "16",
+            "yaw": "-1.1",
+            "pitch": "-0.12",
+            "submitted": "6299",
+            "visible": "1989",
+            "culled": "4310",
+            "shadow_items": "4099",
+            "triangles": "526324",
+            "lod0": "262",
+            "lod1": "816",
+            "lod2": "2535"
+          },
+          "image": "images/historical-before/river-road-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\river-road-golden.ppm",
+          "original_sha256": "9f4837f215f0765a257e961f79d34f2a194247aa621fc5b4c23c59ccf844410d",
+          "rgb_sha256": "1fd225fde269a34d0635958733e3559b37d237bff80a978558e6df504638e64c",
+          "png_sha256": "0316f674ed01d3cdb2a059b4e6d1d693cf684230e1b41f54a83ddac0c645ab88"
+        },
+        {
+          "key": [
+            "valley-panorama",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "valley-panorama-golden.ppm",
+            "view": "valley-panorama",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-57",
+            "eye_y": "28",
+            "eye_z": "-34",
+            "yaw": "0.25",
+            "pitch": "-0.25",
+            "submitted": "6032",
+            "visible": "2973",
+            "culled": "3059",
+            "shadow_items": "3810",
+            "triangles": "637836",
+            "lod0": "77",
+            "lod1": "778",
+            "lod2": "2491"
+          },
+          "image": "images/historical-before/valley-panorama-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\valley-panorama-golden.ppm",
+          "original_sha256": "468473617f5e13c8d9fb544602e1462ae38a2188919336b89e5023bff8efa864",
+          "rgb_sha256": "6c9a7bd804f37f667d113c24e8f1a1523ec584837b3e37db45846ebad74654c5",
+          "png_sha256": "6faa7e80bb6496c618883f37e0bba61d4121816b8c450181ba7507cd2e9c3c1e"
+        },
+        {
+          "key": [
+            "old-covered-bridge",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "old-covered-bridge-golden.ppm",
+            "view": "old-covered-bridge",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "9.5",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "6392",
+            "visible": "2198",
+            "culled": "4194",
+            "shadow_items": "3479",
+            "triangles": "537534",
+            "lod0": "273",
+            "lod1": "954",
+            "lod2": "2479"
+          },
+          "image": "images/historical-before/old-covered-bridge-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\old-covered-bridge-golden.ppm",
+          "original_sha256": "e0936c558ae62cb8395980b2c31cb1ed5778cee361471dd5352e9379fc16e622",
+          "rgb_sha256": "b83ab2f7e360cc42d58db3780585a5c6b781bb8c552b2500573e20796e99e9d7",
+          "png_sha256": "4a9415f9b578acd2d292db1ff5a925be51ecdb236dcdda278be14179a37604f9"
+        },
+        {
+          "key": [
+            "community-hall",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "community-hall-golden.ppm",
+            "view": "community-hall",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "91.8",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "6331",
+            "visible": "945",
+            "culled": "5386",
+            "shadow_items": "2012",
+            "triangles": "351240",
+            "lod0": "262",
+            "lod1": "935",
+            "lod2": "2448"
+          },
+          "image": "images/historical-before/community-hall-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\community-hall-golden.ppm",
+          "original_sha256": "28c715d6c8a2f83555bc20f19d2cf8a8003619ee3ad8bf756a52a6ea950b98c0",
+          "rgb_sha256": "edd39acfe3dfebad7a7f7f495b858e217a47b50c407f932ee121b154f0965493",
+          "png_sha256": "99788ee4a70ea34bb55685a66ce790570ee7effce13b7df0042c3cf7edce741d"
+        },
+        {
+          "key": [
+            "residential-riverbend",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "residential-riverbend-golden.ppm",
+            "view": "residential-riverbend",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-36",
+            "eye_y": "1.55",
+            "eye_z": "35",
+            "yaw": "-1.5708",
+            "pitch": "0.1",
+            "submitted": "6361",
+            "visible": "741",
+            "culled": "5620",
+            "shadow_items": "3685",
+            "triangles": "371222",
+            "lod0": "271",
+            "lod1": "952",
+            "lod2": "2452"
+          },
+          "image": "images/historical-before/residential-riverbend-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\residential-riverbend-golden.ppm",
+          "original_sha256": "6e834abaab4d8dfc64ef87063c5832642042e31f234a2ee7d08ffdb994c04861",
+          "rgb_sha256": "34f641763f6bfbf5fbdaddfa4bba7b9b1c5e549c74e8854564215b1a95f7ea27",
+          "png_sha256": "73e707ce878ca94e94741d9da487f3142484e7a8c11660bc3ab2d1bd41a997a4"
+        },
+        {
+          "key": [
+            "commercial-storefront",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "commercial-storefront-golden.ppm",
+            "view": "commercial-storefront",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-44",
+            "eye_y": "1.55",
+            "eye_z": "-11.4",
+            "yaw": "0",
+            "pitch": "0.13",
+            "submitted": "6172",
+            "visible": "2311",
+            "culled": "3861",
+            "shadow_items": "3983",
+            "triangles": "589522",
+            "lod0": "207",
+            "lod1": "818",
+            "lod2": "2461"
+          },
+          "image": "images/historical-before/commercial-storefront-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\commercial-storefront-golden.ppm",
+          "original_sha256": "f5fb99589de13faa77351da6733c75562710715a20a25aa5634d083907522572",
+          "rgb_sha256": "1e8bdba06695a4cd266aca95c95871894fbf5e908e8d0748bb73a0ba9f56c471",
+          "png_sha256": "cbfd30887e62b20bac9d62a95c6c8f92ba8d5349f39f35b716e1d54339642bb1"
+        },
+        {
+          "key": [
+            "riverbank-vegetation",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "riverbank-vegetation-golden.ppm",
+            "view": "riverbank-vegetation",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-12",
+            "eye_y": "1.55",
+            "eye_z": "9",
+            "yaw": "-0.5",
+            "pitch": "-0.03",
+            "submitted": "6361",
+            "visible": "1798",
+            "culled": "4563",
+            "shadow_items": "4158",
+            "triangles": "486020",
+            "lod0": "314",
+            "lod1": "910",
+            "lod2": "2451"
+          },
+          "image": "images/historical-before/riverbank-vegetation-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\riverbank-vegetation-golden.ppm",
+          "original_sha256": "003e3ebadd97a2c9c316f13533be2d6b7ecee754eae591dc2b052618c65b5718",
+          "rgb_sha256": "05ab47652dd888281e8aacc2d5124a452b3e5f32ffccfde741d655fb945cb2c9",
+          "png_sha256": "770ead1b19551d7e40b4e36d5fc92e0b9a4e719442c387f2dec2a0defd58be51"
+        },
+        {
+          "key": [
+            "town-map",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "town-map-golden.ppm",
+            "view": "town-map",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5.2",
+            "eye_y": "1.55",
+            "eye_z": "-12.1",
+            "yaw": "0",
+            "pitch": "0.03",
+            "submitted": "6307",
+            "visible": "2698",
+            "culled": "3609",
+            "shadow_items": "4065",
+            "triangles": "618096",
+            "lod0": "225",
+            "lod1": "934",
+            "lod2": "2462"
+          },
+          "image": "images/historical-before/town-map-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\town-map-golden.ppm",
+          "original_sha256": "5da52d898d6fa3862a8cd4fb202f23d62fb9090fc5e75bc4b91a7bd6f60d93c2",
+          "rgb_sha256": "c5c80fc45e59e0c152c17203a1e370ab2d74653745dd313f7975d1dbe3a0919c",
+          "png_sha256": "c362d9626cea73c93dd73a1f9c13972c50d6e7e92de83cc3a20e63c9ad812d7d"
+        },
+        {
+          "key": [
+            "residential-side-wing",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "residential-side-wing-golden.ppm",
+            "view": "residential-side-wing",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-38",
+            "eye_y": "1.55",
+            "eye_z": "40",
+            "yaw": "-1.968",
+            "pitch": "0.05",
+            "submitted": "6336",
+            "visible": "804",
+            "culled": "5532",
+            "shadow_items": "3247",
+            "triangles": "390164",
+            "lod0": "260",
+            "lod1": "939",
+            "lod2": "2451"
+          },
+          "image": "images/historical-before/residential-side-wing-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\residential-side-wing-golden.ppm",
+          "original_sha256": "a1f732943b4b6404b2585c5fc4e78fdecb95a136ddc7c9a0062f982b201896ca",
+          "rgb_sha256": "f35cec48310ad6899be40f69ac8fe41f13c700334fa12b182fe0bb88aac37478",
+          "png_sha256": "58523ed10f932330974eb57ed965f7a2fbedc6c05bd4748f9d6c5508f9d985b5"
+        },
+        {
+          "key": [
+            "neighborhood-signage",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "neighborhood-signage-golden.ppm",
+            "view": "neighborhood-signage",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-34",
+            "eye_y": "1.55",
+            "eye_z": "-4",
+            "yaw": "-2.538",
+            "pitch": "0.12",
+            "submitted": "6245",
+            "visible": "1034",
+            "culled": "5211",
+            "shadow_items": "1953",
+            "triangles": "386580",
+            "lod0": "228",
+            "lod1": "880",
+            "lod2": "2451"
+          },
+          "image": "images/historical-before/neighborhood-signage-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\1.03-release-captures\\neighborhood-signage-golden.ppm",
+          "original_sha256": "1bb79de01524ea1ef49d79c9966a0b1ca3584e49d2d15291e0b8fb8e957edddb",
+          "rgb_sha256": "7a9dfcccdd2e5a5a042340c2ee2f76d11a50c8dba518c64d0d87f6f4a8032a2c",
+          "png_sha256": "1355cbfada0fdcd11814c90dcd3f30e7a9037af9ba3203fef4b0cb1db647cf9d"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "evidence/historical-before/captures.csv",
+          "sha256": "3c10062aa2b096d534b4ea7ae1fd52f14fdc01b5bccc011949fb77b322c2fe74"
+        },
+        {
+          "file": "evidence/historical-before/runtime-hardware.log",
+          "sha256": "93376db19663c0789f94b8583aab9f1b0ced1d8bb168477cb9d87aa4bbfae2bf"
+        }
+      ],
+      "session_metadata": {}
+    },
+    {
+      "name": "corrected-before-profiling",
+      "label": "Corrected scene before investigation",
+      "source": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures",
+      "captures": [
+        {
+          "key": [
+            "main-street",
+            "Daylight"
+          ],
+          "metadata": {
+            "file": "main-street-daylight.ppm",
+            "view": "main-street",
+            "lighting": "Daylight",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "5411",
+            "visible": "2738",
+            "culled": "2673",
+            "shadow_items": "2728",
+            "triangles": "560870",
+            "lod0": "134",
+            "lod1": "620",
+            "lod2": "1969"
+          },
+          "image": "images/corrected-before-profiling/main-street-daylight.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\main-street-daylight.ppm",
+          "original_sha256": "1551337333b4d53232e3980fea08aaa8ae56f90ab9b9e6bf40679366c2dca045",
+          "rgb_sha256": "cb32243e4cc0427b643c8b5142edaa489e9779971d96b77d7f59617cd6c0a1d3",
+          "png_sha256": "e054bb123358139bf1a974b1971a30195f77ac7d11977ff7ff3d4a9ea60c381f"
+        },
+        {
+          "key": [
+            "main-street",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "main-street-golden.ppm",
+            "view": "main-street",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "5411",
+            "visible": "2738",
+            "culled": "2673",
+            "shadow_items": "3519",
+            "triangles": "560870",
+            "lod0": "134",
+            "lod1": "620",
+            "lod2": "1969"
+          },
+          "image": "images/corrected-before-profiling/main-street-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\main-street-golden.ppm",
+          "original_sha256": "39d9792fcc8915478b44e69f554b6eae07a662f3c6a6629193c27728bd62736a",
+          "rgb_sha256": "fa5352cfa7750e588d023737b79aeee8b6c72bfe29a57ae46b54850867082715",
+          "png_sha256": "7fc05b1824c317c0deadfa53361f753379f9d1c5accb6f6e76998af7117566fc"
+        },
+        {
+          "key": [
+            "elevated-survey",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "elevated-survey-golden.ppm",
+            "view": "elevated-survey",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5",
+            "eye_y": "22.65",
+            "eye_z": "-33",
+            "yaw": "0.12",
+            "pitch": "-0.575",
+            "submitted": "5422",
+            "visible": "2302",
+            "culled": "3120",
+            "shadow_items": "3537",
+            "triangles": "369318",
+            "lod0": "41",
+            "lod1": "711",
+            "lod2": "1982"
+          },
+          "image": "images/corrected-before-profiling/elevated-survey-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\elevated-survey-golden.ppm",
+          "original_sha256": "1b378d592840299b88aa604de212bf29664f8ea724ce5ccf694c1a59c7b8d566",
+          "rgb_sha256": "0a13da17fb3ce4f95d5295db2b190a01d1fd0540e6ac4b243e2beafd7ff3c826",
+          "png_sha256": "16cf15429e531f2fe5768f6da76f7a98f29b5be78e1ba41b1c5b5fc6a417faac"
+        },
+        {
+          "key": [
+            "river-road",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "river-road-golden.ppm",
+            "view": "river-road",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "31",
+            "eye_y": "1.55",
+            "eye_z": "16",
+            "yaw": "-1.1",
+            "pitch": "-0.12",
+            "submitted": "5537",
+            "visible": "1799",
+            "culled": "3738",
+            "shadow_items": "3765",
+            "triangles": "481186",
+            "lod0": "185",
+            "lod1": "640",
+            "lod2": "2024"
+          },
+          "image": "images/corrected-before-profiling/river-road-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\river-road-golden.ppm",
+          "original_sha256": "310fb3b6849c159d39d91b7e540fa2e0811894c03ac78cb8000cda5febef1319",
+          "rgb_sha256": "65ca1b661ff9aa7944faa972ebf471473ac2cdb88a09b45fda8b0b36c1a3d63e",
+          "png_sha256": "bd21afc6ce0a26c3ebb6605dfe77e80943bd6d6b1e405dd87d9ebde4104da8d5"
+        },
+        {
+          "key": [
+            "valley-panorama",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "valley-panorama-golden.ppm",
+            "view": "valley-panorama",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-57",
+            "eye_y": "28",
+            "eye_z": "-34",
+            "yaw": "0.25",
+            "pitch": "-0.25",
+            "submitted": "5358",
+            "visible": "2675",
+            "culled": "2683",
+            "shadow_items": "3579",
+            "triangles": "590674",
+            "lod0": "59",
+            "lod1": "620",
+            "lod2": "1991"
+          },
+          "image": "images/corrected-before-profiling/valley-panorama-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\valley-panorama-golden.ppm",
+          "original_sha256": "d9de7198e572695d33a6b9444fb57619f4ae9f5d2fd91a4df4ae977416cfe58c",
+          "rgb_sha256": "d9348f1ef219cd52afbeba94bfc34876dee1b850c40db96cdf608f63a67edbcc",
+          "png_sha256": "73e749db3e5cc42bb70c3c714ff4e38d7effc4c050c229b7bfa7544c3859da29"
+        },
+        {
+          "key": [
+            "old-covered-bridge",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "old-covered-bridge-golden.ppm",
+            "view": "old-covered-bridge",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "9.5",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "5611",
+            "visible": "1948",
+            "culled": "3663",
+            "shadow_items": "3152",
+            "triangles": "493228",
+            "lod0": "185",
+            "lod1": "740",
+            "lod2": "1998"
+          },
+          "image": "images/corrected-before-profiling/old-covered-bridge-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\old-covered-bridge-golden.ppm",
+          "original_sha256": "ecce74f28a2c794db18efc83d29c035aa9958ae2120862bb0453de62f0d2efed",
+          "rgb_sha256": "bff6b6a66eb9fdac6d53d5922c0bf056233cc221ceef05b85427dcbded19d66e",
+          "png_sha256": "0734a1a9fab7a0535510f2520c171d89fcdabcbf4b48e152f1722c9522e0384d"
+        },
+        {
+          "key": [
+            "community-hall",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "community-hall-golden.ppm",
+            "view": "community-hall",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "91.8",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "5591",
+            "visible": "819",
+            "culled": "4772",
+            "shadow_items": "1703",
+            "triangles": "313120",
+            "lod0": "189",
+            "lod1": "711",
+            "lod2": "2003"
+          },
+          "image": "images/corrected-before-profiling/community-hall-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\community-hall-golden.ppm",
+          "original_sha256": "ac0320a7dcbd9f701626d254c6d8fe2cd734ae9f4435002cdb19f073f998d42b",
+          "rgb_sha256": "c877d84cb4c83f58300c219b8121e7e2473807320e7e57d9215b8da3d12bc5c1",
+          "png_sha256": "082ead9d66f09947453891ad7eaf141e3cc97f42a834b685d1d6438666525676"
+        },
+        {
+          "key": [
+            "residential-riverbend",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "residential-riverbend-golden.ppm",
+            "view": "residential-riverbend",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-36",
+            "eye_y": "1.55",
+            "eye_z": "35",
+            "yaw": "-1.5708",
+            "pitch": "0.1",
+            "submitted": "5592",
+            "visible": "631",
+            "culled": "4961",
+            "shadow_items": "3388",
+            "triangles": "330974",
+            "lod0": "204",
+            "lod1": "702",
+            "lod2": "1998"
+          },
+          "image": "images/corrected-before-profiling/residential-riverbend-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\residential-riverbend-golden.ppm",
+          "original_sha256": "b12cb92c93cc8cc89b6e510e4a156c69e9aa9d5cd50c2f024f79d45959c55744",
+          "rgb_sha256": "d852f4152edba3975137de792bcfa149346dfdf3af8a38d0fea9c13bf187068a",
+          "png_sha256": "b02ab283f6731f4f565cb8fa09be33c4e1062347341d8a3edccb2edcddf2dda1"
+        },
+        {
+          "key": [
+            "commercial-storefront",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "commercial-storefront-golden.ppm",
+            "view": "commercial-storefront",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-44",
+            "eye_y": "1.55",
+            "eye_z": "-11.4",
+            "yaw": "0",
+            "pitch": "0.13",
+            "submitted": "5449",
+            "visible": "2060",
+            "culled": "3389",
+            "shadow_items": "3697",
+            "triangles": "537484",
+            "lod0": "137",
+            "lod1": "663",
+            "lod2": "1961"
+          },
+          "image": "images/corrected-before-profiling/commercial-storefront-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\commercial-storefront-golden.ppm",
+          "original_sha256": "9a89357a03a4d3a9ffba65be07f17264d0576e0d04de7f027b893973813bcab0",
+          "rgb_sha256": "38edb475e51a1d5a9dffb1822489e56a5bf00b4668147c8dc1508a8146abbe87",
+          "png_sha256": "62364c0cc77a4cbe3352d5f9f44903f19fc9880e4b387d14273e50a5531d51f8"
+        },
+        {
+          "key": [
+            "riverbank-vegetation",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "riverbank-vegetation-golden.ppm",
+            "view": "riverbank-vegetation",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-12",
+            "eye_y": "1.55",
+            "eye_z": "9",
+            "yaw": "-0.5",
+            "pitch": "-0.03",
+            "submitted": "5584",
+            "visible": "1642",
+            "culled": "3942",
+            "shadow_items": "3834",
+            "triangles": "445192",
+            "lod0": "218",
+            "lod1": "706",
+            "lod2": "1972"
+          },
+          "image": "images/corrected-before-profiling/riverbank-vegetation-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\riverbank-vegetation-golden.ppm",
+          "original_sha256": "dc5f2644c44e1e4de272f676ce0f4441d6e7a55064c624174b0812ab1c87c764",
+          "rgb_sha256": "3c6276b3f8aa4d0db6a3e38c49c98708824d5a543ab537b25cbc4626b679f29a",
+          "png_sha256": "35576ff159eb330cbcfd068bb7abd5dfcf8d6ebe90ab40036a7dd026cf834138"
+        },
+        {
+          "key": [
+            "town-map",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "town-map-golden.ppm",
+            "view": "town-map",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5.2",
+            "eye_y": "1.55",
+            "eye_z": "-12.1",
+            "yaw": "0",
+            "pitch": "0.03",
+            "submitted": "5539",
+            "visible": "2405",
+            "culled": "3134",
+            "shadow_items": "3763",
+            "triangles": "574292",
+            "lod0": "162",
+            "lod1": "711",
+            "lod2": "1978"
+          },
+          "image": "images/corrected-before-profiling/town-map-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\town-map-golden.ppm",
+          "original_sha256": "30838c7c88642d64dd2d1cffc809e13b6f85d7623abbddcf6a9f19b8907fe464",
+          "rgb_sha256": "e279c96e3ced2b1c34ff80716868c13d5f8ab1e9666fd2a76755f2185f72a6ed",
+          "png_sha256": "54565d7de018583ce013ec3d55bc0844ce2f828110da81cc90952b4ae58c25cd"
+        },
+        {
+          "key": [
+            "residential-side-wing",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "residential-side-wing-golden.ppm",
+            "view": "residential-side-wing",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-38",
+            "eye_y": "1.55",
+            "eye_z": "40",
+            "yaw": "-1.968",
+            "pitch": "0.05",
+            "submitted": "5575",
+            "visible": "672",
+            "culled": "4903",
+            "shadow_items": "2975",
+            "triangles": "345306",
+            "lod0": "203",
+            "lod1": "704",
+            "lod2": "1980"
+          },
+          "image": "images/corrected-before-profiling/residential-side-wing-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\residential-side-wing-golden.ppm",
+          "original_sha256": "801a39bbe735a1f90d5399fbcf4eb4c4566df5f7c9e4a70868f26c8a65c81d76",
+          "rgb_sha256": "c92bd4af4a6115d0b9be4a5babaf88b901dc572763df857e341fc38fd7a8d48f",
+          "png_sha256": "b7e33e9453c464b86f9d6dbd3bf86140f9be7660006d0f63f9fea4cef9c106b7"
+        },
+        {
+          "key": [
+            "neighborhood-signage",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "neighborhood-signage-golden.ppm",
+            "view": "neighborhood-signage",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-34",
+            "eye_y": "1.55",
+            "eye_z": "-4",
+            "yaw": "-2.538",
+            "pitch": "0.12",
+            "submitted": "5489",
+            "visible": "905",
+            "culled": "4584",
+            "shadow_items": "1726",
+            "triangles": "341180",
+            "lod0": "148",
+            "lod1": "696",
+            "lod2": "1957"
+          },
+          "image": "images/corrected-before-profiling/neighborhood-signage-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\baseline-captures\\neighborhood-signage-golden.ppm",
+          "original_sha256": "5152300ac3ce73d773a9a5614bfb5e478917f44847e0ec8006253f21ac7367da",
+          "rgb_sha256": "501061d39346656663d22452c30f8f459ab2e7da20058fbc63ab3c1365afc324",
+          "png_sha256": "2b89b36c0d1fdab6638c9f46ae3738d0ff6a970eeb7af7e07268dc518b286a30"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "evidence/corrected-before-profiling/captures.csv",
+          "sha256": "4c0c4d61d12ec4c0567b0172cf8cf28819f951f14268ae2312972aad308f64c7"
+        },
+        {
+          "file": "evidence/corrected-before-profiling/runtime-hardware.log",
+          "sha256": "e7327fc2f5ceba9108eb347e16a5817deea149452b016a144d7e7fae9faede5e"
+        },
+        {
+          "file": "evidence/corrected-before-profiling/capture-session.json",
+          "sha256": "a5d786fd07e63ca91e7803d89e6c6cfd4a3fa4a8b86a57237590f66a9d1a49cf"
+        }
+      ],
+      "session_metadata": {
+        "actual_game_version": "1.02-dev",
+        "engine_version": "1.01",
+        "candidate_label_only": "1.04 profiling and QA; not promoted",
+        "visual_source_parameters_sha256": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+        "verified_frozen_visual_sources": 51,
+        "visual_source_files": {
+          "Engine/Renderer/Shaders/ColoredPixel.hlsl": "8ec368d019b08360ab1ff997db68ac3065f27f37fef90b88a10754caf8b647f5",
+          "Engine/Renderer/Shaders/ColoredVertex.hlsl": "3cf578876a41fd39224c373708302683ac9a37e880b4eca20ad1067d66c9c627",
+          "Engine/Renderer/Shaders/InstancedVertex.hlsl": "58f7e088ab7b85ab80ad2760b4cfccfb31c629082cfd0f6d1ed7485a9d082a70",
+          "Engine/Renderer/Shaders/PostProcessPixel.hlsl": "6ecc4e16c6582363397a0e15986688f766093f24d83cc29100afef36920e9a12",
+          "Engine/Renderer/Shaders/PostProcessVertex.hlsl": "2c037ed690579c5e26c572eab5cf8d87a6ff955ae9dda5aaa919771d6040375b",
+          "Engine/Renderer/Shaders/ShadowInstancedVertex.hlsl": "e5750836b027621df5f5a6ea124e60cdc5aa6a009d409a6194b1b53e1f7d99c9",
+          "Engine/Renderer/Shaders/ShadowPixel.hlsl": "c5ba9f7badac322347f3672faa27bb4abcaedd61054d3fc2cf7faf398cd3c4a1",
+          "Engine/Renderer/Shaders/ShadowVertex.hlsl": "1157c89ac8b6ac2f6bb5111980d841e1e62b40b7d07adfcfd0a7abf6a3168fce",
+          "Engine/Renderer/Shaders/SkyPixel.hlsl": "406c4f73efeafa9dad774ed70aaf1abdad6b95ad3bcf4ea8133f47cfa8db250b",
+          "Game/ArchitectureGeometry.cpp": "9b77939feca279b362471cbccd59dba23326f177f26edebb26901a57fca896f1",
+          "Game/ArchitectureGeometry.h": "2a76735aa7ad300b9ee6f05ff2c346909e7c666e888ad2567473a26ea440a0f1",
+          "Game/AshValleyGame.cpp": "00031bd08dbf8715e05bb585d6008b0a5de83202b5d720a9ee534f547f0f86bb",
+          "Game/AshValleyGame.h": "a69e26647a5a87bf34b6bf0a4e013b609d4041873a709a388df88e29afd31326",
+          "Game/AshValleyVersion.h": "aaff7b719fbd4c441bc95602ba6a9b1501977cc44e1cc2df6726b50490d0c4cd",
+          "Game/AshValleyWorld.cpp": "5a886b06b6388218eaba76d23ad1f6930334ed815634b53e0bc1e23088b216d3",
+          "Game/AshValleyWorld.h": "1e01a50da6d16a4f82363622351864b6bda4b5e960d355990ca8fe8d00bec0e9",
+          "Game/CubeGeometry.h": "168598abed0b39098869c6d221e012cfb62e1a6974c81fe753ca5a2025b16742",
+          "Game/DemoWorld.h": "ce87c346f2ff8ce73d6714b3b693b00c3c68bd45b378a2e2d9e522587770e6fb",
+          "Game/HollowGame.cpp": "4a683a2c641531f970d501ba58d8e7cac6cc0c5a4e3336625fb334b9fa84ce36",
+          "Game/HollowGame.h": "5d15788543f676e850766d2fd448fb22a9624e10e7b3ae59f0a691f596da3b6e",
+          "Game/Main.cpp": "bba552e58e0e9354b5610bda5e25ecbd85e3680320f17005f5eae29f06e85109",
+          "Game/NatureGeometry.cpp": "425b7fb1dd0b05e18e0c95f9ca0fe629bf904ac455dc725f92bf4dfb463f6697",
+          "Game/NatureGeometry.h": "68f82aad909843fad48240c81a5712dc32e4ca312a964ef739d5d4c0c22f9919",
+          "Game/NatureScenery.cpp": "22b6e7853f48ca85bb6e2589fcdada7565b94847a882f0aa57b4bee29fbe87e7",
+          "Game/NeighborhoodGeometry.cpp": "78d15e1f34ce7db07425d6340231ea7fb1ffefc42e565a388fd89d5741b98fd0",
+          "Game/NeighborhoodGeometry.h": "deb89afbafa7c1e56fd7057dbf3c114fe43d6a5c73b097d5501f9f89a6fba71f",
+          "Game/PlayerController.cpp": "25c9709a9b403e8468759ca34a2f587772819bd5b7ab13bc06b695923070fc16",
+          "Game/PlayerController.h": "df48334c73cf2498dc0306cd670180de6db60fa7f5d3d9b8eb9e6ddf98aae645",
+          "Game/RuralGeometry.cpp": "d06eb9b770e77d7ecb01c2cd517111e74064f4c543b7251bdae4a2c0ec9c5870",
+          "Game/RuralGeometry.h": "ab98ecf0b3a0635556ea838e909e202ac94f300468f2bdf55ca4e4c15ac6bc5e",
+          "Game/SceneGeometry.h": "f6fc90e25f67d6b7b104699aeab566980df42bf7e476c0ba4765335a25e6eaec",
+          "Game/StreetDetailGeometry.cpp": "2c93ac3508cfe05858f69d7b254a6ee7da14dcc713be38d7b81d6dbb57ed9e53",
+          "Game/StreetDetailGeometry.h": "3cd9da99555431baafc155daefc5556e7970111cd87ead3fe0216b69dfb52852",
+          "Game/StreetGeometry.cpp": "73d1fa1d33b05c5c006b57df07d295e133ee87b40ddb5c5ec8e4c3253e72ef75",
+          "Game/StreetGeometry.h": "75ca4a676c489f00c693dda2dc9889aca9da36a3a670e800f044ca3c0e3f05a3",
+          "Game/TownArchitectureMapping.h": "704542831fbe0295c08c57e2577397c6490602dca6e0795e4f84c8d8d6542049",
+          "Game/TownDetailPlan.cpp": "df976c7e080c621c1d4752a14f1406908ada6749b98368ee467b052c04024b95",
+          "Game/TownDetailPlan.h": "ec611ed023b87a30c7cf8c1d9fa3664ca5aef1403b9e7ddbdb2930771d4f206a",
+          "Game/TownDetailScenery.cpp": "5d0b026534929fda731bff966fe198e24c50d4aa2c4851de1ba38cdb5c763398",
+          "Game/TownGeometry.cpp": "b327e29d91ec0145b37ebdc1ee09cf69d712576a8894e1223c32ad340644ace6",
+          "Game/TownGeometry.h": "6933a84a16b8dacca420313ed910422c27e6dd33cd35f4ddb6d7421ee6795d35",
+          "Game/TownPlan.cpp": "d14659982509453a6effec252862bb45b3e7117d450bb8cc7e7f5171680891ae",
+          "Game/TownPlan.h": "a1b57859150153cda7ba7120437f6de04da4f52b7f00f52fb03c2f0c66fd8e56",
+          "Game/TownScenery.cpp": "bea5eb4059d3a359600c7a487ac39a6e3295cd22532ef49ce15b451e2e6e8e6b",
+          "Game/ValleyLandscape.cpp": "67fec2c962f45524407caf2e6e3ab15383581da80fcfa83a0f62176a774a7b07",
+          "Game/ValleyLandscape.h": "7bdbc5b8492bd2148258566360e257fb2af9fc434515cddb081963326eade11d",
+          "Game/ValleyScenery.cpp": "484da03be802f45dde65fde5914e0bb36a12ac6393cf938ec7e913e4830087d7",
+          "Game/VegetationPlan.cpp": "d928c63150d0ecd9dae5a5fa568399904afff19e93d2345da02064ef83834434",
+          "Game/VegetationPlan.h": "09b0911f080eafba537b3ed0cc27cd0aa4912e61d050887cffe3f663f083fe8f",
+          "Game/VisualSettings.cpp": "853182911d8261f12c5441e2e1ea9bf01073bec114a1db4ca41a9ddba19cb5aa",
+          "Game/VisualSettings.h": "fbbe4dadfd1807b1362e1c6e3954113b47a6a1552016c2605371d6373d1030bc"
+        },
+        "scene_visual_time_seconds": 5,
+        "projection_fov_radians": 1.0471975511965976,
+        "projection_aspect": 1.7777777777777777,
+        "near_plane": 0.1,
+        "far_plane": 1100,
+        "parameter_provenance": "Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+        "asset_change": "Only zero-area faces removed and missing UV corners completed; valid geometry/normals/materials and original UV values preserved."
+      }
+    },
+    {
+      "name": "final",
+      "label": "Final investigation capture",
+      "source": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures",
+      "captures": [
+        {
+          "key": [
+            "main-street",
+            "Daylight"
+          ],
+          "metadata": {
+            "file": "main-street-daylight.ppm",
+            "view": "main-street",
+            "lighting": "Daylight",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "5411",
+            "visible": "2738",
+            "culled": "2673",
+            "shadow_items": "2728",
+            "triangles": "560870",
+            "lod0": "134",
+            "lod1": "620",
+            "lod2": "1969",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/main-street-daylight.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\main-street-daylight.ppm",
+          "original_sha256": "043952ca906a0da60c8f1d2c9c12f458d8673dfc0625811379307a05084069fa",
+          "rgb_sha256": "5b0c11434b9cc0c1357b48467695c93facbe01727d0ea349140977a54b1d1d27",
+          "png_sha256": "0831bb510a64f4291140732804fccf2b589451971554ccbabf54bdbcc895026a"
+        },
+        {
+          "key": [
+            "main-street",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "main-street-golden.ppm",
+            "view": "main-street",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "5411",
+            "visible": "2738",
+            "culled": "2673",
+            "shadow_items": "3519",
+            "triangles": "560870",
+            "lod0": "134",
+            "lod1": "620",
+            "lod2": "1969",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/main-street-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\main-street-golden.ppm",
+          "original_sha256": "14c6896bddb30077f2e554acd8cdc7cba968904466e48f50319f4d1cc6820e10",
+          "rgb_sha256": "97bf40d0f88c7d075ba4c689c6bdef7e3340b462e8771651bae21a8275ce0e6c",
+          "png_sha256": "9f28a4030e1547d512daa05c56b35348a8568a9818a05042b6382c44ffe931c2"
+        },
+        {
+          "key": [
+            "elevated-survey",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "elevated-survey-golden.ppm",
+            "view": "elevated-survey",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5",
+            "eye_y": "22.65",
+            "eye_z": "-33",
+            "yaw": "0.12",
+            "pitch": "-0.575",
+            "submitted": "5422",
+            "visible": "2302",
+            "culled": "3120",
+            "shadow_items": "3537",
+            "triangles": "369318",
+            "lod0": "41",
+            "lod1": "711",
+            "lod2": "1982",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/elevated-survey-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\elevated-survey-golden.ppm",
+          "original_sha256": "6687cc83f387dae2fde4147fd7704f5c7ebf90d31cab6c919ffd2db5048b0801",
+          "rgb_sha256": "1e58c51699d8cb0e068eed33fbb6bb5e1c0eba714be7c55622645b14c6c30554",
+          "png_sha256": "6eeff0fedcfb8e36e4c65bd22f61d0750408a86caa4d1b416a6baeabdd525d11"
+        },
+        {
+          "key": [
+            "river-road",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "river-road-golden.ppm",
+            "view": "river-road",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "31",
+            "eye_y": "1.55",
+            "eye_z": "16",
+            "yaw": "-1.1",
+            "pitch": "-0.12",
+            "submitted": "5537",
+            "visible": "1799",
+            "culled": "3738",
+            "shadow_items": "3765",
+            "triangles": "481186",
+            "lod0": "185",
+            "lod1": "640",
+            "lod2": "2024",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/river-road-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\river-road-golden.ppm",
+          "original_sha256": "665e5f319d911971dd96ff485b6a7330ebcf6b5c80f560feceed73d5179ce82a",
+          "rgb_sha256": "e176b14294e609a6432ca3d4c65bdc471de070ea774376e12689b73de86a3d51",
+          "png_sha256": "5d095e838c8fd6a89c26581b990ed1b3feb3350097cc71c6096bdeb004186642"
+        },
+        {
+          "key": [
+            "valley-panorama",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "valley-panorama-golden.ppm",
+            "view": "valley-panorama",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-57",
+            "eye_y": "28",
+            "eye_z": "-34",
+            "yaw": "0.25",
+            "pitch": "-0.25",
+            "submitted": "5358",
+            "visible": "2675",
+            "culled": "2683",
+            "shadow_items": "3579",
+            "triangles": "590674",
+            "lod0": "59",
+            "lod1": "620",
+            "lod2": "1991",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/valley-panorama-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\valley-panorama-golden.ppm",
+          "original_sha256": "b4218842349c3959167b1ecd03f343746c61be28cd69b96b740f9004cc27c98c",
+          "rgb_sha256": "c1d3415ecd5ddac28790ad1997790325c1e574b46f3c18f2993fe7592fd912ce",
+          "png_sha256": "32353c201ef644d2f9f737d15ac5d6c4fb86a5dfa30f8cd07e13d015e3204df0"
+        },
+        {
+          "key": [
+            "old-covered-bridge",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "old-covered-bridge-golden.ppm",
+            "view": "old-covered-bridge",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "9.5",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "5611",
+            "visible": "1948",
+            "culled": "3663",
+            "shadow_items": "3152",
+            "triangles": "493228",
+            "lod0": "185",
+            "lod1": "740",
+            "lod2": "1998",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/old-covered-bridge-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\old-covered-bridge-golden.ppm",
+          "original_sha256": "57714d330dd9128fafc508f4fbc289c36e03c1e30ead1d0e288db9da3eafd456",
+          "rgb_sha256": "94a38f8ce4d67f81df5c6b213013ca06971ff14536ad2e8ee4f1f1494d357392",
+          "png_sha256": "79c39ec8b1b2ea272da7b9789cc0f26dc00a61d989ce89c223e6ab7c4b84a8a6"
+        },
+        {
+          "key": [
+            "community-hall",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "community-hall-golden.ppm",
+            "view": "community-hall",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "91.8",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "5591",
+            "visible": "819",
+            "culled": "4772",
+            "shadow_items": "1703",
+            "triangles": "313120",
+            "lod0": "189",
+            "lod1": "711",
+            "lod2": "2003",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/community-hall-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\community-hall-golden.ppm",
+          "original_sha256": "ac0320a7dcbd9f701626d254c6d8fe2cd734ae9f4435002cdb19f073f998d42b",
+          "rgb_sha256": "c877d84cb4c83f58300c219b8121e7e2473807320e7e57d9215b8da3d12bc5c1",
+          "png_sha256": "082ead9d66f09947453891ad7eaf141e3cc97f42a834b685d1d6438666525676"
+        },
+        {
+          "key": [
+            "residential-riverbend",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "residential-riverbend-golden.ppm",
+            "view": "residential-riverbend",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-36",
+            "eye_y": "1.55",
+            "eye_z": "35",
+            "yaw": "-1.5708",
+            "pitch": "0.1",
+            "submitted": "5592",
+            "visible": "631",
+            "culled": "4961",
+            "shadow_items": "3388",
+            "triangles": "330974",
+            "lod0": "204",
+            "lod1": "702",
+            "lod2": "1998",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/residential-riverbend-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\residential-riverbend-golden.ppm",
+          "original_sha256": "867fdabbebe111ec6316b1506442df7c3cae9e8c07bce5269bd7517eed4641c1",
+          "rgb_sha256": "f81a5dfa32a0bbf664bcd7c349a302747ee1feb7c81c37dd533383917a12b9a6",
+          "png_sha256": "58846c91ded7f24413e8c775070cc7af3e2ccd319a84d6758ffbb431641b4b33"
+        },
+        {
+          "key": [
+            "commercial-storefront",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "commercial-storefront-golden.ppm",
+            "view": "commercial-storefront",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-44",
+            "eye_y": "1.55",
+            "eye_z": "-11.4",
+            "yaw": "0",
+            "pitch": "0.13",
+            "submitted": "5449",
+            "visible": "2060",
+            "culled": "3389",
+            "shadow_items": "3697",
+            "triangles": "537484",
+            "lod0": "137",
+            "lod1": "663",
+            "lod2": "1961",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/commercial-storefront-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\commercial-storefront-golden.ppm",
+          "original_sha256": "879ed5d8008f6c63fcc1b44727bdd5ae13c03ec0a01c403bc9ab4268a3a1fa52",
+          "rgb_sha256": "7daf9876b4b7888c2b78764c156c5235dac8db9a0575623170532ac41703fc4e",
+          "png_sha256": "ae1fc7d133f5d6f9215aa7103a36e744ed5a357c4f9030eb21238c257dd00401"
+        },
+        {
+          "key": [
+            "riverbank-vegetation",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "riverbank-vegetation-golden.ppm",
+            "view": "riverbank-vegetation",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-12",
+            "eye_y": "1.55",
+            "eye_z": "9",
+            "yaw": "-0.5",
+            "pitch": "-0.03",
+            "submitted": "5584",
+            "visible": "1642",
+            "culled": "3942",
+            "shadow_items": "3834",
+            "triangles": "445192",
+            "lod0": "218",
+            "lod1": "706",
+            "lod2": "1972",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/riverbank-vegetation-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\riverbank-vegetation-golden.ppm",
+          "original_sha256": "f609f5c8262e28442e0a2d47b638245be2bfe16e78a272863403186514b51682",
+          "rgb_sha256": "4760f523086fae7c1bc505906e9481c662302aafa339019c1f984c6f3f10accd",
+          "png_sha256": "3a9208dc01093eaea6c24bfe157b1b41b985b861ddad345d7c6c5f9c38843444"
+        },
+        {
+          "key": [
+            "town-map",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "town-map-golden.ppm",
+            "view": "town-map",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5.2",
+            "eye_y": "1.55",
+            "eye_z": "-12.1",
+            "yaw": "0",
+            "pitch": "0.03",
+            "submitted": "5539",
+            "visible": "2405",
+            "culled": "3134",
+            "shadow_items": "3763",
+            "triangles": "574292",
+            "lod0": "162",
+            "lod1": "711",
+            "lod2": "1978",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/town-map-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\town-map-golden.ppm",
+          "original_sha256": "99ef93f145619fd279805536044245e2b3e683cf03f1708a1116efcbbfa68ea4",
+          "rgb_sha256": "a30bbb33291b7ac579d85c339f6b48c0a7640ee2b88b8fec7ec10813a058c065",
+          "png_sha256": "221a2425b5c8e800c93be36a375444cb0b4fa5993d31fc53786e77a154f66252"
+        },
+        {
+          "key": [
+            "residential-side-wing",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "residential-side-wing-golden.ppm",
+            "view": "residential-side-wing",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-38",
+            "eye_y": "1.55",
+            "eye_z": "40",
+            "yaw": "-1.968",
+            "pitch": "0.05",
+            "submitted": "5575",
+            "visible": "672",
+            "culled": "4903",
+            "shadow_items": "2975",
+            "triangles": "345306",
+            "lod0": "203",
+            "lod1": "704",
+            "lod2": "1980",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/residential-side-wing-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\residential-side-wing-golden.ppm",
+          "original_sha256": "c36b5d7a4ba40921c78b312489b5c69371117e67d84283aee4d3734ebf6fe664",
+          "rgb_sha256": "38e86e0a5d2556ef150c26a04d7013c432a4fd53e40f200aebd05de2d59ca6e6",
+          "png_sha256": "ce36e1bb1e788e63c364072ca19d499b35abe2ea519c35eff71f61863b730a30"
+        },
+        {
+          "key": [
+            "neighborhood-signage",
+            "Golden hour"
+          ],
+          "metadata": {
+            "file": "neighborhood-signage-golden.ppm",
+            "view": "neighborhood-signage",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-34",
+            "eye_y": "1.55",
+            "eye_z": "-4",
+            "yaw": "-2.538",
+            "pitch": "0.12",
+            "submitted": "5489",
+            "visible": "905",
+            "culled": "4584",
+            "shadow_items": "1726",
+            "triangles": "341180",
+            "lod0": "148",
+            "lod1": "696",
+            "lod2": "1957",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "image": "images/final/neighborhood-signage-golden.png",
+          "original_path": "D:\\Andrea\\Lavoro\\Ash Valley\\HollowEngine\\build\\gpu-qa-investigation\\final-captures\\neighborhood-signage-golden.ppm",
+          "original_sha256": "ab7cbb07922efe3a51e275c3036807ee5389d5483a9aa5a8d53475bef16763ee",
+          "rgb_sha256": "15655c8eb40312322cc88eea93321a25d9d883b650c37fd2f4bffa5f337e33d9",
+          "png_sha256": "774ff2d6805d907ba0a2a3334e4ec229bdf1c3e169e742b9db68a27ac06d0821"
+        }
+      ],
+      "evidence": [
+        {
+          "file": "evidence/final/captures.csv",
+          "sha256": "d6eeb736d161e0c7ab91464e6379958fc4686256f206188fdae48d8fbd295e9a"
+        },
+        {
+          "file": "evidence/final/runtime-hardware.log",
+          "sha256": "3b7275661cab4e4c38f8c5e72323111e7bd933388401b459ce77e450d0bb0ec0"
+        },
+        {
+          "file": "evidence/final/capture-session.json",
+          "sha256": "a5d786fd07e63ca91e7803d89e6c6cfd4a3fa4a8b86a57237590f66a9d1a49cf"
+        }
+      ],
+      "session_metadata": {
+        "actual_game_version": "1.02-dev",
+        "engine_version": "1.01",
+        "candidate_label_only": "1.04 profiling and QA; not promoted",
+        "visual_source_parameters_sha256": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+        "verified_frozen_visual_sources": 51,
+        "visual_source_files": {
+          "Engine/Renderer/Shaders/ColoredPixel.hlsl": "8ec368d019b08360ab1ff997db68ac3065f27f37fef90b88a10754caf8b647f5",
+          "Engine/Renderer/Shaders/ColoredVertex.hlsl": "3cf578876a41fd39224c373708302683ac9a37e880b4eca20ad1067d66c9c627",
+          "Engine/Renderer/Shaders/InstancedVertex.hlsl": "58f7e088ab7b85ab80ad2760b4cfccfb31c629082cfd0f6d1ed7485a9d082a70",
+          "Engine/Renderer/Shaders/PostProcessPixel.hlsl": "6ecc4e16c6582363397a0e15986688f766093f24d83cc29100afef36920e9a12",
+          "Engine/Renderer/Shaders/PostProcessVertex.hlsl": "2c037ed690579c5e26c572eab5cf8d87a6ff955ae9dda5aaa919771d6040375b",
+          "Engine/Renderer/Shaders/ShadowInstancedVertex.hlsl": "e5750836b027621df5f5a6ea124e60cdc5aa6a009d409a6194b1b53e1f7d99c9",
+          "Engine/Renderer/Shaders/ShadowPixel.hlsl": "c5ba9f7badac322347f3672faa27bb4abcaedd61054d3fc2cf7faf398cd3c4a1",
+          "Engine/Renderer/Shaders/ShadowVertex.hlsl": "1157c89ac8b6ac2f6bb5111980d841e1e62b40b7d07adfcfd0a7abf6a3168fce",
+          "Engine/Renderer/Shaders/SkyPixel.hlsl": "406c4f73efeafa9dad774ed70aaf1abdad6b95ad3bcf4ea8133f47cfa8db250b",
+          "Game/ArchitectureGeometry.cpp": "9b77939feca279b362471cbccd59dba23326f177f26edebb26901a57fca896f1",
+          "Game/ArchitectureGeometry.h": "2a76735aa7ad300b9ee6f05ff2c346909e7c666e888ad2567473a26ea440a0f1",
+          "Game/AshValleyGame.cpp": "00031bd08dbf8715e05bb585d6008b0a5de83202b5d720a9ee534f547f0f86bb",
+          "Game/AshValleyGame.h": "a69e26647a5a87bf34b6bf0a4e013b609d4041873a709a388df88e29afd31326",
+          "Game/AshValleyVersion.h": "aaff7b719fbd4c441bc95602ba6a9b1501977cc44e1cc2df6726b50490d0c4cd",
+          "Game/AshValleyWorld.cpp": "5a886b06b6388218eaba76d23ad1f6930334ed815634b53e0bc1e23088b216d3",
+          "Game/AshValleyWorld.h": "1e01a50da6d16a4f82363622351864b6bda4b5e960d355990ca8fe8d00bec0e9",
+          "Game/CubeGeometry.h": "168598abed0b39098869c6d221e012cfb62e1a6974c81fe753ca5a2025b16742",
+          "Game/DemoWorld.h": "ce87c346f2ff8ce73d6714b3b693b00c3c68bd45b378a2e2d9e522587770e6fb",
+          "Game/HollowGame.cpp": "4a683a2c641531f970d501ba58d8e7cac6cc0c5a4e3336625fb334b9fa84ce36",
+          "Game/HollowGame.h": "5d15788543f676e850766d2fd448fb22a9624e10e7b3ae59f0a691f596da3b6e",
+          "Game/Main.cpp": "bba552e58e0e9354b5610bda5e25ecbd85e3680320f17005f5eae29f06e85109",
+          "Game/NatureGeometry.cpp": "425b7fb1dd0b05e18e0c95f9ca0fe629bf904ac455dc725f92bf4dfb463f6697",
+          "Game/NatureGeometry.h": "68f82aad909843fad48240c81a5712dc32e4ca312a964ef739d5d4c0c22f9919",
+          "Game/NatureScenery.cpp": "22b6e7853f48ca85bb6e2589fcdada7565b94847a882f0aa57b4bee29fbe87e7",
+          "Game/NeighborhoodGeometry.cpp": "78d15e1f34ce7db07425d6340231ea7fb1ffefc42e565a388fd89d5741b98fd0",
+          "Game/NeighborhoodGeometry.h": "deb89afbafa7c1e56fd7057dbf3c114fe43d6a5c73b097d5501f9f89a6fba71f",
+          "Game/PlayerController.cpp": "25c9709a9b403e8468759ca34a2f587772819bd5b7ab13bc06b695923070fc16",
+          "Game/PlayerController.h": "df48334c73cf2498dc0306cd670180de6db60fa7f5d3d9b8eb9e6ddf98aae645",
+          "Game/RuralGeometry.cpp": "d06eb9b770e77d7ecb01c2cd517111e74064f4c543b7251bdae4a2c0ec9c5870",
+          "Game/RuralGeometry.h": "ab98ecf0b3a0635556ea838e909e202ac94f300468f2bdf55ca4e4c15ac6bc5e",
+          "Game/SceneGeometry.h": "f6fc90e25f67d6b7b104699aeab566980df42bf7e476c0ba4765335a25e6eaec",
+          "Game/StreetDetailGeometry.cpp": "2c93ac3508cfe05858f69d7b254a6ee7da14dcc713be38d7b81d6dbb57ed9e53",
+          "Game/StreetDetailGeometry.h": "3cd9da99555431baafc155daefc5556e7970111cd87ead3fe0216b69dfb52852",
+          "Game/StreetGeometry.cpp": "73d1fa1d33b05c5c006b57df07d295e133ee87b40ddb5c5ec8e4c3253e72ef75",
+          "Game/StreetGeometry.h": "75ca4a676c489f00c693dda2dc9889aca9da36a3a670e800f044ca3c0e3f05a3",
+          "Game/TownArchitectureMapping.h": "704542831fbe0295c08c57e2577397c6490602dca6e0795e4f84c8d8d6542049",
+          "Game/TownDetailPlan.cpp": "df976c7e080c621c1d4752a14f1406908ada6749b98368ee467b052c04024b95",
+          "Game/TownDetailPlan.h": "ec611ed023b87a30c7cf8c1d9fa3664ca5aef1403b9e7ddbdb2930771d4f206a",
+          "Game/TownDetailScenery.cpp": "5d0b026534929fda731bff966fe198e24c50d4aa2c4851de1ba38cdb5c763398",
+          "Game/TownGeometry.cpp": "b327e29d91ec0145b37ebdc1ee09cf69d712576a8894e1223c32ad340644ace6",
+          "Game/TownGeometry.h": "6933a84a16b8dacca420313ed910422c27e6dd33cd35f4ddb6d7421ee6795d35",
+          "Game/TownPlan.cpp": "d14659982509453a6effec252862bb45b3e7117d450bb8cc7e7f5171680891ae",
+          "Game/TownPlan.h": "a1b57859150153cda7ba7120437f6de04da4f52b7f00f52fb03c2f0c66fd8e56",
+          "Game/TownScenery.cpp": "bea5eb4059d3a359600c7a487ac39a6e3295cd22532ef49ce15b451e2e6e8e6b",
+          "Game/ValleyLandscape.cpp": "67fec2c962f45524407caf2e6e3ab15383581da80fcfa83a0f62176a774a7b07",
+          "Game/ValleyLandscape.h": "7bdbc5b8492bd2148258566360e257fb2af9fc434515cddb081963326eade11d",
+          "Game/ValleyScenery.cpp": "484da03be802f45dde65fde5914e0bb36a12ac6393cf938ec7e913e4830087d7",
+          "Game/VegetationPlan.cpp": "d928c63150d0ecd9dae5a5fa568399904afff19e93d2345da02064ef83834434",
+          "Game/VegetationPlan.h": "09b0911f080eafba537b3ed0cc27cd0aa4912e61d050887cffe3f663f083fe8f",
+          "Game/VisualSettings.cpp": "853182911d8261f12c5441e2e1ea9bf01073bec114a1db4ca41a9ddba19cb5aa",
+          "Game/VisualSettings.h": "fbbe4dadfd1807b1362e1c6e3954113b47a6a1552016c2605371d6373d1030bc"
+        },
+        "scene_visual_time_seconds": 5,
+        "projection_fov_radians": 1.0471975511965976,
+        "projection_aspect": 1.7777777777777777,
+        "near_plane": 0.1,
+        "far_plane": 1100,
+        "parameter_provenance": "Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+        "asset_change": "Only zero-area faces removed and missing UV corners completed; valid geometry/normals/materials and original UV values preserved."
+      }
+    }
+  ],
+  "comparisons": [
+    {
+      "name": "historical-correction",
+      "purpose": "Historical archive \u2192 completed visual correction",
+      "before_label": "Historical pre-correction archive",
+      "after_label": "Corrected scene before investigation",
+      "pairs": [
+        {
+          "view": "commercial-storefront",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/commercial-storefront-golden.png",
+          "after": "images/corrected-before-profiling/commercial-storefront-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "commercial-storefront-golden.ppm",
+            "view": "commercial-storefront",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-44",
+            "eye_y": "1.55",
+            "eye_z": "-11.4",
+            "yaw": "0",
+            "pitch": "0.13",
+            "submitted": "6172",
+            "visible": "2311",
+            "culled": "3861",
+            "shadow_items": "3983",
+            "triangles": "589522",
+            "lod0": "207",
+            "lod1": "818",
+            "lod2": "2461"
+          },
+          "after_metadata": {
+            "file": "commercial-storefront-golden.ppm",
+            "view": "commercial-storefront",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-44",
+            "eye_y": "1.55",
+            "eye_z": "-11.4",
+            "yaw": "0",
+            "pitch": "0.13",
+            "submitted": "5449",
+            "visible": "2060",
+            "culled": "3389",
+            "shadow_items": "3697",
+            "triangles": "537484",
+            "lod0": "137",
+            "lod1": "663",
+            "lod2": "1961"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 1095064,
+            "changed_percent": 52.80979938271605,
+            "mean_absolute_rgb_difference": 20.963942740483542,
+            "max_channel_difference": 217
+          }
+        },
+        {
+          "view": "community-hall",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/community-hall-golden.png",
+          "after": "images/corrected-before-profiling/community-hall-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "community-hall-golden.ppm",
+            "view": "community-hall",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "91.8",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "6331",
+            "visible": "945",
+            "culled": "5386",
+            "shadow_items": "2012",
+            "triangles": "351240",
+            "lod0": "262",
+            "lod1": "935",
+            "lod2": "2448"
+          },
+          "after_metadata": {
+            "file": "community-hall-golden.ppm",
+            "view": "community-hall",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "91.8",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "5591",
+            "visible": "819",
+            "culled": "4772",
+            "shadow_items": "1703",
+            "triangles": "313120",
+            "lod0": "189",
+            "lod1": "711",
+            "lod2": "2003"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 782481,
+            "changed_percent": 37.73538773148148,
+            "mean_absolute_rgb_difference": 9.738672035751028,
+            "max_channel_difference": 158
+          }
+        },
+        {
+          "view": "elevated-survey",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/elevated-survey-golden.png",
+          "after": "images/corrected-before-profiling/elevated-survey-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "elevated-survey-golden.ppm",
+            "view": "elevated-survey",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5",
+            "eye_y": "22.65",
+            "eye_z": "-33",
+            "yaw": "0.12",
+            "pitch": "-0.575",
+            "submitted": "6123",
+            "visible": "2401",
+            "culled": "3722",
+            "shadow_items": "3793",
+            "triangles": "379254",
+            "lod0": "66",
+            "lod1": "895",
+            "lod2": "2476"
+          },
+          "after_metadata": {
+            "file": "elevated-survey-golden.ppm",
+            "view": "elevated-survey",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5",
+            "eye_y": "22.65",
+            "eye_z": "-33",
+            "yaw": "0.12",
+            "pitch": "-0.575",
+            "submitted": "5422",
+            "visible": "2302",
+            "culled": "3120",
+            "shadow_items": "3537",
+            "triangles": "369318",
+            "lod0": "41",
+            "lod1": "711",
+            "lod2": "1982"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 538056,
+            "changed_percent": 25.947916666666668,
+            "mean_absolute_rgb_difference": 5.652044913837449,
+            "max_channel_difference": 171
+          }
+        },
+        {
+          "view": "main-street",
+          "lighting": "Daylight",
+          "before": "images/historical-before/main-street-daylight.png",
+          "after": "images/corrected-before-profiling/main-street-daylight.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "main-street-daylight.ppm",
+            "view": "main-street",
+            "lighting": "Daylight",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "6127",
+            "visible": "3047",
+            "culled": "3080",
+            "shadow_items": "2914",
+            "triangles": "625352",
+            "lod0": "174",
+            "lod1": "806",
+            "lod2": "2461"
+          },
+          "after_metadata": {
+            "file": "main-street-daylight.ppm",
+            "view": "main-street",
+            "lighting": "Daylight",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "5411",
+            "visible": "2738",
+            "culled": "2673",
+            "shadow_items": "2728",
+            "triangles": "560870",
+            "lod0": "134",
+            "lod1": "620",
+            "lod2": "1969"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 207552,
+            "changed_percent": 10.00925925925926,
+            "mean_absolute_rgb_difference": 2.7359786522633747,
+            "max_channel_difference": 174
+          }
+        },
+        {
+          "view": "main-street",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/main-street-golden.png",
+          "after": "images/corrected-before-profiling/main-street-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "main-street-golden.ppm",
+            "view": "main-street",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "6127",
+            "visible": "3047",
+            "culled": "3080",
+            "shadow_items": "3793",
+            "triangles": "625352",
+            "lod0": "174",
+            "lod1": "806",
+            "lod2": "2461"
+          },
+          "after_metadata": {
+            "file": "main-street-golden.ppm",
+            "view": "main-street",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "5411",
+            "visible": "2738",
+            "culled": "2673",
+            "shadow_items": "3519",
+            "triangles": "560870",
+            "lod0": "134",
+            "lod1": "620",
+            "lod2": "1969"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 193523,
+            "changed_percent": 9.332706404320987,
+            "mean_absolute_rgb_difference": 2.87813978909465,
+            "max_channel_difference": 228
+          }
+        },
+        {
+          "view": "neighborhood-signage",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/neighborhood-signage-golden.png",
+          "after": "images/corrected-before-profiling/neighborhood-signage-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "neighborhood-signage-golden.ppm",
+            "view": "neighborhood-signage",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-34",
+            "eye_y": "1.55",
+            "eye_z": "-4",
+            "yaw": "-2.538",
+            "pitch": "0.12",
+            "submitted": "6245",
+            "visible": "1034",
+            "culled": "5211",
+            "shadow_items": "1953",
+            "triangles": "386580",
+            "lod0": "228",
+            "lod1": "880",
+            "lod2": "2451"
+          },
+          "after_metadata": {
+            "file": "neighborhood-signage-golden.ppm",
+            "view": "neighborhood-signage",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-34",
+            "eye_y": "1.55",
+            "eye_z": "-4",
+            "yaw": "-2.538",
+            "pitch": "0.12",
+            "submitted": "5489",
+            "visible": "905",
+            "culled": "4584",
+            "shadow_items": "1726",
+            "triangles": "341180",
+            "lod0": "148",
+            "lod1": "696",
+            "lod2": "1957"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 203807,
+            "changed_percent": 9.828655478395062,
+            "mean_absolute_rgb_difference": 2.8441174768518516,
+            "max_channel_difference": 174
+          }
+        },
+        {
+          "view": "old-covered-bridge",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/old-covered-bridge-golden.png",
+          "after": "images/corrected-before-profiling/old-covered-bridge-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "old-covered-bridge-golden.ppm",
+            "view": "old-covered-bridge",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "9.5",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "6392",
+            "visible": "2198",
+            "culled": "4194",
+            "shadow_items": "3479",
+            "triangles": "537534",
+            "lod0": "273",
+            "lod1": "954",
+            "lod2": "2479"
+          },
+          "after_metadata": {
+            "file": "old-covered-bridge-golden.ppm",
+            "view": "old-covered-bridge",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "9.5",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "5611",
+            "visible": "1948",
+            "culled": "3663",
+            "shadow_items": "3152",
+            "triangles": "493228",
+            "lod0": "185",
+            "lod1": "740",
+            "lod2": "1998"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 1019541,
+            "changed_percent": 49.167679398148145,
+            "mean_absolute_rgb_difference": 11.357042341820987,
+            "max_channel_difference": 174
+          }
+        },
+        {
+          "view": "residential-riverbend",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/residential-riverbend-golden.png",
+          "after": "images/corrected-before-profiling/residential-riverbend-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "residential-riverbend-golden.ppm",
+            "view": "residential-riverbend",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-36",
+            "eye_y": "1.55",
+            "eye_z": "35",
+            "yaw": "-1.5708",
+            "pitch": "0.1",
+            "submitted": "6361",
+            "visible": "741",
+            "culled": "5620",
+            "shadow_items": "3685",
+            "triangles": "371222",
+            "lod0": "271",
+            "lod1": "952",
+            "lod2": "2452"
+          },
+          "after_metadata": {
+            "file": "residential-riverbend-golden.ppm",
+            "view": "residential-riverbend",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-36",
+            "eye_y": "1.55",
+            "eye_z": "35",
+            "yaw": "-1.5708",
+            "pitch": "0.1",
+            "submitted": "5592",
+            "visible": "631",
+            "culled": "4961",
+            "shadow_items": "3388",
+            "triangles": "330974",
+            "lod0": "204",
+            "lod1": "702",
+            "lod2": "1998"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 409324,
+            "changed_percent": 19.739776234567902,
+            "mean_absolute_rgb_difference": 7.001001961162552,
+            "max_channel_difference": 218
+          }
+        },
+        {
+          "view": "residential-side-wing",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/residential-side-wing-golden.png",
+          "after": "images/corrected-before-profiling/residential-side-wing-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "residential-side-wing-golden.ppm",
+            "view": "residential-side-wing",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-38",
+            "eye_y": "1.55",
+            "eye_z": "40",
+            "yaw": "-1.968",
+            "pitch": "0.05",
+            "submitted": "6336",
+            "visible": "804",
+            "culled": "5532",
+            "shadow_items": "3247",
+            "triangles": "390164",
+            "lod0": "260",
+            "lod1": "939",
+            "lod2": "2451"
+          },
+          "after_metadata": {
+            "file": "residential-side-wing-golden.ppm",
+            "view": "residential-side-wing",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-38",
+            "eye_y": "1.55",
+            "eye_z": "40",
+            "yaw": "-1.968",
+            "pitch": "0.05",
+            "submitted": "5575",
+            "visible": "672",
+            "culled": "4903",
+            "shadow_items": "2975",
+            "triangles": "345306",
+            "lod0": "203",
+            "lod1": "704",
+            "lod2": "1980"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 342000,
+            "changed_percent": 16.493055555555557,
+            "mean_absolute_rgb_difference": 7.084249453446502,
+            "max_channel_difference": 209
+          }
+        },
+        {
+          "view": "river-road",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/river-road-golden.png",
+          "after": "images/corrected-before-profiling/river-road-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "river-road-golden.ppm",
+            "view": "river-road",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "31",
+            "eye_y": "1.55",
+            "eye_z": "16",
+            "yaw": "-1.1",
+            "pitch": "-0.12",
+            "submitted": "6299",
+            "visible": "1989",
+            "culled": "4310",
+            "shadow_items": "4099",
+            "triangles": "526324",
+            "lod0": "262",
+            "lod1": "816",
+            "lod2": "2535"
+          },
+          "after_metadata": {
+            "file": "river-road-golden.ppm",
+            "view": "river-road",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "31",
+            "eye_y": "1.55",
+            "eye_z": "16",
+            "yaw": "-1.1",
+            "pitch": "-0.12",
+            "submitted": "5537",
+            "visible": "1799",
+            "culled": "3738",
+            "shadow_items": "3765",
+            "triangles": "481186",
+            "lod0": "185",
+            "lod1": "640",
+            "lod2": "2024"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 1161947,
+            "changed_percent": 56.035252700617285,
+            "mean_absolute_rgb_difference": 10.983214216820988,
+            "max_channel_difference": 193
+          }
+        },
+        {
+          "view": "riverbank-vegetation",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/riverbank-vegetation-golden.png",
+          "after": "images/corrected-before-profiling/riverbank-vegetation-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "riverbank-vegetation-golden.ppm",
+            "view": "riverbank-vegetation",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-12",
+            "eye_y": "1.55",
+            "eye_z": "9",
+            "yaw": "-0.5",
+            "pitch": "-0.03",
+            "submitted": "6361",
+            "visible": "1798",
+            "culled": "4563",
+            "shadow_items": "4158",
+            "triangles": "486020",
+            "lod0": "314",
+            "lod1": "910",
+            "lod2": "2451"
+          },
+          "after_metadata": {
+            "file": "riverbank-vegetation-golden.ppm",
+            "view": "riverbank-vegetation",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-12",
+            "eye_y": "1.55",
+            "eye_z": "9",
+            "yaw": "-0.5",
+            "pitch": "-0.03",
+            "submitted": "5584",
+            "visible": "1642",
+            "culled": "3942",
+            "shadow_items": "3834",
+            "triangles": "445192",
+            "lod0": "218",
+            "lod1": "706",
+            "lod2": "1972"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 1302345,
+            "changed_percent": 62.805989583333336,
+            "mean_absolute_rgb_difference": 18.027323334619343,
+            "max_channel_difference": 166
+          }
+        },
+        {
+          "view": "town-map",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/town-map-golden.png",
+          "after": "images/corrected-before-profiling/town-map-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "town-map-golden.ppm",
+            "view": "town-map",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5.2",
+            "eye_y": "1.55",
+            "eye_z": "-12.1",
+            "yaw": "0",
+            "pitch": "0.03",
+            "submitted": "6307",
+            "visible": "2698",
+            "culled": "3609",
+            "shadow_items": "4065",
+            "triangles": "618096",
+            "lod0": "225",
+            "lod1": "934",
+            "lod2": "2462"
+          },
+          "after_metadata": {
+            "file": "town-map-golden.ppm",
+            "view": "town-map",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5.2",
+            "eye_y": "1.55",
+            "eye_z": "-12.1",
+            "yaw": "0",
+            "pitch": "0.03",
+            "submitted": "5539",
+            "visible": "2405",
+            "culled": "3134",
+            "shadow_items": "3763",
+            "triangles": "574292",
+            "lod0": "162",
+            "lod1": "711",
+            "lod2": "1978"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 89187,
+            "changed_percent": 4.301070601851852,
+            "mean_absolute_rgb_difference": 2.2375048225308642,
+            "max_channel_difference": 179
+          }
+        },
+        {
+          "view": "valley-panorama",
+          "lighting": "Golden hour",
+          "before": "images/historical-before/valley-panorama-golden.png",
+          "after": "images/corrected-before-profiling/valley-panorama-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [
+            "time_seconds",
+            "fov_radians",
+            "aspect_ratio",
+            "near_plane",
+            "far_plane",
+            "visual_parameters_sha256"
+          ],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "valley-panorama-golden.ppm",
+            "view": "valley-panorama",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-57",
+            "eye_y": "28",
+            "eye_z": "-34",
+            "yaw": "0.25",
+            "pitch": "-0.25",
+            "submitted": "6032",
+            "visible": "2973",
+            "culled": "3059",
+            "shadow_items": "3810",
+            "triangles": "637836",
+            "lod0": "77",
+            "lod1": "778",
+            "lod2": "2491"
+          },
+          "after_metadata": {
+            "file": "valley-panorama-golden.ppm",
+            "view": "valley-panorama",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-57",
+            "eye_y": "28",
+            "eye_z": "-34",
+            "yaw": "0.25",
+            "pitch": "-0.25",
+            "submitted": "5358",
+            "visible": "2675",
+            "culled": "2683",
+            "shadow_items": "3579",
+            "triangles": "590674",
+            "lod0": "59",
+            "lod1": "620",
+            "lod2": "1991"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 5,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "fov_radians": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.0471975511965976,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "aspect_ratio": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1.7777777777777777,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "near_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 0.1,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "far_plane": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": 1100,
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            },
+            "visual_parameters_sha256": {
+              "before": null,
+              "before_provenance": "unknown; not recorded or corroborated",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 1112150,
+            "changed_percent": 53.63377700617284,
+            "mean_absolute_rgb_difference": 11.444335294495884,
+            "max_channel_difference": 197
+          }
+        }
+      ],
+      "rejected_parameter_mismatches": [],
+      "unmatched": []
+    },
+    {
+      "name": "investigation-preservation",
+      "purpose": "Corrected scene \u2192 final profiler / asset QA",
+      "before_label": "Corrected scene before investigation",
+      "after_label": "Final investigation capture",
+      "pairs": [
+        {
+          "view": "commercial-storefront",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/commercial-storefront-golden.png",
+          "after": "images/final/commercial-storefront-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "commercial-storefront-golden.ppm",
+            "view": "commercial-storefront",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-44",
+            "eye_y": "1.55",
+            "eye_z": "-11.4",
+            "yaw": "0",
+            "pitch": "0.13",
+            "submitted": "5449",
+            "visible": "2060",
+            "culled": "3389",
+            "shadow_items": "3697",
+            "triangles": "537484",
+            "lod0": "137",
+            "lod1": "663",
+            "lod2": "1961"
+          },
+          "after_metadata": {
+            "file": "commercial-storefront-golden.ppm",
+            "view": "commercial-storefront",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-44",
+            "eye_y": "1.55",
+            "eye_z": "-11.4",
+            "yaw": "0",
+            "pitch": "0.13",
+            "submitted": "5449",
+            "visible": "2060",
+            "culled": "3389",
+            "shadow_items": "3697",
+            "triangles": "537484",
+            "lod0": "137",
+            "lod1": "663",
+            "lod2": "1961",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 42,
+            "changed_percent": 0.002025462962962963,
+            "mean_absolute_rgb_difference": 0.00017200360082304526,
+            "max_channel_difference": 66
+          }
+        },
+        {
+          "view": "community-hall",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/community-hall-golden.png",
+          "after": "images/final/community-hall-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": true,
+          "before_metadata": {
+            "file": "community-hall-golden.ppm",
+            "view": "community-hall",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "91.8",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "5591",
+            "visible": "819",
+            "culled": "4772",
+            "shadow_items": "1703",
+            "triangles": "313120",
+            "lod0": "189",
+            "lod1": "711",
+            "lod2": "2003"
+          },
+          "after_metadata": {
+            "file": "community-hall-golden.ppm",
+            "view": "community-hall",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "91.8",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "5591",
+            "visible": "819",
+            "culled": "4772",
+            "shadow_items": "1703",
+            "triangles": "313120",
+            "lod0": "189",
+            "lod1": "711",
+            "lod2": "2003",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 0,
+            "changed_percent": 0.0,
+            "mean_absolute_rgb_difference": 0.0,
+            "max_channel_difference": 0
+          }
+        },
+        {
+          "view": "elevated-survey",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/elevated-survey-golden.png",
+          "after": "images/final/elevated-survey-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "elevated-survey-golden.ppm",
+            "view": "elevated-survey",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5",
+            "eye_y": "22.65",
+            "eye_z": "-33",
+            "yaw": "0.12",
+            "pitch": "-0.575",
+            "submitted": "5422",
+            "visible": "2302",
+            "culled": "3120",
+            "shadow_items": "3537",
+            "triangles": "369318",
+            "lod0": "41",
+            "lod1": "711",
+            "lod2": "1982"
+          },
+          "after_metadata": {
+            "file": "elevated-survey-golden.ppm",
+            "view": "elevated-survey",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5",
+            "eye_y": "22.65",
+            "eye_z": "-33",
+            "yaw": "0.12",
+            "pitch": "-0.575",
+            "submitted": "5422",
+            "visible": "2302",
+            "culled": "3120",
+            "shadow_items": "3537",
+            "triangles": "369318",
+            "lod0": "41",
+            "lod1": "711",
+            "lod2": "1982",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 1841,
+            "changed_percent": 0.08878279320987655,
+            "mean_absolute_rgb_difference": 0.004836033950617284,
+            "max_channel_difference": 67
+          }
+        },
+        {
+          "view": "main-street",
+          "lighting": "Daylight",
+          "before": "images/corrected-before-profiling/main-street-daylight.png",
+          "after": "images/final/main-street-daylight.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "main-street-daylight.ppm",
+            "view": "main-street",
+            "lighting": "Daylight",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "5411",
+            "visible": "2738",
+            "culled": "2673",
+            "shadow_items": "2728",
+            "triangles": "560870",
+            "lod0": "134",
+            "lod1": "620",
+            "lod2": "1969"
+          },
+          "after_metadata": {
+            "file": "main-street-daylight.ppm",
+            "view": "main-street",
+            "lighting": "Daylight",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "5411",
+            "visible": "2738",
+            "culled": "2673",
+            "shadow_items": "2728",
+            "triangles": "560870",
+            "lod0": "134",
+            "lod1": "620",
+            "lod2": "1969",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 610,
+            "changed_percent": 0.029417438271604937,
+            "mean_absolute_rgb_difference": 0.0013967656893004116,
+            "max_channel_difference": 96
+          }
+        },
+        {
+          "view": "main-street",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/main-street-golden.png",
+          "after": "images/final/main-street-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "main-street-golden.ppm",
+            "view": "main-street",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "5411",
+            "visible": "2738",
+            "culled": "2673",
+            "shadow_items": "3519",
+            "triangles": "560870",
+            "lod0": "134",
+            "lod1": "620",
+            "lod2": "1969"
+          },
+          "after_metadata": {
+            "file": "main-street-golden.ppm",
+            "view": "main-street",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-51",
+            "eye_y": "1.55",
+            "eye_z": "-14",
+            "yaw": "1.5708",
+            "pitch": "0",
+            "submitted": "5411",
+            "visible": "2738",
+            "culled": "2673",
+            "shadow_items": "3519",
+            "triangles": "560870",
+            "lod0": "134",
+            "lod1": "620",
+            "lod2": "1969",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 573,
+            "changed_percent": 0.027633101851851853,
+            "mean_absolute_rgb_difference": 0.0013035300925925925,
+            "max_channel_difference": 68
+          }
+        },
+        {
+          "view": "neighborhood-signage",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/neighborhood-signage-golden.png",
+          "after": "images/final/neighborhood-signage-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "neighborhood-signage-golden.ppm",
+            "view": "neighborhood-signage",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-34",
+            "eye_y": "1.55",
+            "eye_z": "-4",
+            "yaw": "-2.538",
+            "pitch": "0.12",
+            "submitted": "5489",
+            "visible": "905",
+            "culled": "4584",
+            "shadow_items": "1726",
+            "triangles": "341180",
+            "lod0": "148",
+            "lod1": "696",
+            "lod2": "1957"
+          },
+          "after_metadata": {
+            "file": "neighborhood-signage-golden.ppm",
+            "view": "neighborhood-signage",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-34",
+            "eye_y": "1.55",
+            "eye_z": "-4",
+            "yaw": "-2.538",
+            "pitch": "0.12",
+            "submitted": "5489",
+            "visible": "905",
+            "culled": "4584",
+            "shadow_items": "1726",
+            "triangles": "341180",
+            "lod0": "148",
+            "lod1": "696",
+            "lod2": "1957",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 241,
+            "changed_percent": 0.011622299382716049,
+            "mean_absolute_rgb_difference": 0.00037615740740740735,
+            "max_channel_difference": 44
+          }
+        },
+        {
+          "view": "old-covered-bridge",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/old-covered-bridge-golden.png",
+          "after": "images/final/old-covered-bridge-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "old-covered-bridge-golden.ppm",
+            "view": "old-covered-bridge",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "9.5",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "5611",
+            "visible": "1948",
+            "culled": "3663",
+            "shadow_items": "3152",
+            "triangles": "493228",
+            "lod0": "185",
+            "lod1": "740",
+            "lod2": "1998"
+          },
+          "after_metadata": {
+            "file": "old-covered-bridge-golden.ppm",
+            "view": "old-covered-bridge",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "0",
+            "eye_y": "1.55",
+            "eye_z": "9.5",
+            "yaw": "0",
+            "pitch": "0",
+            "submitted": "5611",
+            "visible": "1948",
+            "culled": "3663",
+            "shadow_items": "3152",
+            "triangles": "493228",
+            "lod0": "185",
+            "lod1": "740",
+            "lod2": "1998",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 314,
+            "changed_percent": 0.015142746913580247,
+            "mean_absolute_rgb_difference": 0.0018828768004115228,
+            "max_channel_difference": 48
+          }
+        },
+        {
+          "view": "residential-riverbend",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/residential-riverbend-golden.png",
+          "after": "images/final/residential-riverbend-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "residential-riverbend-golden.ppm",
+            "view": "residential-riverbend",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-36",
+            "eye_y": "1.55",
+            "eye_z": "35",
+            "yaw": "-1.5708",
+            "pitch": "0.1",
+            "submitted": "5592",
+            "visible": "631",
+            "culled": "4961",
+            "shadow_items": "3388",
+            "triangles": "330974",
+            "lod0": "204",
+            "lod1": "702",
+            "lod2": "1998"
+          },
+          "after_metadata": {
+            "file": "residential-riverbend-golden.ppm",
+            "view": "residential-riverbend",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-36",
+            "eye_y": "1.55",
+            "eye_z": "35",
+            "yaw": "-1.5708",
+            "pitch": "0.1",
+            "submitted": "5592",
+            "visible": "631",
+            "culled": "4961",
+            "shadow_items": "3388",
+            "triangles": "330974",
+            "lod0": "204",
+            "lod1": "702",
+            "lod2": "1998",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 15,
+            "changed_percent": 0.0007233796296296296,
+            "mean_absolute_rgb_difference": 2.36304012345679e-05,
+            "max_channel_difference": 30
+          }
+        },
+        {
+          "view": "residential-side-wing",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/residential-side-wing-golden.png",
+          "after": "images/final/residential-side-wing-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "residential-side-wing-golden.ppm",
+            "view": "residential-side-wing",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-38",
+            "eye_y": "1.55",
+            "eye_z": "40",
+            "yaw": "-1.968",
+            "pitch": "0.05",
+            "submitted": "5575",
+            "visible": "672",
+            "culled": "4903",
+            "shadow_items": "2975",
+            "triangles": "345306",
+            "lod0": "203",
+            "lod1": "704",
+            "lod2": "1980"
+          },
+          "after_metadata": {
+            "file": "residential-side-wing-golden.ppm",
+            "view": "residential-side-wing",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-38",
+            "eye_y": "1.55",
+            "eye_z": "40",
+            "yaw": "-1.968",
+            "pitch": "0.05",
+            "submitted": "5575",
+            "visible": "672",
+            "culled": "4903",
+            "shadow_items": "2975",
+            "triangles": "345306",
+            "lod0": "203",
+            "lod1": "704",
+            "lod2": "1980",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 13,
+            "changed_percent": 0.000626929012345679,
+            "mean_absolute_rgb_difference": 2.170138888888889e-05,
+            "max_channel_difference": 12
+          }
+        },
+        {
+          "view": "river-road",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/river-road-golden.png",
+          "after": "images/final/river-road-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "river-road-golden.ppm",
+            "view": "river-road",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "31",
+            "eye_y": "1.55",
+            "eye_z": "16",
+            "yaw": "-1.1",
+            "pitch": "-0.12",
+            "submitted": "5537",
+            "visible": "1799",
+            "culled": "3738",
+            "shadow_items": "3765",
+            "triangles": "481186",
+            "lod0": "185",
+            "lod1": "640",
+            "lod2": "2024"
+          },
+          "after_metadata": {
+            "file": "river-road-golden.ppm",
+            "view": "river-road",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "31",
+            "eye_y": "1.55",
+            "eye_z": "16",
+            "yaw": "-1.1",
+            "pitch": "-0.12",
+            "submitted": "5537",
+            "visible": "1799",
+            "culled": "3738",
+            "shadow_items": "3765",
+            "triangles": "481186",
+            "lod0": "185",
+            "lod1": "640",
+            "lod2": "2024",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 216,
+            "changed_percent": 0.010416666666666666,
+            "mean_absolute_rgb_difference": 0.0006516846707818931,
+            "max_channel_difference": 58
+          }
+        },
+        {
+          "view": "riverbank-vegetation",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/riverbank-vegetation-golden.png",
+          "after": "images/final/riverbank-vegetation-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "riverbank-vegetation-golden.ppm",
+            "view": "riverbank-vegetation",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-12",
+            "eye_y": "1.55",
+            "eye_z": "9",
+            "yaw": "-0.5",
+            "pitch": "-0.03",
+            "submitted": "5584",
+            "visible": "1642",
+            "culled": "3942",
+            "shadow_items": "3834",
+            "triangles": "445192",
+            "lod0": "218",
+            "lod1": "706",
+            "lod2": "1972"
+          },
+          "after_metadata": {
+            "file": "riverbank-vegetation-golden.ppm",
+            "view": "riverbank-vegetation",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-12",
+            "eye_y": "1.55",
+            "eye_z": "9",
+            "yaw": "-0.5",
+            "pitch": "-0.03",
+            "submitted": "5584",
+            "visible": "1642",
+            "culled": "3942",
+            "shadow_items": "3834",
+            "triangles": "445192",
+            "lod0": "218",
+            "lod1": "706",
+            "lod2": "1972",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 127,
+            "changed_percent": 0.0061246141975308645,
+            "mean_absolute_rgb_difference": 0.00025575488683127575,
+            "max_channel_difference": 47
+          }
+        },
+        {
+          "view": "town-map",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/town-map-golden.png",
+          "after": "images/final/town-map-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "town-map-golden.ppm",
+            "view": "town-map",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5.2",
+            "eye_y": "1.55",
+            "eye_z": "-12.1",
+            "yaw": "0",
+            "pitch": "0.03",
+            "submitted": "5539",
+            "visible": "2405",
+            "culled": "3134",
+            "shadow_items": "3763",
+            "triangles": "574292",
+            "lod0": "162",
+            "lod1": "711",
+            "lod2": "1978"
+          },
+          "after_metadata": {
+            "file": "town-map-golden.ppm",
+            "view": "town-map",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-5.2",
+            "eye_y": "1.55",
+            "eye_z": "-12.1",
+            "yaw": "0",
+            "pitch": "0.03",
+            "submitted": "5539",
+            "visible": "2405",
+            "culled": "3134",
+            "shadow_items": "3763",
+            "triangles": "574292",
+            "lod0": "162",
+            "lod1": "711",
+            "lod2": "1978",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 12,
+            "changed_percent": 0.0005787037037037037,
+            "mean_absolute_rgb_difference": 4.501028806584362e-05,
+            "max_channel_difference": 26
+          }
+        },
+        {
+          "view": "valley-panorama",
+          "lighting": "Golden hour",
+          "before": "images/corrected-before-profiling/valley-panorama-golden.png",
+          "after": "images/final/valley-panorama-golden.png",
+          "camera_and_named_settings_match": true,
+          "recorded_parameters_match": true,
+          "unrecorded_parameters": [],
+          "mismatches": [],
+          "rgb_identical": false,
+          "before_metadata": {
+            "file": "valley-panorama-golden.ppm",
+            "view": "valley-panorama",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-57",
+            "eye_y": "28",
+            "eye_z": "-34",
+            "yaw": "0.25",
+            "pitch": "-0.25",
+            "submitted": "5358",
+            "visible": "2675",
+            "culled": "2683",
+            "shadow_items": "3579",
+            "triangles": "590674",
+            "lod0": "59",
+            "lod1": "620",
+            "lod2": "1991"
+          },
+          "after_metadata": {
+            "file": "valley-panorama-golden.ppm",
+            "view": "valley-panorama",
+            "lighting": "Golden hour",
+            "quality": "High",
+            "width": "1920",
+            "height": "1080",
+            "eye_x": "-57",
+            "eye_y": "28",
+            "eye_z": "-34",
+            "yaw": "0.25",
+            "pitch": "-0.25",
+            "submitted": "5358",
+            "visible": "2675",
+            "culled": "2683",
+            "shadow_items": "3579",
+            "triangles": "590674",
+            "lod0": "59",
+            "lod1": "620",
+            "lod2": "1991",
+            "time_seconds": "5",
+            "fov_radians": "1.0472",
+            "aspect_ratio": "1.77778",
+            "near_plane": "0.1",
+            "far_plane": "1100"
+          },
+          "extra_parameter_evidence": {
+            "time_seconds": {
+              "before": 5,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "5",
+              "after_provenance": "capture CSV"
+            },
+            "fov_radians": {
+              "before": 1.0471975511965976,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.0472",
+              "after_provenance": "capture CSV"
+            },
+            "aspect_ratio": {
+              "before": 1.7777777777777777,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1.77778",
+              "after_provenance": "capture CSV"
+            },
+            "near_plane": {
+              "before": 0.1,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "0.1",
+              "after_provenance": "capture CSV"
+            },
+            "far_plane": {
+              "before": 1100,
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "1100",
+              "after_provenance": "capture CSV"
+            },
+            "visual_parameters_sha256": {
+              "before": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "before_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata.",
+              "after": "f91a6c27c066ef62c6bf3c6c93c23c101cff617c85a72a15f2f629479bce3267",
+              "after_provenance": "capture-session.json; Runtime CSV records final parameters. Baseline old harness constants corroborated by source snapshot; historical older sets may lack this metadata."
+            }
+          },
+          "pixel_comparison": {
+            "changed_pixels": 1947,
+            "changed_percent": 0.09389467592592593,
+            "mean_absolute_rgb_difference": 0.004632201646090535,
+            "max_channel_difference": 55
+          }
+        }
+      ],
+      "rejected_parameter_mismatches": [],
+      "unmatched": []
+    }
+  ],
+  "packaging_tool": {
+    "file": "evidence/package_visual_qa.py",
+    "sha256": "102cbae3fbe52e46e52e3f4aa086bd98513e8ee21c7eddf0b5fd4fff6a548d64"
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "fire_hydrant": {
+    "triangles": 4548,
+    "bounds_min": [
+      -0.326,
+      0.0,
+      -0.3345
+    ],
+    "bounds_max": [
+      0.326,
+      1.113,
+      0.23
+    ],
+    "front": "-Z",
+    "up": "+Y",
+    "units": "meters",
+    "uv_tile_metres": 1
+  },
+  "postal_mailbox": {
+    "triangles": 3188,
+    "bounds_min": [
+      -0.336,
+      0.0,
+      -0.4125
+    ],
+    "bounds_max": [
+      0.336,
+      1.436,
+      0.3675
+    ],
+    "front": "-Z",
+    "up": "+Y",
+    "units": "meters",
+    "uv_tile_metres": 1
+  }
+}

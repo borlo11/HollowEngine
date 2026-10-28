@@ -1,0 +1,120 @@
+{
+  "status": "converted_and_locally_verified",
+  "source": {
+    "local_path": "D:/Andrea/Pacchetto Modelli/maple_trees_pack_lowpoly_game_ready_lods.glb",
+    "sha256": "EE656863CA2A74D408E2737D4A8E425155AA2F63514172E89EDA30851BCCA474",
+    "title": "Maple trees pack (lowpoly, game ready, LODs)",
+    "author": "LOLIPOP (https://sketchfab.com/lolipop_1707)",
+    "provider": "Sketchfab",
+    "source_url": "https://sketchfab.com/3d-models/maple-trees-pack-lowpoly-game-ready-lods-b5d2833c258f4054a01ee2b4ef85adf0",
+    "license": "CC BY 4.0 (Creative Commons Attribution, http://creativecommons.org/licenses/by/4.0/)",
+    "license_evidence": [
+      "GLB asset.extras written by Sketchfab: author, license CC-BY-4.0, source URL, title",
+      "Sketchfab public API v3/models/b5d2833c258f4054a01ee2b4ef85adf0 (queried 2026-10-24): label 'CC Attribution', requirements 'Author must be credited. Commercial use is allowed.'"
+    ],
+    "attribution": "\"Maple trees pack (lowpoly, game ready, LODs)\" by LOLIPOP, licensed under CC BY 4.0; converted (selected trees re-rooted, materials renamed, textures resized) for Ash Valley."
+  },
+  "conversion": {
+    "geometry_tool": "Tools/Blender/convert_external_maple.py (Blender 5.2.2 LTS, --background --factory-startup --disable-autoexec)",
+    "texture_tool": "Tools/extract_external_maple_textures.py (Python + Pillow; GLB read through its material table)",
+    "selection": {
+      "a": "Acer_large_2",
+      "b": "Acer_medium_2"
+    },
+    "lods": [
+      "LOD0",
+      "LOD1",
+      "LOD2"
+    ],
+    "materials": {
+      "fp_maple_bark": "GLB Bark_Mat",
+      "fp_maple_leaves": "GLB Cluster_Mat"
+    },
+    "root": "trunk root of LOD0 at the origin, height on +Y; one offset per variant registers all LODs",
+    "vertex_colors": "none in the source (no COLOR_0 attribute)",
+    "textures": [
+      {
+        "file": "maple_bark.png",
+        "material": "Bark_Mat",
+        "slot": "baseColorTexture",
+        "image_index": 3,
+        "source_size": [
+          2048,
+          2048
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      {
+        "file": "maple_bark_normal.png",
+        "material": "Bark_Mat",
+        "slot": "normalTexture",
+        "image_index": 5,
+        "source_size": [
+          2048,
+          2048
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      },
+      {
+        "file": "maple_leaves.png",
+        "material": "Cluster_Mat",
+        "slot": "baseColorTexture",
+        "image_index": 6,
+        "source_size": [
+          2048,
+          2048
+        ],
+        "size": [
+          2048,
+          2048
+        ],
+        "mode": "RGBA"
+      },
+      {
+        "file": "maple_leaves_normal.png",
+        "material": "Cluster_Mat",
+        "slot": "normalTexture",
+        "image_index": 8,
+        "source_size": [
+          2048,
+          2048
+        ],
+        "size": [
+          1024,
+          1024
+        ],
+        "mode": "RGB"
+      }
+    ],
+    "source_unchanged": true,
+    "previous_conversion": "v1 (2026-10-24, before this one) centred every axis on the bounding box and exported no textures; kept for reference in build/external-maple-conversion-v1-backup"
+  },
+  "exports": {
+    "maple_a_lod0.mtl": "AC32FE6689BF347B9D64D78565A03C720850A5A126229848060761A202FDB691",
+    "maple_a_lod0.obj": "ABBE28ECC739A3E6E45CD79B01BE31D4F543B9F5F298AAB62FD575CAF5855DD1",
+    "maple_a_lod1.mtl": "AC32FE6689BF347B9D64D78565A03C720850A5A126229848060761A202FDB691",
+    "maple_a_lod1.obj": "DC6791D082999E36B2743C7A16EA0CDCC97C20196240DB97FFEE63818FA3E4FB",
+    "maple_a_lod2.mtl": "AC32FE6689BF347B9D64D78565A03C720850A5A126229848060761A202FDB691",
+    "maple_a_lod2.obj": "841C47FBB18B0B3316AE5EB6606B06C3DD6592C82BF64FFA4B6AA67182E56FDB",
+    "maple_b_lod0.mtl": "AC32FE6689BF347B9D64D78565A03C720850A5A126229848060761A202FDB691",
+    "maple_b_lod0.obj": "4E8526DABF712D7823644A44D33AF622EBC9764C5A07988A9EE5BC93B057A19B",
+    "maple_b_lod1.mtl": "AC32FE6689BF347B9D64D78565A03C720850A5A126229848060761A202FDB691",
+    "maple_b_lod1.obj": "9EB6CA66C4A823434E34274A4B4210522991521C0F3F519F90B2622319F9E5CB",
+    "maple_b_lod2.mtl": "AC32FE6689BF347B9D64D78565A03C720850A5A126229848060761A202FDB691",
+    "maple_b_lod2.obj": "60F31FADB619C77A57A3F00C34C5934DF031F09B66C3940F34D1A54BA031B7FC"
+  },
+  "textures": {
+    "maple_bark.png": "6C690177374A7A393EBB99573825784503D2323CB4148E3F406135CADDF48A93",
+    "maple_bark_normal.png": "84EF331AB8533E4E4FF8AFEF7E1A1CA977B864B4F71EF430F96A1C68085E456A",
+    "maple_leaves.png": "A278821AC6EB2AC4F2A8EFB50A38BB0AF8134670DB3D9D62A10A6F0CAA80D62F",
+    "maple_leaves_normal.png": "D33EA6606C0BA81E56AE732AFF15D71D1590CAB13BF8682A046B1375192152EC"
+  }
+}

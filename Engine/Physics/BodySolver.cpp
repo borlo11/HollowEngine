@@ -64,36 +64,29 @@ bool Depenetrate(BodyMotion& body, std::span<const Aabb> obstacles) noexcept {
     return true;
 }
 
-void StepBody(BodyMotion& body, std::span<const Aabb> obstacles, const XMFLOAT3& acceleration,
-        float dt) noexcept {
-    body.grounded = false;
-    body.unresolved = !Depenetrate(body, obstacles);
-
-    body.velocity.x += acceleration.x * dt;
-    body.velocity.y += acceleration.y * dt;
-    body.velocity.z += acceleration.z * dt;
-
+SweepResult SweepMove(Aabb& box, const XMFLOAT3& displacement, std::span<const Aabb> obstacles) noexcept {
+    SweepResult result;
     for (const int axis : kMoveOrder) {
-        const float displacement = Component(body.velocity, axis) * dt;
+        const float move = Component(displacement, axis);
         // Only a shortcut: a move of length zero can never be blocked, so skipping it changes no result.
-        if (displacement == 0.0f) {
+        if (move == 0.0f) {
             continue;
         }
-        const bool positive = displacement > 0.0f;
+        const bool positive = move > 0.0f;
         const int other1 = (axis + 1) % 3;
         const int other2 = (axis + 2) % 3;
 
-        float allowed = std::abs(displacement);
+        float allowed = std::abs(move);
         bool blocked = false;
         for (const Aabb& obstacle : obstacles) {
             // Only obstacles in the way on the other two axes can stop this move; sliding along a
             // face (or merely touching an edge) must not.
-            if (Penetration(body.box, obstacle, other1) <= kContactSkin
-                    || Penetration(body.box, obstacle, other2) <= kContactSkin) {
+            if (Penetration(box, obstacle, other1) <= kContactSkin
+                    || Penetration(box, obstacle, other2) <= kContactSkin) {
                 continue;
             }
-            const float bodyCentre = Component(body.box.center, axis);
-            const float bodyHalf = Component(body.box.halfExtents, axis);
+            const float bodyCentre = Component(box.center, axis);
+            const float bodyHalf = Component(box.halfExtents, axis);
             const float obstacleCentre = Component(obstacle.center, axis);
             const float obstacleHalf = Component(obstacle.halfExtents, axis);
             // Free space between the body's leading face and the obstacle's facing side.
@@ -108,10 +101,27 @@ void StepBody(BodyMotion& body, std::span<const Aabb> obstacles, const XMFLOAT3&
                 blocked = true;
             }
         }
-        Component(body.box.center, axis) += positive ? allowed : -allowed;
-        if (blocked) {
+        Component(box.center, axis) += positive ? allowed : -allowed;
+        result.blocked[static_cast<std::size_t>(axis)] = blocked;
+    }
+    return result;
+}
+
+void StepBody(BodyMotion& body, std::span<const Aabb> obstacles, const XMFLOAT3& acceleration,
+        float dt) noexcept {
+    body.grounded = false;
+    body.unresolved = !Depenetrate(body, obstacles);
+
+    body.velocity.x += acceleration.x * dt;
+    body.velocity.y += acceleration.y * dt;
+    body.velocity.z += acceleration.z * dt;
+
+    const XMFLOAT3 displacement{body.velocity.x * dt, body.velocity.y * dt, body.velocity.z * dt};
+    const SweepResult swept = SweepMove(body.box, displacement, obstacles);
+    for (int axis = 0; axis < 3; ++axis) {
+        if (swept.blocked[static_cast<std::size_t>(axis)]) {
             Component(body.velocity, axis) = 0.0f;
-            if (axis == 1 && !positive) {
+            if (axis == 1 && displacement.y < 0.0f) {
                 body.grounded = true;
             }
         }
