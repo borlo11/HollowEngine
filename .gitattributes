@@ -18,6 +18,10 @@ Assets/Models/**/*.glb filter=lfs diff=lfs merge=lfs -text
 Assets/Textures/**/*.png filter=lfs diff=lfs merge=lfs -text
 Assets/Textures/**/*.jpg filter=lfs diff=lfs merge=lfs -text
 Assets/Textures/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+# Legacy demo/fixture assets are intentionally ordinary Git blobs; keep their binary attributes.
+Assets/Models/hollow_obelisk.obj -filter -diff -merge
+Assets/Textures/hollow_*.png -filter -diff -merge
+Assets/Textures/hollow_*.jpg -filter -diff -merge
 # A deliberately binary file with an .obj name: the model loader must reject it, so git must never
 # convert its line endings.
 Tests/Fixtures/Models/corrupt.obj binary
