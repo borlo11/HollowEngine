@@ -1,0 +1,10 @@
+# Unreal local/generated outputs (not source content)
+Binaries/
+DerivedDataCache/
+Intermediate/
+Saved/
+.vs/
+.idea/
+*.sln
+.mcp.json
+Content/Developers/
